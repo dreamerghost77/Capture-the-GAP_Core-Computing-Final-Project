@@ -1,0 +1,2354 @@
+[
+  {
+    "name": "standard",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "13:30",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "short",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "12:35",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "long",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "15:00",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "laptop",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "13:30",
+        "task": "laptop",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "rest",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "13:30",
+        "task": "rest",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "meal",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "13:30",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": true,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "weekend",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 6,
+        "start_time": "12:00",
+        "end_time": "13:30",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  },
+  {
+    "name": "impossible",
+    "data": {
+      "data_kind": "fictional_demo",
+      "nodes": [
+        "강의실A",
+        "강의실B",
+        "도서관_가상",
+        "과방_가상",
+        "카페_가상",
+        "식당_가상"
+      ],
+      "edges": [
+        {
+          "from": "강의실A",
+          "to": "강의실B",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "도서관_가상",
+          "minutes": 12,
+          "bidirectional": true
+        },
+        {
+          "from": "도서관_가상",
+          "to": "강의실B",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "과방_가상",
+          "minutes": 3,
+          "bidirectional": true
+        },
+        {
+          "from": "과방_가상",
+          "to": "강의실B",
+          "minutes": 15,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "카페_가상",
+          "minutes": 8,
+          "bidirectional": true
+        },
+        {
+          "from": "카페_가상",
+          "to": "강의실B",
+          "minutes": 6,
+          "bidirectional": true
+        },
+        {
+          "from": "강의실A",
+          "to": "식당_가상",
+          "minutes": 4,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "도서관_가상",
+          "minutes": 7,
+          "bidirectional": true
+        },
+        {
+          "from": "식당_가상",
+          "to": "카페_가상",
+          "minutes": 5,
+          "bidirectional": true
+        }
+      ],
+      "places": [
+        {
+          "node": "도서관_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 1,
+          "uncrowded": 0.8,
+          "facility": {
+            "study": 1,
+            "laptop": 0.9,
+            "rest": 0.4
+          },
+          "preference": 0.8,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "과방_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.4,
+          "uncrowded": 0.6,
+          "facility": {
+            "study": 0.6,
+            "laptop": 0.8,
+            "rest": 0.8
+          },
+          "preference": 0.9,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "카페_가상",
+          "restaurant": false,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.5,
+          "uncrowded": 0.7,
+          "facility": {
+            "study": 0.6,
+            "laptop": 1,
+            "rest": 0.9
+          },
+          "preference": 0.7,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        },
+        {
+          "node": "식당_가상",
+          "restaurant": true,
+          "accessible": true,
+          "hours": {
+            "0": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "1": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "2": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "3": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "4": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ]
+          },
+          "quiet": 0.1,
+          "uncrowded": 0.4,
+          "facility": {
+            "study": 0,
+            "laptop": 0,
+            "rest": 0.2
+          },
+          "preference": 0.2,
+          "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+        }
+      ],
+      "weights": {
+        "study": {
+          "quiet": 0.45,
+          "uncrowded": 0.25,
+          "facility": 0.2,
+          "preference": 0.1
+        },
+        "laptop": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.5,
+          "preference": 0.1
+        },
+        "rest": {
+          "quiet": 0.2,
+          "uncrowded": 0.2,
+          "facility": 0.2,
+          "preference": 0.4
+        }
+      },
+      "request": {
+        "start": "강의실A",
+        "end": "강의실B",
+        "weekday": 0,
+        "start_time": "12:00",
+        "end_time": "12:10",
+        "task": "study",
+        "buffer": 5,
+        "min_activity": 20,
+        "meal_required": false,
+        "meal_minutes": 30
+      }
+    }
+  }
+]

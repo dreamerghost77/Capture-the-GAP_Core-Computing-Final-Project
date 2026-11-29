@@ -1,0 +1,79 @@
+{
+  "data_kind": "user_entered",
+  "nodes": [
+    "직전수업_이름을수정",
+    "다음수업_이름을수정",
+    "후보장소_이름을수정"
+  ],
+  "edges": [
+    {
+      "from": "직전수업_이름을수정",
+      "to": "후보장소_이름을수정",
+      "minutes": null,
+      "bidirectional": true
+    },
+    {
+      "from": "후보장소_이름을수정",
+      "to": "다음수업_이름을수정",
+      "minutes": null,
+      "bidirectional": true
+    }
+  ],
+  "places": [
+    {
+      "node": "후보장소_이름을수정",
+      "restaurant": false,
+      "accessible": true,
+      "hours": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": []
+      },
+      "quiet": null,
+      "uncrowded": null,
+      "facility": {
+        "study": null,
+        "laptop": null,
+        "rest": null
+      },
+      "preference": null,
+      "source_note": ""
+    }
+  ],
+  "weights": {
+    "study": {
+      "quiet": null,
+      "uncrowded": null,
+      "facility": null,
+      "preference": null
+    },
+    "laptop": {
+      "quiet": null,
+      "uncrowded": null,
+      "facility": null,
+      "preference": null
+    },
+    "rest": {
+      "quiet": null,
+      "uncrowded": null,
+      "facility": null,
+      "preference": null
+    }
+  },
+  "request": {
+    "start": null,
+    "end": null,
+    "weekday": null,
+    "start_time": null,
+    "end_time": null,
+    "task": null,
+    "buffer": null,
+    "min_activity": null,
+    "meal_required": null,
+    "meal_minutes": null
+  }
+}

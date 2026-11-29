@@ -1,0 +1,136 @@
+{
+  "request": {
+    "start": "강의실A",
+    "end": "강의실B",
+    "weekday": 0,
+    "start_time": "12:00",
+    "end_time": "13:30",
+    "task": "study",
+    "buffer": 5,
+    "min_activity": 20,
+    "meal_required": false,
+    "meal_minutes": 30
+  },
+  "ranked_plans": [
+    {
+      "place": "도서관_가상",
+      "meal": null,
+      "quality": 0.93,
+      "components": {
+        "quiet": 1,
+        "uncrowded": 0.8,
+        "preference": 0.8,
+        "facility": 1
+      },
+      "score": 61.38,
+      "activity_minutes": 66,
+      "activity_start": 731,
+      "activity_end": 797,
+      "walk_minutes": 19,
+      "inbound_minutes": 11,
+      "wait_minutes": 0,
+      "arrival_next": 805,
+      "inbound_path": [
+        "강의실A",
+        "식당_가상",
+        "도서관_가상"
+      ],
+      "outbound_path": [
+        "도서관_가상",
+        "강의실B"
+      ],
+      "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+    },
+    {
+      "place": "카페_가상",
+      "meal": null,
+      "quality": 0.59,
+      "components": {
+        "quiet": 0.5,
+        "uncrowded": 0.7,
+        "preference": 0.7,
+        "facility": 0.6
+      },
+      "score": 41.89,
+      "activity_minutes": 71,
+      "activity_start": 728,
+      "activity_end": 799,
+      "walk_minutes": 14,
+      "inbound_minutes": 8,
+      "wait_minutes": 0,
+      "arrival_next": 805,
+      "inbound_path": [
+        "강의실A",
+        "카페_가상"
+      ],
+      "outbound_path": [
+        "카페_가상",
+        "강의실B"
+      ],
+      "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+    },
+    {
+      "place": "과방_가상",
+      "meal": null,
+      "quality": 0.54,
+      "components": {
+        "quiet": 0.4,
+        "uncrowded": 0.6,
+        "preference": 0.9,
+        "facility": 0.6
+      },
+      "score": 36.18,
+      "activity_minutes": 67,
+      "activity_start": 723,
+      "activity_end": 790,
+      "walk_minutes": 18,
+      "inbound_minutes": 3,
+      "wait_minutes": 0,
+      "arrival_next": 805,
+      "inbound_path": [
+        "강의실A",
+        "과방_가상"
+      ],
+      "outbound_path": [
+        "과방_가상",
+        "강의실B"
+      ],
+      "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+    },
+    {
+      "place": "식당_가상",
+      "meal": null,
+      "quality": 0.165,
+      "components": {
+        "quiet": 0.1,
+        "uncrowded": 0.4,
+        "preference": 0.2,
+        "facility": 0
+      },
+      "score": 11.55,
+      "activity_minutes": 70,
+      "activity_start": 724,
+      "activity_end": 794,
+      "walk_minutes": 15,
+      "inbound_minutes": 4,
+      "wait_minutes": 0,
+      "arrival_next": 805,
+      "inbound_path": [
+        "강의실A",
+        "식당_가상"
+      ],
+      "outbound_path": [
+        "식당_가상",
+        "카페_가상",
+        "강의실B"
+      ],
+      "source_note": "가상 예시. 실제 장소·실측값 아님. 평일 12~15시가 일정하다고 가정."
+    }
+  ],
+  "rejected": [],
+  "assumptions": [
+    "이동 시간과 적합도는 입력한 대상 시간대 동안 일정",
+    "같은 날, 한 활동 장소에서 연속 체류. 식사는 활동 전에 한 번",
+    "혼잡도는 좌석 확보 확률이나 대기 시간을 보장하지 않음"
+  ]
+}

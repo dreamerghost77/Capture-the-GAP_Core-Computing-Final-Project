@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#168e80"><title>공강을 잡아라! · 나의 공강 플래너</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<aside class="sidebar">
+  <a class="brand" href="#plan" aria-label="공강을 잡아라 홈"><span class="brand-symbol" aria-hidden="true">◷</span><span>공강을 잡아라!<small>MY GAP PLANNER</small></span></a>
+  <span class="nav-heading">MY CAMPUS</span>
+  <nav aria-label="주 메뉴">
+    <button class="nav-item" data-view="timetable" title="내 시간표"><span data-icon="book"></span>내 시간표</button>
+    <button class="nav-item active" data-view="plan" title="공강 설계" aria-current="page"><span data-icon="calendar"></span>공강 설계</button>
+    <button class="nav-item" data-view="data" title="장소와 경로"><span data-icon="pin"></span>장소와 경로<span id="navCount" class="nav-count">0</span></button>
+    <button class="nav-item" data-view="guide" title="사용 안내"><span data-icon="info"></span>사용 안내</button>
+  </nav>
+  <div class="sidebar-note"><span class="note-sun" aria-hidden="true">✳</span><p>짧은 공강도<br>충분히 쓸모 있게.</p><small>이동을 줄이고,<br>하고 싶은 일에 시간을 써보세요.</small></div>
+  <div class="sidebar-bottom"><span data-icon="lock"></span><div>내 기기에서 실행<small>입력 파일을 직접 관리해요</small></div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div><span class="breadcrumb">MY CAMPUS</span><span class="slash">/</span><strong id="viewLabel">공강 설계</strong></div><div id="dataBadge" class="data-badge">데이터 미등록</div></header>
+  <main id="main">
+    <section class="page-heading"><div><p class="eyebrow">MY CAMPUS, MY TIME</p><h1 id="pageTitle">다음 수업 전까지,<br class="mobile-break"> 어디서 보낼까요?</h1><p id="pageSubtitle" class="subtitle">이동 시간과 나의 취향을 함께 고려해 공강을 설계해요.</p></div>
+      <div class="top-actions"><button id="demoBtn" class="btn btn-soft"><span data-icon="spark"></span>가상 예시 체험</button><button id="importBtn" class="btn btn-outline"><span data-icon="upload"></span>불러오기</button><button id="exportBtn" class="btn btn-outline" title="현재 입력을 JSON 파일로 저장"><span data-icon="download"></span>저장</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+    </section>
+    <div id="errorBox" class="notice error" role="alert" hidden></div>
+    <div id="demoNotice" class="notice demo-notice" hidden><span data-icon="info"></span><span><strong>가상 예시를 보고 있어요.</strong> 장소·이동 시간·특성은 실제 조사값이 아닙니다. 내 정보는 ‘장소와 경로’에서 수정하세요.</span></div>
+    <section id="view-timetable" class="view" aria-label="서울대학교 2026년 2학기 시간표">
+      <div class="semester-bar"><div><span class="semester-chip">2026 · 2학기</span><h2>나의 시간표</h2><span id="semesterStats" class="semester-stats">0학점 · 0개 강좌</span></div><div class="semester-actions"><button id="showLocations" class="btn btn-outline" type="button"><span data-icon="pin"></span>강의실 위치</button><button id="catalogInfoBtn" class="icon-btn" type="button" aria-label="강좌 목록 정보"><span data-icon="info"></span></button></div></div>
+      <details id="catalogInfo" class="panel catalog-file-info"><summary>강좌 목록의 출처</summary><p id="catalogMeta" class="helper">강좌 목록을 불러오고 있어요.</p><div id="catalogInfoBody"></div><p class="helper">이 목록은 첨부된 XLS를 사용합니다. <a href="https://sugang.snu.ac.kr/" target="_blank" rel="noopener noreferrer">수강신청 사이트에서 변경 사항 확인 ↗</a></p></details>
+      <div class="mobile-pane-tabs" aria-label="시간표 화면 선택"><button type="button" data-pane="board" class="active" aria-pressed="true">주간 시간표</button><button type="button" data-pane="search" aria-pressed="false">강의 검색·편집</button></div>
+      <div class="catalog-layout" id="timetableLayout" data-pane="board">
+        <aside class="panel course-search-panel" aria-label="강의 검색 및 편집">
+          <div class="search-tabs" aria-label="강의 목록 선택"><button type="button" data-course-tab="search" class="active" aria-pressed="true">강의 검색</button><button type="button" data-course-tab="selected" aria-pressed="false">담은 강의 <span id="selectedCount">0개</span></button></div>
+          <div id="searchContents"><label class="search-box"><span data-icon="book"></span><input id="courseSearch" type="search" aria-label="강의 검색" placeholder="강의명, 교수, 과목번호 검색" autocomplete="off"></label>
+            <details class="search-filter-details"><summary>검색 필터 <span id="filterSummary">설강 강좌</span></summary><div class="catalog-filters"><label class="field">개설상태<select id="courseStatus"><option value="설강">설강</option><option value="">전체</option><option value="폐강대상">폐강대상</option></select></label><label class="field">이수과정<select id="courseDegree"><option value="">전체</option></select></label><label class="field filter-wide">개설대학<select id="courseCollege"><option value="">전체</option></select></label></div><label class="check-label scheduled-filter"><input type="checkbox" id="courseScheduled">수업 시간이 있는 강좌만</label></details>
+            <div class="search-result-heading"><span id="catalogCount" role="status">검색 중</span><small>원본 XLS 기준</small></div><div id="courseList"></div><div class="catalog-pagination"><button id="coursePrev" class="btn btn-outline" type="button" aria-label="검색 이전 페이지">←</button><span id="coursePage">1 / 1</span><button id="courseNext" class="btn btn-outline" type="button" aria-label="검색 다음 페이지">→</button></div>
+          </div><div id="selectedContents" hidden><div id="selectedCourses" class="selected-courses"></div><p class="selection-tip">실습반 선택과 시간·강의실 수정도 여기서 할 수 있어요.</p></div>
+        </aside>
+        <div class="timetable-right"><section class="panel timetable-panel"><div class="board-heading"><span><span class="status-dot"></span>수업을 담아 나만의 일주일을 완성하세요</span><span>강의를 누르면 상세 편집</span></div><div id="conflictNotice" class="notice error" role="status" hidden></div><div id="weeklySchedule" class="weekly-schedule" aria-label="시간대별 주간 시간표"></div><div class="board-footer"><span id="timetableNotice" class="helper">강좌를 선택하면 수업 사이의 공강을 찾아드려요.</span><span class="board-key"><i></i>수업 <i></i>설계할 공강</span></div></section>
+          <section class="gaps-panel"><div class="section-heading"><div><h2>발견한 공강 <span id="gapCount" class="count-label">0개</span></h2><p class="helper">빈 시간을 누르면 바로 설계를 시작해요.</p></div><button id="showAllGaps" class="text-btn" type="button">공강 설계로 이동 ↗</button></div><div id="gapList" class="gap-grid"><div class="editor-empty">같은 요일에 수업을 두 개 이상 담아보세요.</div></div></section>
+          <details class="panel room-mapping"><summary>강의실과 등록한 장소 연결</summary><p class="helper">강의실을 이미 등록한 장소와 연결할 수 있어요. 네이버 지도 위치는 ‘강의실 위치’에서 확인하세요. 실내 이동 시간은 수업 준비 여유에 포함해 주세요.</p><div id="roomMappings"></div></details>
+        </div>
+      </div>
+    </section>
+    <section id="view-plan" class="view active" aria-label="공강 설계">
+      <div class="plan-intro-strip"><span class="semester-chip">MY BREAK</span><p>시간표에서 고르고, 나에게 맞게 보내요.</p><button id="backToTimetable" class="text-btn" type="button">내 시간표 보기 ↗</button></div>
+      <div class="planner-layout">
+        <form id="planForm" class="panel setup-panel">
+          <section class="plan-step"><div class="step-heading"><span>1</span><h2>어느 공강인가요?</h2></div><label class="field">내 시간표의 공강<select id="planGapSelect"><option value="">직접 입력할게요</option></select></label><div id="selectedGapSummary" hidden></div>
+            <details id="manualGapFields" class="manual-gap-fields" open><summary>시간·장소 직접 입력</summary><label class="field">요일<select id="weekday" required><option value="">선택해 주세요</option><option value="0">월요일</option><option value="1">화요일</option><option value="2">수요일</option><option value="3">목요일</option><option value="4">금요일</option><option value="5">토요일</option><option value="6">일요일</option></select></label><div class="location-flow"><label class="field">이 수업이 끝난 뒤<select id="start" required><option value="">장소를 먼저 등록해 주세요</option></select></label><div class="field-row"><label class="field">공강 시작<input id="start_time" type="time" required></label><label class="field">다음 수업<input id="end_time" type="time" required></label></div><label class="field">이 수업에 가기 전<select id="end" required><option value="">장소를 먼저 등록해 주세요</option></select></label></div></details>
+          </section>
+          <section class="plan-step"><div class="step-heading"><span>2</span><h2>무엇을 하고 싶나요?</h2></div><fieldset class="task-field"><legend class="sr-only">공강 활동</legend><div class="task-options"><button type="button" data-task="study" aria-pressed="true" class="task active"><span data-icon="book"></span>집중 공부</button><button type="button" data-task="laptop" aria-pressed="false" class="task"><span data-icon="laptop"></span>노트북 과제</button><button type="button" data-task="rest" aria-pressed="false" class="task"><span data-icon="coffee"></span>휴식</button></div></fieldset><div class="meal-toggle"><div><strong>밥 먹을 시간도 필요해요</strong><small>식당을 거친 뒤 활동 장소로 가요</small></div><label class="switch"><input id="meal_required" type="checkbox" aria-label="식사 필요 여부"><span></span></label></div><label class="field" id="mealField" hidden>식사에 쓸 시간<span class="unit-input"><input id="meal_minutes" type="number" min="0.01" step="any" placeholder="직접 입력"><span>분</span></span></label><div class="field-row"><label class="field">적어도 이만큼 활동<span class="unit-input"><input id="min_activity" type="number" min="0.01" step="any" required placeholder="직접 입력"><span>분</span></span></label><label class="field">다음 수업 준비 여유<span class="unit-input"><input id="buffer" type="number" min="0" step="any" required placeholder="직접 입력"><span>분</span></span></label></div><p class="field-caption">준비 여유에는 건물 안 이동과 강의실 입실 시간을 포함해 주세요.</p></section>
+          <section class="plan-step"><div class="step-heading"><span>3</span><h2>나에게 중요한 건</h2></div><div class="priority-presets"><button type="button" data-preset="balanced">골고루</button><button type="button" data-preset="quiet">조용한 곳</button><button type="button" data-preset="facility">시설 좋은 곳</button><button type="button" data-preset="preference">내 취향</button></div><details class="weight-details"><summary>세부 중요도 조절<span id="weightSummary">직접 설정</span></summary><p class="helper">선택한 작업의 비율이에요. 높을수록 더 중요하게 생각해요.</p><div id="weightFields"></div></details></section>
+          <button class="btn btn-primary recommend-btn" id="recommendBtn" type="submit"><span data-icon="spark"></span>이 공강에 맞는 장소 찾기</button><p class="form-footnote">내가 확인한 장소·이동 정보를 기준으로 비교해요.</p>
+        </form><div class="plan-result-column"><div id="planReadiness" class="readiness-panel"></div><div id="resultArea" class="result-area" aria-live="polite"></div></div>
+      </div>
+    </section>
+    <section id="view-data" class="view" aria-label="장소와 경로 등록">
+      <div class="data-intro"><div><h2>내가 실제로 갈 수 있는 곳</h2><p>장소와 보행로를 한 번 등록하면, 공강 조건만 바꿔 다시 추천받을 수 있어요.</p></div><button id="resetBtn" class="btn btn-outline">새 입력 시작</button></div>
+      <section class="panel map-workspace" id="mapWorkspace" aria-label="네이버 지도 위치 및 도보 확인">
+        <div class="section-heading"><div><p class="eyebrow">NAVER MAPS</p><h2>강의실 위치와 도보 경로</h2></div><span id="locationCount" class="count-label">위치 확인 전</span></div>
+        <p class="helper">호실은 시간표에, 건물 위치는 지도에 연결해요. 검색 결과의 건물·주소·캠퍼스를 대조해 주세요.</p>
+        <details class="naver-connection"><summary>앱 안에서 네이버 지역 검색 연결 <span id="naverConnectionStatus">선택 사항</span></summary><p class="helper">네이버 검색 API의 연결 정보를 입력하면 건물 후보와 좌표를 가져올 수 있어요. 이 화면에서만 사용하며 저장 파일에는 포함하지 않습니다. <a href="https://developers.naver.com/apps/#/register" target="_blank" rel="noopener noreferrer">연결 정보 발급 ↗</a></p><div class="field-row"><label class="field">Client ID<input id="naverClientId" type="password" autocomplete="off" placeholder="직접 입력"></label><label class="field">Client Secret<input id="naverClientSecret" type="password" autocomplete="off" placeholder="직접 입력"></label></div><button id="clearNaverKeys" class="text-btn" type="button">입력한 연결 정보 지우기</button></details>
+        <div class="map-columns"><div><div class="map-subheading"><h3>1. 건물 위치 확인</h3><button id="importClassrooms" class="text-btn" type="button">강의실을 장소에 추가</button></div><div id="buildingList"></div></div>
+          <div><h3>2. 도보 시간 연결</h3><p class="helper">네이버 지도에서 출발·도착 건물의 <strong>도보</strong> 결과를 확인하고 입력해 주세요. 실내 이동은 별도 여유로 잡아요.</p><form id="walkForm"><div class="field-row"><label class="field">출발<select id="walkFrom" required></select></label><label class="field">도착<select id="walkTo" required></select></label></div><div id="walkMapLinks" class="map-link-row"></div><div class="field-row"><label class="field">도보 시간 (분)<input id="walkMinutes" type="number" required min="0.1" step="any" placeholder="지도 결과 입력"></label><label class="field">도보 거리 (m, 선택)<input id="walkDistance" type="number" min="1" step="any" placeholder="지도 결과 입력"></label></div><label class="field">확인한 결과의 공유 링크<input id="walkSourceUrl" type="url" required placeholder="https://naver.me/…"></label><label class="field">확인한 날짜<input id="walkCheckedOn" type="date" required></label><label class="check-label"><input id="walkConfirmed" type="checkbox" required>네이버 지도의 도보 결과를 확인했어요</label><label class="check-label"><input id="walkBoth" type="checkbox">반대 방향도 같은 시간임을 확인했어요</label><button class="btn btn-primary" id="saveWalkBtn" type="submit">확인한 도보 경로 저장</button><p id="walkStatus" class="helper" role="status">저장하면 공강 추천의 이동 시간에 반영해요.</p></form></div></div>
+      </section>
+      <div class="editor-layout">
+        <section class="panel"><div class="section-heading"><div><p class="eyebrow">LOCATIONS</p><h2>장소 이름</h2></div><span id="nodeCount" class="count-label">0개</span></div><p class="helper">강의실, 교차점, 활동 장소와 식당 이름을 등록해요.</p><form id="nodeForm" class="inline-form"><input id="newNode" aria-label="추가할 장소 이름" placeholder="예: 관정도서관 입구" required maxlength="80"><button class="btn btn-primary">추가</button></form><div id="nodeList" class="node-list"></div></section>
+        <section class="panel"><div class="section-heading"><div><p class="eyebrow">WALKING ROUTES</p><h2>보행로</h2></div><button id="addEdge" class="btn btn-soft">보행로 추가</button></div><p class="helper">실제로 걸을 수 있는 연결 구간과 편도 이동 시간을 입력하세요.</p><div id="edgeList"></div></section>
+      </div>
+      <section class="panel places-panel"><div class="section-heading"><div><p class="eyebrow">PLACE DETAILS</p><h2>활동 장소와 식당의 특성</h2></div><button id="addPlace" class="btn btn-primary">후보 장소 추가</button></div><p class="helper">특성은 0~100점, 높을수록 좋아요. 조사 시간대와 출처도 함께 기록하세요.</p><div id="placeList"></div></section>
+      <section class="panel global-weights"><div class="section-heading"><div><p class="eyebrow">PERSONAL PRIORITIES</p><h2>작업별 중요도</h2></div></div><p class="helper">추천하려는 작업에서 하나 이상의 항목을 0보다 크게 설정하세요. 공강 설계 화면에서도 수정할 수 있어요.</p><div id="allWeights" class="all-weights"></div></section>
+      <button class="btn btn-primary return-btn" id="goPlan">입력을 마치고 공강 설계하기</button>
+    </section>
+    <section id="view-guide" class="view" aria-label="사용 안내"><div class="guide-grid"><article class="panel"><p class="eyebrow">GETTING STARTED</p><h2>내 공강을 설계하는 방법</h2><ol><li><strong>장소와 보행로를 등록해요.</strong><p>직전·다음 강의실, 후보 장소와 식당을 추가해 주세요. 이미 만든 JSON을 불러와도 됩니다.</p></li><li><strong>직접 확인한 정보를 채워요.</strong><p>운영 시간, 작업 적합도와 출처를 입력하고 작업별 중요도를 정하세요.</p></li><li><strong>이번 공강을 입력해요.</strong><p>요일, 수업 시간, 하고 싶은 작업과 식사 필요 여부를 선택하세요.</p></li><li><strong>추천과 시간 사용 내역을 비교해요.</strong><p>카드를 눌러 다른 후보를 확인하고 입력·결과 파일을 저장할 수 있어요.</p></li></ol></article><article class="panel"><p class="eyebrow">HOW IT WORKS</p><h2>추천 점수의 의미</h2><div class="formula">활동 가능 시간 <span>×</span> 작업 적합도</div><p>작업 적합도는 조용함·좌석 여유·시설·개인 선호의 가중평균이에요. 이동·대기·식사로 쓰는 시간은 활동 시간에서 빠져요.</p><p>운영 시간과 최소 연속 활동 시간, 다음 수업 준비 여유를 충족한 계획 중에서 비교합니다.</p><h3>입력한 자료를 기준으로 계산해요</h3><p>이동 시간과 장소 특성이 대상 시간대 동안 일정하다고 가정합니다. 실제 좌석 확보나 학습 성과를 보장하는 점수는 아니에요.</p><h3>입력은 파일로 보관하세요</h3><p>상단 ‘저장’으로 JSON을 내려받을 수 있어요. 입력은 서버에 파일로 저장하지 않으며, 새로고침 전에 저장해야 합니다.</p></article></div></section>
+    <footer class="footer"><span>공강을 잡아라! <span class="footer-divider">/</span> 나의 시간을 더 잘 쓰는 방법</span><span>Python 기반 공강 플래너</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>

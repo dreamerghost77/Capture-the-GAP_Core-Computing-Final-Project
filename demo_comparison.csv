@@ -1,0 +1,4 @@
+﻿method,place,meal,activity_minutes,walk_minutes,wait_minutes,quality,score
+proposed,도서관_가상,,66,19,0,0.93,61.38
+nearest_from_start,과방_가상,,67,18,0,0.54,36.18
+least_total_walk,카페_가상,,71,14,0,0.59,41.89
