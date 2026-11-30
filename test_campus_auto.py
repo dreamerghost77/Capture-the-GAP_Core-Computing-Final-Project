@@ -130,6 +130,14 @@ class AutomaticCampusTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.store.recommend_gap(dict(self.query,**changes))
 
+    def test_twenty_minute_interval_is_not_recommended_even_with_one_minute_activity(self):
+        for end in ('12:01','12:10','12:20'):
+            result=self.store.recommend_gap(dict(self.query,end_time=end,buffer=0,min_activity=1))
+            self.assertFalse(result['ranked_plans'])
+            self.assertTrue(result['gap_not_eligible'])
+        result=self.store.recommend_gap(dict(self.query,end_time='12:21',buffer=0,min_activity=1))
+        self.assertTrue(result['ranked_plans'])
+
     def test_personal_ratings_and_importance_reverse_ranking_before_limit(self):
         near = point('near', '직접 고른 가까운 건물', 'library', 37.4605)
         far = point('far', '직접 고른 집중 건물', 'library', 37.4605)

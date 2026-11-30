@@ -83,7 +83,7 @@ class HttpTests(unittest.TestCase):
         response=connection.getresponse();status=response.status;raw=response.read();connection.close()
         return status,raw
     def test_static_routes(self):
-        for path in ('/','/advanced','/simple.css','/simple.js','/style.css','/app.js','/api/demo'):
+        for path in ('/','/settings','/settings/','/advanced','/simple.css','/simple.js','/style.css','/app.js','/api/demo'):
             status,body=self.request(path)
             self.assertEqual(status,200);self.assertTrue(body)
     def test_actual_catalog_search(self):

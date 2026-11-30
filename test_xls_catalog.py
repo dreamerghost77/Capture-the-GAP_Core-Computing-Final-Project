@@ -65,12 +65,24 @@ class XLSCatalogTests(unittest.TestCase):
 
     def test_explicit_manual_time_adds_real_block(self):
         unknown=next(c for c in self.catalog['courses'] if not c['meetings'] and c['status']=='설강')
-        overrides={unknown['id']:{'mode':'custom','meetings':[{'weekday':0,'start':'11:00','end':'12:00','room':'25-104'}]}}
+        overrides={unknown['id']:{'mode':'custom','meetings':[{'weekday':0,'start':'11:20','end':'12:00','room':'25-104'}]}}
         r=timetable(self.catalog,['2026-2-F31.105-001',unknown['id']],overrides=overrides)
-        self.assertFalse(r['pending']);self.assertEqual(r['gaps'][0]['minutes'],10)
+        self.assertFalse(r['pending']);self.assertEqual(r['gaps'][0]['minutes'],30)
         self.assertTrue(r['gaps'][0]['next']['manual'])
         self.assertFalse(self.catalog['_by_id'][unknown['id']]['meetings'])
         with self.assertRaises(ValueError):timetable(self.catalog,[unknown['id']],overrides={unknown['id']:{'mode':'custom','meetings':[]}})
+
+    def test_gap_must_be_strictly_longer_than_twenty_minutes(self):
+        ids=['2026-2-F31.105-001','2026-2-F31.110-002']
+        for duration in (0,1,10,19,20,21,30):
+            with self.subTest(duration=duration):
+                start=10*60+duration
+                overrides={ids[0]:{'mode':'custom','meetings':[{'weekday':0,'start':'09:00','end':'10:00','room':'25-101'}]},
+                           ids[1]:{'mode':'custom','meetings':[{'weekday':0,'start':f'{start//60:02d}:{start%60:02d}','end':'12:00','room':'24-207'}]}}
+                result=timetable(self.catalog,ids,overrides=overrides)
+                self.assertEqual(result['gap_threshold_minutes'],20)
+                self.assertEqual([g['minutes'] for g in result['gaps']], [duration] if duration>20 else [])
+                self.assertEqual(len(result['meetings']['0']),2)
 
     def test_practice_options_are_chosen_not_all_added(self):
         # 명시적인 합성 강좌로 실습반 선택 원칙을 독립 검증한다.

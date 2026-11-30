@@ -10,7 +10,7 @@
 <header class="header"><a class="brand" href="/" aria-label="공강을 잡아라 홈"><span class="brand-mark">◷</span>공강을 잡아라<span class="brand-sub">서울대 관악</span></a><span class="saved" id="saveStatus">자동 저장</span></header>
 <main id="main">
   <div class="intro"><p class="eyebrow">나의 공강, 나의 선택</p><h1>다음 수업 전, 어디서 보낼까요?</h1><p>갈 곳을 고르고, 나에게 중요한 기준으로 비교하세요.</p></div>
-  <nav class="tabs" aria-label="주 메뉴"><button type="button" id="scheduleTab" aria-pressed="true" aria-controls="schedulePanel" class="active">내 시간표</button><button type="button" id="placesTab" aria-pressed="false" aria-controls="placesPanel">장소·평가 <span id="selectionBadge">0</span></button></nav>
+  <nav class="tabs" aria-label="주 메뉴"><button type="button" id="scheduleTab" aria-pressed="true" aria-controls="schedulePanel" class="active">내 시간표</button><button type="button" id="placesTab" aria-pressed="false" aria-controls="placesPanel">건물 설정 <span id="selectionBadge">0</span></button></nav>
   <p id="notice" class="notice" role="status" hidden></p>
   <section id="schedulePanel" aria-labelledby="scheduleTab">
     <div class="schedule-layout">
@@ -18,19 +18,22 @@
         <label class="sr-only" for="courseQuery">강의 검색</label><input type="search" id="courseQuery" placeholder="강의명 · 교수 · 과목번호 검색" autocomplete="off" maxlength="120">
         <div id="courseSearchArea" hidden><p id="searchCount" class="small muted" role="status"></p><div id="courseResults" class="search-results"></div><div class="pager"><button type="button" id="prevPage" class="text-button">이전</button><span id="searchPage" class="small"></span><button type="button" id="nextPage" class="text-button">다음</button></div></div>
         <div id="myCourses" class="my-courses"></div><div id="scheduleWarnings" role="status"></div>
-        <details class="week-details"><summary>주간 시간표 보기</summary><div id="weekSchedule"></div></details>
       </section>
-      <section class="gaps-panel"><div class="section-title"><h2>내 공강 <span id="gapCount" class="muted"></span></h2><button type="button" id="editPlaces" class="text-button">비교할 장소 <span id="selectedCount">0</span>곳 설정 →</button></div><div id="gaps"></div></section>
+      <div class="schedule-board">
+        <section class="panel timetable-panel" aria-label="주간 시간표"><div class="section-title"><h2>나의 시간표</h2><span id="scheduleCredits" class="small muted">2026 · 2학기</span></div><div id="weekSchedule" class="week-viewport"></div><p class="grid-caption">수업을 누르면 수정 · 공강을 누르면 목적 선택 · 20분 초과 공강만 표시</p></section>
+        <section class="gaps-panel"><div class="section-title"><h2>내 공강 <span id="gapCount" class="muted"></span></h2><button type="button" id="editPlaces" class="text-button">공통 건물 설정 <span id="selectedCount">0</span>곳 →</button></div><p id="commonSettingsSummary" class="small muted">건물을 한 번 고르면 모든 공강에 같은 설정을 적용해요.</p><div id="gaps"></div></section>
+      </div>
     </div>
     <section id="recommendations" class="results" aria-live="polite" hidden></section>
   </section>
   <section id="placesPanel" aria-labelledby="placesTab" hidden>
+    <div class="settings-intro"><h2>모든 공강에 적용할 공통 설정</h2><p class="small muted">건물·평가·중요도는 한 번만 설정하세요. 자동 저장되며 이후 이 페이지에서 추가하거나 수정할 수 있어요.</p></div>
     <div class="places-layout">
       <section class="panel"><div class="section-title"><h2>1. 비교할 건물 선택</h2><span id="buildingCount" class="small muted"></span></div><label class="sr-only" for="buildingQuery">건물 검색</label><input type="search" id="buildingQuery" placeholder="건물 이름이나 동 번호" maxlength="100"><p class="small muted">가고 싶은 건물만 체크하세요.</p><div id="buildingList" class="building-list"></div></section>
       <section class="panel ratings-panel"><div class="section-title"><h2>2. 내 건물 평가</h2><span class="small muted">0점 낮음 · 5점 높음</span></div><p class="small muted">건물 이름을 눌러 평가하세요. 빈 항목은 시설 종류의 기본값을 씁니다.</p><div id="placeRatings"></div></section>
     </div>
     <section class="panel priorities"><div class="section-title"><div><h2>3. 어떤 기준이 중요한가요?</h2><p class="small muted">높일수록 순위에 더 크게 반영됩니다.</p></div><button type="button" id="resetWeights" class="text-button">균등하게</button></div><div id="weights" class="weight-grid"></div><p id="weightHint" class="small muted"></p></section>
-    <div class="place-actions"><span class="small muted" id="chosenSummary">선택한 장소가 없습니다.</span><button type="button" class="primary" id="usePlaces">이 설정으로 공강 추천하기 →</button></div>
+    <div class="place-actions"><span class="small muted" id="chosenSummary">선택한 장소가 없습니다.</span><button type="button" class="primary" id="usePlaces">설정 저장하고 시간표로 →</button></div>
   </section>
   <footer><p>지도 기반 추정 이동시간 · 운영시간과 출입 권한은 반영하지 않아요.</p><details id="appSettings"><summary>저장·도움말</summary><div class="settings-content"><p>시간표·선택 건물·평가·중요도는 이 브라우저에 저장됩니다. 공강에서 목적을 고른 뒤 선택한 건물들을 비교하세요.</p><div class="settings-actions"><button type="button" id="exportSettings" class="secondary">설정 내보내기</button><button type="button" id="importSettings" class="secondary">설정 가져오기</button><button type="button" id="clearSettings" class="text-button">초기화</button><a href="/advanced">고급 자료 편집</a></div><input id="settingsFile" type="file" accept="application/json,.json" hidden><p class="small">강의 목록: 제공된 2026년 2학기 XLS · 지도: © OpenStreetMap contributors, ODbL · 기본 평가는 실측값이 아닙니다.</p></div></details></footer>
 </main>

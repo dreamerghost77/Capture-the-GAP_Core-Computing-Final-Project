@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parent
 CATALOG=ROOT/'courses_2026_2.json'
 USER_AGENT='GapPlannerCourseReader/1.0 (public university course catalog; educational project)'
 DAYS='월화수목금토일'
+MIN_GAP_MINUTES=20  # Only intervals strictly longer than this are free periods.
 SOURCES=[
  {'id':'math1','url':'https://taoffice.math.snu.ac.kr/board/index.php?mid=ta2_L01','code':'F31.104','name':'수학 1'},
  {'id':'math2','url':'https://taoffice.math.snu.ac.kr/board/index.php?mid=ta2_L03','code':'F31.105','name':'수학 2'},
@@ -212,7 +213,7 @@ def timetable(catalog,course_ids,session_choices=None,overrides=None):
         if has_conflict or pending:continue
         for before,after in zip(meetings,meetings[1:]):
             gap=minutes(after['start'])-minutes(before['end'])
-            if gap>0:
+            if gap>MIN_GAP_MINUTES:
                 applicable=all(m.get('location_known',bool(m.get('room'))) for m in (before,after))
                 gaps.append({'id':f"{day}:{before['course_id']}:{before['meeting_index']}:{after['course_id']}:{after['meeting_index']}",
                              'weekday':day,'minutes':gap,'start_time':before['end'],'end_time':after['start'],
@@ -220,7 +221,8 @@ def timetable(catalog,course_ids,session_choices=None,overrides=None):
                              'location_issue':'' if applicable else '양쪽 수업의 강의실을 확인하고 직접 입력하세요.'})
     return {'year':2026,'semester':2,'meetings':{str(k):v for k,v in by_day.items()},
             'selected_courses':selected,'conflicts':conflicts,'gaps':gaps,'pending':pending,'warnings':warnings,
-            'notice':'반복 주간 시간표입니다. 미지정 시간·실습반을 확인해야 공강을 계산합니다. 휴강·시험·공휴일은 별도 확인하세요.'}
+            'gap_threshold_minutes':MIN_GAP_MINUTES,
+            'notice':'반복 주간 시간표입니다. 20분을 초과한 빈 시간만 공강으로 표시합니다. 미지정 시간·실습반을 확인해야 공강을 계산합니다. 휴강·시험·공휴일은 별도 확인하세요.'}
 
 
 class Tables(HTMLParser):

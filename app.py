@@ -132,6 +132,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         routes = {'/': ('web/index.html','text/html; charset=utf-8'),
+                  '/settings': ('web/index.html','text/html; charset=utf-8'),
+                  '/settings/': ('web/index.html','text/html; charset=utf-8'),
                   '/advanced': ('web/advanced.html','text/html; charset=utf-8'),
                   '/simple.css': ('web/simple.css','text/css; charset=utf-8'),
                   '/simple.js': ('web/simple.js','text/javascript; charset=utf-8'),

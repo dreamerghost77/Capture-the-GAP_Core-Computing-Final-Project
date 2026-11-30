@@ -10,6 +10,7 @@ import re
 
 from campus import DEFAULT_WEIGHTS
 from planner import FEATURES, TASKS, clock, dijkstra, graph_of, number, path_to, recommend
+from snu_catalog import MIN_GAP_MINUTES
 
 # These are product policy values, not surveyed measurements of these facilities.
 # Teaching buildings are fallback study locations, rather than verified reading rooms.
@@ -185,6 +186,9 @@ def recommend_automatic(store, payload):
             'ranking_weights': ranking_weights,
             'model_defaults': {'speed_m_per_min': speed, 'classroom_indoor_minutes': classroom_indoor,
                                'named_space_indoor_minutes': room_indoor, 'suitability_measured': False}}
+    if finish - begin <= MIN_GAP_MINUTES:
+        base.update(gap_not_eligible=True, gap_issue='20분 이하의 빈 시간은 공강 추천에서 제외합니다.')
+        return base
     if base['missing_bindings']:
         return base
     endpoints = [{'id': p['id'], 'name': p['name'], 'lat': p['lat'], 'lng': p['lng'], 'source_url': p.get('source_url')} for p in places.values()]

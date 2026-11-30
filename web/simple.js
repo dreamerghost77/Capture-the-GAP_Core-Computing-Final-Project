@@ -69,9 +69,13 @@
     if (!r.ok) throw Error(body.error || '요청을 처리하지 못했어요.');
     return body;
   }
-  function tab(name) {
+  function tab(name, navigate=true) {
     for (const key of ['schedule','places']) {const active = key === name;$(key+'Panel').hidden = !active;$(key+'Tab').classList.toggle('active',active);$(key+'Tab').setAttribute('aria-pressed',String(active));}
+    const path = name === 'places' ? '/settings' : '/';
+    if (navigate && location.pathname !== path) history.pushState(null,'',path);
   }
+  window.addEventListener('popstate',()=>tab(location.pathname.startsWith('/settings')?'places':'schedule',false));
+  tab(location.pathname.startsWith('/settings')?'places':'schedule',false);
   function invalidate() {generation++;$('recommendations').hidden = true;$('recommendations').replaceChildren();}
   const goal = g => state.gaps[g.id] || {task:'study',min_activity:20,buffer:5};
   const display = p => p.building_number ? `${p.building_number}동 · ${p.name}` : p.name;
@@ -91,11 +95,37 @@
     renderCourses();
     const pending = schedule?.pending || [], conflicts = schedule?.conflicts || [];
     $('scheduleWarnings').innerHTML = [...pending.map(p => `<p class="warning">${esc(p.title)}: ${esc(p.message)}</p>`),...conflicts.map(c=>`<p class="warning">${DAYS[c.weekday]}요일 ${esc(c.first.title)} · ${esc(c.second.title)} 시간이 겹쳐요.</p>`)].join('');
-    $('weekSchedule').innerHTML = schedule ? DAYS.map((day,i) => {
-      const rows = schedule.meetings[String(i)] || [];
-      return rows.length ? `<div class="week-day"><strong>${day}</strong><div>${rows.map(m=>`<p>${esc(m.start)}–${esc(m.end)} ${esc(m.title)}<br><span>${esc(m.node_label || '강의실 미정')}</span></p>`).join('')}</div></div>` : '';
-    }).join('') : '';
+    renderWeek();
     renderGaps();
+  }
+  const minuteOf = text => {const [h,m]=text.split(':').map(Number);return h*60+m;};
+  function courseColor(id) {
+    const palette=[['#e5edfc','#385b8f'],['#f9e4db','#945b44'],['#e7e4f6','#67588b'],['#dfeee5','#416c54'],['#faefcf','#8b702d'],['#f3e2ed','#87526e']];
+    let hash=0;for(const c of id)hash=(hash*31+c.charCodeAt(0))>>>0;return palette[hash%palette.length];
+  }
+  function layoutWeekMeetings(meetings) {
+    const sorted=[...meetings].sort((a,b)=>minuteOf(a.start)-minuteOf(b.start)||minuteOf(a.end)-minuteOf(b.end));
+    const groups=[];let group=[],until=-1;
+    for(const m of sorted){if(group.length && minuteOf(m.start)>=until){groups.push(group);group=[];until=-1;}group.push(m);until=Math.max(until,minuteOf(m.end));}if(group.length)groups.push(group);
+    return groups.flatMap(ms=>{const ends=[],items=[];for(const m of ms){let lane=ends.findIndex(end=>end<=minuteOf(m.start));if(lane<0)lane=ends.length;ends[lane]=minuteOf(m.end);items.push({m,lane});}return items.map(item=>({...item,lanes:ends.length}));});
+  }
+  function renderWeek() {
+    const meetings=schedule?.meetings || {}, all=Object.values(meetings).flat();
+    const dayCount=Math.max(5,...all.map(m=>m.weekday+1));
+    const first=Math.floor(Math.min(540,...all.map(m=>minuteOf(m.start)))/60);
+    const last=Math.ceil(Math.max(1080,...all.map(m=>minuteOf(m.end)))/60),span=(last-first)*60;
+    const hours=Array.from({length:last-first},(_,i)=>first+i);
+    const credits=(schedule?.selected_courses || []).reduce((sum,c)=>sum+(Number(c.credits)||0),0);
+    $('scheduleCredits').textContent=`2026 · 2학기${all.length?` · ${num(credits)}학점`:''}`;
+    let html=`<div class="week-grid" style="--week-days:${dayCount};--week-hours:${last-first}"><div class="grid-corner"></div>${DAYS.slice(0,dayCount).map(d=>`<div class="grid-day-label">${d}</div>`).join('')}<div class="grid-axis" aria-hidden="true">${hours.map(h=>`<span style="top:${(h-first)*60/span*100}%">${String(h).padStart(2,'0')}</span>`).join('')}</div>`;
+    for(let day=0;day<dayCount;day++) {
+      const gaps=(schedule?.gaps || []).map((g,i)=>({g,i})).filter(({g})=>g.weekday===day && g.applicable!==false);
+      html+=`<div class="grid-day-column" aria-label="${DAYS[day]}요일">${gaps.map(({g,i})=>`<button type="button" class="week-gap ${activeGapId===g.id?'active':''}" data-week-gap="${i}" style="top:${(minuteOf(g.start_time)-first*60)/span*100}%;height:calc(${g.minutes/span*100}% - 2px)" aria-label="${DAYS[day]} ${esc(g.start_time)}–${esc(g.end_time)} ${g.minutes}분 공강 선택">${g.minutes>=35?`${g.minutes}분 공강`:'공강'}</button>`).join('')}${layoutWeekMeetings(meetings[String(day)] || []).map(({m,lane,lanes})=>{
+        const [bg,ink]=courseColor(m.course_id);
+        return `<button type="button" class="week-class" data-week-course="${esc(m.course_id)}" style="--block-bg:${bg};--block-ink:${ink};top:${(minuteOf(m.start)-first*60)/span*100}%;height:calc(${(minuteOf(m.end)-minuteOf(m.start))/span*100}% - 2px);left:calc(${lane/lanes*100}% + 1px);width:calc(${100/lanes}% - 2px)" title="${esc(m.title)} · ${esc(m.start)}–${esc(m.end)} · ${esc(m.room || '강의실 미정')}" aria-label="${esc(m.title)} ${DAYS[day]} ${esc(m.start)}–${esc(m.end)} ${esc(m.node_label || m.room || '강의실 미정')} 수정"><strong>${esc(m.title)}</strong><small>${esc(m.room || '강의실 미정')}</small><time>${esc(m.start)}–${esc(m.end)}</time></button>`;
+      }).join('')}</div>`;
+    }
+    $('weekSchedule').innerHTML=html+'</div>';
   }
   function renderGaps() {
     const gaps = schedule?.gaps || [];
@@ -103,7 +133,7 @@
     $('gaps').innerHTML = gaps.length ? gaps.map((g,i) => {
       const v = goal(g);
       return `<article class="gap-row ${activeGapId===g.id?'selected':''}" data-gap-id="${esc(g.id)}"><div class="gap-main"><div class="gap-time"><strong><span class="day">${DAYS[g.weekday]}</span>${esc(g.start_time)}–${esc(g.end_time)}</strong><small>${g.minutes}분 · ${esc(g.previous.room || '?')} → ${esc(g.next.room || '?')}</small></div><select aria-label="${DAYS[g.weekday]} ${g.start_time} 공강 목적" data-gap-setting="task">${Object.entries(TASKS).map(([key,label])=>`<option value="${key}" ${v.task===key?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="primary" data-recommend="${i}" ${g.applicable===false?'disabled':''}>추천</button></div>${g.applicable===false?'<p class="small muted">앞뒤 강의의 강의실을 확인하세요.</p>':''}<details><summary>시간 여유 설정</summary><div class="gap-settings"><label>최소 활동 <input aria-label="최소 활동" type="number" min="1" max="480" step="1" data-gap-setting="min_activity" value="${v.min_activity}">분</label><label>수업 전 여유 <input aria-label="수업 전 여유" type="number" min="0" max="120" step="1" data-gap-setting="buffer" value="${v.buffer}">분</label></div></details></article>`;
-    }).join('') : `<div class="panel empty">${schedule?.pending?.length || schedule?.conflicts?.length ? '수업 시간·실습반을 확인하면 공강을 찾아드려요.' : state.timetable.course_ids.length ? '같은 요일의 겹치지 않는 수업을 두 개 이상 담아보세요.' : '강의를 담으면 수업 사이의 공강이 여기에 나와요.'}</div>`;
+    }).join('') : `<div class="panel empty">${schedule?.pending?.length || schedule?.conflicts?.length ? '수업 시간·실습반을 확인하면 공강을 찾아드려요.' : state.timetable.course_ids.length ? '20분을 초과한 공강이 없어요. 20분 이하의 빈 시간은 제외합니다.' : '강의를 담으면 20분을 초과한 공강을 찾아드려요.'}</div>`;
   }
   async function rebuild() {
     const token = ++scheduleGeneration;invalidate();schedule = null;renderSchedule();persist();
@@ -129,7 +159,8 @@
   }
   function selectionCounts() {
     $('selectionBadge').textContent = state.selected.length;$('selectedCount').textContent = state.selected.length;
-    $('chosenSummary').textContent = state.selected.length ? `선택한 ${state.selected.length}곳만 비교합니다.` : '선택한 장소가 없습니다.';
+    $('chosenSummary').textContent = state.selected.length ? `선택한 ${state.selected.length}곳과 평가·중요도를 모든 공강에 적용합니다.` : '선택한 장소가 없습니다.';
+    $('commonSettingsSummary').textContent=state.selected.length?`저장한 ${state.selected.length}개 건물의 평가·중요도를 모든 공강에서 공통으로 사용해요.`:'건물을 한 번 고르면 모든 공강에 같은 설정을 적용해요.';
   }
   function renderBuildings() {
     const query = $('buildingQuery').value.replace(/\s/g,'').toLowerCase();
@@ -161,7 +192,7 @@
     if (badTime) {badTime.closest('details').open = true;badTime.reportValidity();return;}
     const badRating = $('placeRatings').querySelector('input:invalid');
     if (badRating) {tab('places');badRating.closest('details').open = true;badRating.reportValidity();return;}
-    activeGapId = g.id;invalidate();renderGaps();
+    activeGapId = g.id;invalidate();renderGaps();renderWeek();
     if (!state.selected.length) {notice('먼저 비교할 건물을 골라주세요.');tab('places');$('buildingQuery').focus();return;}
     if (!Object.values(state.weights).some(v=>v>0)) {notice('하나 이상의 중요도를 0보다 높여주세요.',true);tab('places');return;}
     tab('schedule');const token = generation, v = goal(g);
@@ -200,6 +231,14 @@
   $('scheduleTab').addEventListener('click',()=>tab('schedule'));
   $('placesTab').addEventListener('click',()=>tab('places'));
   $('editPlaces').addEventListener('click',()=>{tab('places');$('buildingQuery').focus();});
+  $('weekSchedule').addEventListener('click',e=>{
+    const course=e.target.closest('[data-week-course]');
+    if(course){const editor=[...$('myCourses').querySelectorAll('[data-course-editor]')].find(el=>el.dataset.courseEditor===course.dataset.weekCourse);if(editor){editor.open=true;editor.scrollIntoView({behavior:'smooth',block:'center'});editor.querySelector('summary').focus();}return;}
+    const button=e.target.closest('[data-week-gap]');if(!button)return;
+    const g=schedule?.gaps[Number(button.dataset.weekGap)];if(!g)return;
+    if(activeGapId!==g.id)invalidate();activeGapId=g.id;renderGaps();renderWeek();
+    const row=[...$('gaps').querySelectorAll('[data-gap-id]')].find(row=>row.dataset.gapId===g.id);row?.scrollIntoView({behavior:'smooth',block:'nearest'});row?.querySelector('select').focus();
+  });
   $('courseQuery').addEventListener('input',()=>{searchGeneration++;clearTimeout(searchTimer);searchTimer=setTimeout(()=>search(1),180);});
   $('prevPage').addEventListener('click',()=>search(pageNumber-1));$('nextPage').addEventListener('click',()=>search(pageNumber+1));
   $('courseResults').addEventListener('click',e=>{
@@ -247,8 +286,9 @@
   $('resetWeights').addEventListener('click',()=>{state.weights=Object.fromEntries(Object.keys(CRITERIA).map(k=>[k,3]));invalidate();persist();renderWeights();});
   $('usePlaces').addEventListener('click',()=>{
     if(!state.selected.length){notice('비교할 건물을 하나 이상 선택하세요.',true);return;}
-    const g=schedule?.gaps.find(g=>g.id===activeGapId);
-    if(g)recommend(g);else{tab('schedule');notice('추천받을 공강에서 목적을 고른 뒤 추천을 누르세요.');}
+    const invalid=$('placeRatings').querySelector('input:invalid');if(invalid){invalid.closest('details').open=true;invalid.reportValidity();return;}
+    if(!Object.values(state.weights).some(v=>v>0)){notice('하나 이상의 중요도를 0보다 높여주세요.',true);return;}
+    persist();tab('schedule');notice('건물 설정을 저장했어요. 모든 공강에서 같은 평가·중요도를 사용합니다.');
   });
   $('exportSettings').addEventListener('click',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'}));
@@ -266,7 +306,7 @@
   });
   $('clearSettings').addEventListener('click',()=>{if(!confirm('시간표와 장소·평가 설정을 모두 초기화할까요?'))return;state=defaults();activeGapId=null;notice();$('courseQuery').value='';$('courseSearchArea').hidden=true;searchGeneration++;renderBuildings();renderRatings();renderWeights();rebuild();});
   async function init() {
-    renderCourses();renderGaps();renderRatings();renderWeights();
+    renderCourses();renderWeek();renderGaps();renderRatings();renderWeights();
     try {
       const data=await api('/api/campus/candidates');
       buildings=data.records.filter(p=>p.scope!=='named_space' && p.location_known!==false && Number.isFinite(p.lat) && Number.isFinite(p.lng));
