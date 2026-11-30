@@ -2,6 +2,10 @@
 
 `python app.py --no-browser`로 실행한 뒤 **내 시간표**에서 시작한다. 추가 Python 패키지 없이 SQLite에 장소·보행로·강의실 연결을 저장한다. 저장 파일은 기본적으로 `data/campus_local.sqlite3`이며 Git에서는 제외된다. 다른 개인 데이터베이스는 `--campus-db /path/to/campus.sqlite3`로 지정한다.
 
+## GitHub Pages
+
+[Pages 안내](PAGES.md)에 따라 정적 배포할 수 있다. `build_pages.py`는 개인 SQLite를 읽지 않고 고정 공개 원본에서 새 저장소와 경로 그래프를 만든다. 브라우저의 `pages-engine.js`는 같은 정책 기본값·그래프를 사용해 시간표·공강·다익스트라·가중치 추천을 계산한다. Python 엔진과의 결과 비교 및 실제 정적 서버 검증을 포함한다. 기본 화면의 공통 설정과 기능은 유지하며 고급 서버 자료 편집은 Python 앱에서 제공한다.
+
 ## 간단 화면 사용법
 
 기본 화면의 메뉴는 **내 시간표 / 건물 설정** 두 개다.

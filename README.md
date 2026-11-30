@@ -2,7 +2,13 @@
 
 시간표의 공강마다 **직접 고른 건물**을 내 평가와 중요도로 비교합니다. 기본 메뉴는 **내 시간표 / 건물 설정** 두 개입니다.
 
-## 실행
+## 설치 없이 웹에서 실행
+
+[GitHub Pages 웹 실행](https://dreamerghost77.github.io/Capture-the-GAP_Core-Computing-Final-Project/)
+
+첫 배포 전에는 **Settings → Pages → Source: GitHub Actions**를 선택한 뒤 **Actions → GitHub Pages → Run workflow**를 실행합니다. 배포가 완료되면 위 주소에서 바로 사용할 수 있고, 이후 `main` 푸시마다 자동 갱신됩니다. [Pages 설정 안내](PAGES.md)를 참고하세요.
+
+## 내 PC에서 실행
 
 GitHub의 **Code → Download ZIP**으로 내려받아 압축을 모두 풀고 실행합니다. Python 3.10 이상만 필요하며 추가 패키지는 없습니다.
 
@@ -43,7 +49,7 @@ Windows에서는 `start_windows.bat`를 더블클릭할 수 있습니다. macOS�
 
 ## 검증
 
-Python 테스트 139개와 실제 Chromium의 간단 화면·고급 화면을 검증했습니다. 간단 화면 검증은 실제 강좌 3개와 공강 4개, 건물 선택, 평가·중요도 변경에 따른 순위 역전, 저장 복원, 20분/21분 경계, 주간 격자의 겹침·주말·시간 범위, 모든 공강에서 공통 설정 재사용, 모바일 390px, 외부 요청·브라우저 오류 없음, 공용 DB 불변을 포함합니다.
+Python 테스트 145개와 실제 Chromium의 간단 화면·고급 화면을 검증했습니다. 간단 화면 검증은 실제 강좌 3개와 공강 4개, 건물 선택, 평가·중요도 변경에 따른 순위 역전, 저장 복원, 20분/21분 경계, 주간 격자의 겹침·주말·시간 범위, 모든 공강에서 공통 설정 재사용, 모바일 390px, 외부 요청·브라우저 오류 없음, 공용 DB 불변을 포함합니다.
 
 ```bash
 python -m unittest discover -s . -q
@@ -53,7 +59,7 @@ node --check web/campus.js
 node test_web_state.cjs
 ```
 
-Playwright·Chromium이 있는 개발 환경에서는 `python tests/browser_simple.py`로 기본 화면을, `python tests/browser_campus.py`와 `python tests/browser_campus_auto.py`로 고급 화면을 검사합니다. 앱 실행에는 브라우저 테스트 도구가 필요 없습니다.
+Playwright·Chromium이 있는 개발 환경에서는 `python tests/browser_simple.py`로 기본 화면을, `python tests/browser_campus.py`와 `python tests/browser_campus_auto.py`로 고급 화면을 검사합니다. `python tests/browser_pages.py`는 프로젝트 하위 경로에서 서버 API 없이 Pages 전체 흐름을 검사합니다. 앱 실행에는 브라우저 테스트 도구가 필요 없습니다.
 
 이하 JSON·콘솔 방식은 고급 사용법입니다. 해당 방식은 기존 활동시간×적합도 점수와 운영시간·식사 조건을 유지합니다.
 

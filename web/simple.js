@@ -64,6 +64,7 @@
     catch {$('saveStatus').textContent = '저장·도움말에서 파일로 보관하세요';}
   }
   async function api(url, data) {
+    if (window.GapPagesClient) return window.GapPagesClient.request(url,data);
     const r = await fetch(url,data === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const body = await r.json();
     if (!r.ok) throw Error(body.error || '요청을 처리하지 못했어요.');
@@ -71,11 +72,12 @@
   }
   function tab(name, navigate=true) {
     for (const key of ['schedule','places']) {const active = key === name;$(key+'Panel').hidden = !active;$(key+'Tab').classList.toggle('active',active);$(key+'Tab').setAttribute('aria-pressed',String(active));}
-    const path = name === 'places' ? '/settings' : '/';
-    if (navigate && location.pathname !== path) history.pushState(null,'',path);
+    const path = window.GapPagesClient ? window.GapPagesClient.viewUrl(name) : name === 'places' ? '/settings' : '/';
+    if (navigate && location.pathname+location.search !== path) history.pushState(null,'',path);
   }
-  window.addEventListener('popstate',()=>tab(location.pathname.startsWith('/settings')?'places':'schedule',false));
-  tab(location.pathname.startsWith('/settings')?'places':'schedule',false);
+  const isSettingsPage=()=>window.GapPagesClient ? window.GapPagesClient.isSettingsPage() : location.pathname.startsWith('/settings');
+  window.addEventListener('popstate',()=>tab(isSettingsPage()?'places':'schedule',false));
+  tab(isSettingsPage()?'places':'schedule',false);
   function invalidate() {generation++;$('recommendations').hidden = true;$('recommendations').replaceChildren();}
   const goal = g => state.gaps[g.id] || {task:'study',min_activity:20,buffer:5};
   const display = p => p.building_number ? `${p.building_number}동 · ${p.name}` : p.name;
@@ -307,6 +309,8 @@
   $('clearSettings').addEventListener('click',()=>{if(!confirm('시간표와 장소·평가 설정을 모두 초기화할까요?'))return;state=defaults();activeGapId=null;notice();$('courseQuery').value='';$('courseSearchArea').hidden=true;searchGeneration++;renderBuildings();renderRatings();renderWeights();rebuild();});
   async function init() {
     renderCourses();renderWeek();renderGaps();renderRatings();renderWeights();
+    const loadingMessage='웹 실행 자료를 불러오는 중이에요. 처음 접속할 때는 잠시 걸릴 수 있어요.';
+    if(window.GapPagesClient)notice(loadingMessage);
     try {
       const data=await api('/api/campus/candidates');
       buildings=data.records.filter(p=>p.scope!=='named_space' && p.location_known!==false && Number.isFinite(p.lat) && Number.isFinite(p.lng));
@@ -314,6 +318,7 @@
       const oldCount=state.selected.length;state.selected=state.selected.filter(id=>buildings.some(p=>p.id===id));
       if(oldCount!==state.selected.length)notice('현재 자료에서 찾을 수 없는 건물은 선택에서 제외했어요.');
       ready=true;renderBuildings();renderRatings();await rebuild();
+      if($('notice').textContent===loadingMessage)notice();
     }catch(e){notice('자료를 불러오지 못했어요. '+e.message,true);}
   }
   init();
