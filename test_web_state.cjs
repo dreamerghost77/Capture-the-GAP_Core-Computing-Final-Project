@@ -2,7 +2,7 @@
 const path=require('path');
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const fixtures=JSON.parse(fs.readFileSync(path.join(__dirname,'tests/ui_fixtures.json'),'utf8'));
-const source=fs.readFileSync(path.join(__dirname,'web/index.html'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'web/advanced.html'),'utf8');
 const ids=[...source.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
 const elements=new Map();function el(id){if(!elements.has(id))elements.set(id,{id,value:'',checked:false,hidden:false,innerHTML:'',textContent:'',disabled:false,dataset:{},events:{},classList:{toggle(){},add(){},remove(){}},setAttribute(){},removeAttribute(){},addEventListener(type,fn){(this.events[type]??=[]).push(fn);},scrollIntoView(){},setCustomValidity(){},append(){},remove(){},click(){}});return elements.get(id);}ids.forEach(el);el('courseStatus').value='설강';
 const courses=new Map(fixtures.all_courses.map(c=>[c.id,c]));

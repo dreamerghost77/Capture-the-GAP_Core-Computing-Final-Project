@@ -130,5 +130,52 @@ class AutomaticCampusTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.store.recommend_gap(dict(self.query,**changes))
 
+    def test_personal_ratings_and_importance_reverse_ranking_before_limit(self):
+        near = point('near', '직접 고른 가까운 건물', 'library', 37.4605)
+        far = point('far', '직접 고른 집중 건물', 'library', 37.4605)
+        far['lng'] = 126.9507
+        self.store.save_place(near);self.store.save_place(far)
+        before = self.store.export_snapshot()
+        ratings = {'near': {'quiet': 0, 'facility': 1}, 'far': {'quiet': 1, 'facility': 0}}
+        query = dict(self.query, place_ids=['near','far'], place_ratings=ratings, limit=1)
+        weights = {'quiet': 5, 'uncrowded': 0, 'facility': 0, 'preference': 0, 'travel': 0}
+        focused = self.store.recommend_gap(dict(query, ranking_weights=weights))
+        self.assertEqual(focused['ranked_plans'][0]['place_id'], 'far')
+        self.assertEqual(focused['ranked_plans'][0]['score'], 100)
+        self.assertEqual(focused['ranked_plan_count'], 2)
+        facility = dict(weights, quiet=0, facility=5)
+        equipped = self.store.recommend_gap(dict(query, ranking_weights=facility))
+        self.assertEqual(equipped['ranked_plans'][0]['place_id'], 'near')
+        distance = dict(weights, quiet=0, travel=5)
+        closest = self.store.recommend_gap(dict(query, ranking_weights=distance))
+        self.assertEqual(closest['ranked_plans'][0]['place_id'], 'near')
+        self.assertGreater(focused['ranked_plans'][0]['travel_minutes'], closest['ranked_plans'][0]['travel_minutes'])
+        self.assertEqual(before, self.store.export_snapshot())
+
+    def test_user_selected_buildings_are_eligible_for_their_chosen_purpose(self):
+        weights = {'quiet': 1, 'uncrowded': 1, 'facility': 1, 'preference': 1, 'travel': 1}
+        query = dict(self.query,task='rest',place_ids=['library'],ranking_weights=weights)
+        result = self.store.recommend_gap(query)
+        self.assertEqual([p['place_id'] for p in result['ranked_plans']], ['library'])
+        # The legacy purpose policy is retained for requests without personal weights.
+        del query['ranking_weights']
+        self.assertFalse(self.store.recommend_gap(query)['ranked_plans'])
+
+    def test_personal_input_validation_is_strict(self):
+        valid = {'quiet': 1, 'uncrowded': 1, 'facility': 1, 'preference': 1, 'travel': 1}
+        invalid = [
+            {'place_ratings': []}, {'place_ratings': {'missing': {'quiet': .5}}},
+            {'place_ratings': {'library': {'quiet': -1}}},
+            {'place_ratings': {'library': {'quiet': float('nan')}}},
+            {'place_ratings': {'library': {'quiet': True}}},
+            {'place_ratings': {'library': {'made_up': .5}}},
+            {'ranking_weights': {}}, {'ranking_weights': []},
+            {'ranking_weights': dict.fromkeys(valid, 0)},
+            {'ranking_weights': dict(valid, travel=-1)},
+        ]
+        for changes in invalid:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.store.recommend_gap(dict(self.query, **changes))
+
 
 if __name__=='__main__':unittest.main()

@@ -58,7 +58,7 @@ class DisplayDataTests(unittest.TestCase):
                 values=dict(attrs)
                 if 'id' in values:self.ids.append(values['id'])
                 if tag=='script' and 'src' in values:self.assets.append(values['src'])
-        parser=IDs();parser.feed((ROOT/'web/index.html').read_text())
+        parser=IDs();parser.feed((ROOT/'web/advanced.html').read_text())
         self.assertEqual(len(parser.ids),len(set(parser.ids)))
         script=(ROOT/'web/app.js').read_text()
         literal_ids=set(re.findall(r"\$\('([^']+)'\)",script))
@@ -83,7 +83,7 @@ class HttpTests(unittest.TestCase):
         response=connection.getresponse();status=response.status;raw=response.read();connection.close()
         return status,raw
     def test_static_routes(self):
-        for path in ('/','/style.css','/app.js','/api/demo'):
+        for path in ('/','/advanced','/simple.css','/simple.js','/style.css','/app.js','/api/demo'):
             status,body=self.request(path)
             self.assertEqual(status,200);self.assertTrue(body)
     def test_actual_catalog_search(self):

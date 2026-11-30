@@ -42,7 +42,7 @@ def main():
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 base = f'http://127.0.0.1:{server.server_port}'
-                page.goto(base)
+                page.goto(base + '/advanced')
                 page.locator('[data-view="campus"]').click()
                 expect(page.locator('#campusSummary')).to_contain_text('0개 장소')
                 page.locator('[data-campus-pane="places"]').click()

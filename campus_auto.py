@@ -89,13 +89,15 @@ def resolve_classroom(label, state, *, meeting=None, indoor_minutes=2):
             'source_url': p['source_url'], 'reason': reason}
 
 
-def _profile(record, task):
+def _profile(record, task, overrides=None):
     quiet, uncrowded, preference, facility = PROFILES.get(record['category'], PROFILES['other'])
     defaults = {'quiet': quiet, 'uncrowded': uncrowded, 'preference': preference,
                 'facility': dict(zip(TASKS, facility))[task]}
     scores, modeled = {}, []
     for key in FEATURES:
-        value = (record.get('facility') or {}).get(task) if key == 'facility' else record.get(key)
+        value = (overrides or {}).get(key)
+        if value is None:
+            value = (record.get('facility') or {}).get(task) if key == 'facility' else record.get(key)
         if value is None:
             scores[key] = defaults[key]
             modeled.append(key)
@@ -144,6 +146,29 @@ def recommend_automatic(store, payload):
     candidates = {p['id']: p for p in state['candidates']}
     if selected is not None and any(i not in candidates for i in selected):
         raise ValueError('등록된 공강 후보를 선택하세요.')
+    ratings = payload.get('place_ratings', {})
+    if not isinstance(ratings, dict) or any(pid not in candidates for pid in ratings):
+        raise ValueError('건물별 평가는 등록된 후보 ID를 키로 갖는 객체입니다.')
+    for scores in ratings.values():
+        if not isinstance(scores, dict) or set(scores) - set(FEATURES):
+            raise ValueError('건물 평가는 집중도·쾌적함·시설·선호도 항목입니다.')
+        for key, value in scores.items():
+            number(value, key, 0, 1)
+    ranking_weights = payload.get('ranking_weights')
+    if ranking_weights is not None:
+        if not isinstance(ranking_weights, dict) or set(ranking_weights) != set(FEATURES) | {'travel'}:
+            raise ValueError('개인 중요도는 quiet, uncrowded, facility, preference, travel 다섯 항목입니다.')
+        for key, value in ranking_weights.items():
+            number(value, key, 0, 100)
+        weight_sum = sum(ranking_weights.values())
+        if weight_sum <= 0:
+            raise ValueError('중요도 중 하나 이상을 0보다 크게 설정하세요.')
+        ranking_weights = {key: value / weight_sum for key, value in ranking_weights.items()}
+        # The existing planner still enforces all time constraints. The personal
+        # weighted score is applied to every feasible plan before limiting results.
+        weights = {key: ranking_weights[key] for key in FEATURES}
+        if not sum(weights.values()):
+            weights = DEFAULT_WEIGHTS[q['task']]
     resolution = {side: resolve_classroom(q[side], state, meeting=payload.get(side + '_meeting'), indoor_minutes=classroom_indoor)
                   for side in ('start', 'end')}
     assumptions = [
@@ -157,6 +182,7 @@ def recommend_automatic(store, payload):
             'missing_bindings': [q[k] for k in ('start','end') if not resolution[k]['resolved']],
             'resolution': resolution, 'direct_trip': None, 'assumptions': assumptions,
             'respect_availability': respect, 'weights': weights, 'candidate_count': len(candidates),
+            'ranking_weights': ranking_weights,
             'model_defaults': {'speed_m_per_min': speed, 'classroom_indoor_minutes': classroom_indoor,
                                'named_space_indoor_minutes': room_indoor, 'suitability_measured': False}}
     if base['missing_bindings']:
@@ -182,7 +208,7 @@ def recommend_automatic(store, payload):
     for cid, record in candidates.items():
         if selected is not None and cid not in selected:
             continue
-        if record.get('purposes') and q['task'] not in record['purposes']:
+        if record.get('purposes') and q['task'] not in record['purposes'] and not (ranking_weights is not None and selected is not None):
             rejected.append({'place_id':cid,'place':record['name'],'reason':'선택한 공강 목적과 맞지 않는 시설 종류'})
             continue
         anchor = cid if cid in places else record.get('parent_place_id')
@@ -192,7 +218,7 @@ def recommend_automatic(store, payload):
         if respect and (record.get('accessible') is not True or not isinstance(record.get('hours'), dict) or str(q['weekday']) not in record['hours']):
             rejected.append({'place_id':cid,'place':record['name'],'reason':'운영시간·이용권한 미확인'})
             continue
-        scores, modeled = _profile(record, q['task'])
+        scores, modeled = _profile(record, q['task'], ratings.get(cid))
         virtual = '__auto_candidate:' + cid
         nodes[virtual] = {'id':virtual, 'name':record['name']}
         indoors = room_indoor if record.get('scope') == 'named_space' else 0
@@ -203,7 +229,8 @@ def recommend_automatic(store, payload):
                  facility={t:scores['facility'] for t in TASKS},
                  source_note=record.get('source_note') or '카테고리별 모델 기본값 (미실측)')
         planner_places.append(p)
-        details[virtual] = {'record':record,'anchor':anchor,'modeled_fields':modeled,'indoor':indoors}
+        details[virtual] = {'record':record,'anchor':anchor,'modeled_fields':modeled,'indoor':indoors,
+                            'user_rated_fields': list(ratings.get(cid, {}))}
     data = {'nodes':list(nodes),'edges':edges,'places':planner_places,'weights':{t:weights for t in TASKS},
             'request':dict(q,start='__auto_start',end='__auto_end',meal_required=False,meal_minutes=0)}
     result = recommend(data)
@@ -228,6 +255,14 @@ def recommend_automatic(store, payload):
             'estimated': any(directed[(a,b)].get('kind')!='verified' for a,b in zip(ids,ids[1:])),
             'indoor_minutes':resolution['start']['indoor_minutes']+resolution['end']['indoor_minutes'],
             'path':[q['start'],q['end']]}
+    if ranking_weights is not None:
+        for plan in result['ranked_plans']:
+            available = finish - begin - q['buffer']
+            travel_score = max(0, min(1, 1 - plan['walk_minutes'] / available))
+            plan['ranking_components'] = dict(plan['components'], travel=travel_score)
+            plan['score'] = 100 * sum(ranking_weights[key] * value
+                                      for key, value in plan['ranking_components'].items())
+        result['ranked_plans'].sort(key=lambda p: (-p['score'], p['walk_minutes'], p['place']))
     ranked_plan_count = len(result['ranked_plans'])
     result['ranked_plans'] = result['ranked_plans'][:limit]
     for plan in result['ranked_plans']:
@@ -236,6 +271,7 @@ def recommend_automatic(store, payload):
         plan.update(place_id=record['id'],place=record['name'],category=record['category'],
                     estimated=True, suitability_estimated=bool(detail['modeled_fields']),
                     modeled_score_fields=detail['modeled_fields'], anchor_place_id=detail['anchor'],
+                    user_rated_fields=detail['user_rated_fields'],
                     location_status=record.get('location_status'), source_date=record.get('source_date'))
         plan['outbound_minutes'] = plan['walk_minutes'] - plan['inbound_minutes']
         plan['travel_minutes'] = plan['walk_minutes']
@@ -254,6 +290,8 @@ def recommend_automatic(store, payload):
             plan['path_coordinates'][side]=coords
             plan[side+'_path'] = [q['start'],record['name']] if side=='inbound' else [record['name'],q['end']]
         plan['explanation'] = f"공강 {finish-begin:g}분에서 이동 {plan['travel_minutes']:.1f}분과 준비 {q['buffer']:g}분을 고려한 연속 활동 {plan['activity_minutes']:.1f}분; 목적 적합도 {plan['quality']:.2f}"
+        if ranking_weights is not None:
+            plan['explanation'] = '건물 평가와 이동 여유에 선택한 중요도를 곱해 합산한 점수입니다. 이동 점수는 준비 시간을 제외한 공강에서 이동에 쓰지 않는 시간의 비율입니다.'
         plan['score_source'] = '모델 기본값과 사용자 입력값' if detail['modeled_fields'] else '사용자가 저장한 평가'
         plan['location_note'] = '상위 건물까지의 경로와 실내 이동 모델을 사용합니다. 호실 좌표를 생성하지 않았습니다.' if record.get('scope')=='named_space' else '건물 대표 위치를 기준으로 계산합니다.'
     for item in result['rejected']:

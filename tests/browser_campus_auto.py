@@ -56,7 +56,7 @@ def main():
                         route.abort()
 
                 page.route('**/*', offline)
-                page.goto(base)
+                page.goto(base + '/advanced')
                 page.locator('[data-view="timetable"]').click()
                 for code, course_id in zip(FIXTURE['search_codes'], FIXTURE['course_ids']):
                     page.locator('#courseSearch').fill(code)
