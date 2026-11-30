@@ -1,0 +1,4 @@
+# Retain source bytes for SHA-256 verification on every checkout platform.
+data/campus_sources/snu_ieum*.json -text
+data/campus_sources/student_room_sources/** -text
+data/campus_sources/*.csv -text

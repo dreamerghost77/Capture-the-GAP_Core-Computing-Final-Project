@@ -1,0 +1,12 @@
+{
+  "acquired_at": "2026-11-29T09:31:14+00:00",
+  "download_url": "https://raw.githubusercontent.com/sesepark/snu-ieum/e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340/data/campus/campus-draft.json",
+  "repository": "https://github.com/sesepark/snu-ieum",
+  "commit": "e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340",
+  "path": "data/campus/campus-draft.json",
+  "sha256": "3d8d3865c418006f0670743d24212e9c49c7856528240236712be57aa5850948",
+  "bytes": 1813757,
+  "upstream_snapshot_version": "campus-20261031",
+  "original_source": "OSM and SNU campus map facts, republished in public GitHub snapshot",
+  "acquisition": "downloaded fixed-commit raw bytes over verified HTTPS; not a fresh query to original map services"
+}

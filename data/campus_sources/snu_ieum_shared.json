@@ -1,0 +1,3665 @@
+{
+  "manifest": {
+    "version": "shared-draft-20261026",
+    "generatedAt": "2026-10-29T05:15:24.974Z",
+    "publication": "prototype",
+    "selectionReason": "기기원 보유기기의 서로 다른 분석 방식과 공대 공식 지원시설의 학술 공간을 골랐다. 장비 20개·공간 12곳의 사실 메타데이터 검수 초안으로 사람 승인 전이다. 전수 조사나 이용 가능 보장이 아니다.",
+    "schemaVersion": 1
+  },
+  "departments": [
+    {
+      "id": "cee",
+      "name": "건설환경도시공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "건축학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "기계공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "industrial",
+      "name": "산업공학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "에너지자원공학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "nuclear",
+      "name": "원자핵공학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "materials",
+      "name": "재료공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "ece",
+      "name": "전기·정보공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "naval",
+      "name": "조선해양공학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "cse",
+      "name": "컴퓨터공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "aerospace",
+      "name": "항공우주공학과",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "chemical",
+      "name": "화학생물공학부",
+      "sourceIds": [
+        "s-departments"
+      ]
+    },
+    {
+      "id": "shared-irf",
+      "name": "기초과학공동기기원",
+      "sourceIds": [
+        "src-irf-105"
+      ],
+      "groupType": "shared"
+    },
+    {
+      "id": "shared-engineering",
+      "name": "공대 공용 공간",
+      "sourceIds": [
+        "src-shared-sinyang",
+        "src-shared-engineer-house",
+        "src-shared-gece"
+      ],
+      "groupType": "shared"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-departments",
+      "url": "https://eng.snu.ac.kr/",
+      "title": "공대 학과/학부 목록",
+      "organization": "서울대학교 공과대학",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T06:30:00Z",
+      "lastVerifiedAt": "2026-10-26T06:30:00Z"
+    },
+    {
+      "id": "src-irf-105",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=105",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "300kV Cryo-EM 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-1",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=1",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "300MHz NMR 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-109",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=109",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "CD 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-84",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=84",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "CLSM LSM980 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-108",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=108",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Cryo Sample Prep_Vitrobot 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-53",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=53",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Cs-STEM 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-10",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=10",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Elemental Analyzer 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-106",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=106",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ESCA Axis Supra+ 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-100",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=100",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ESR 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-35",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=35",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FACS AriaII 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-54",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=54",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-EPMA 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-89",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=89",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FIB II 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-50",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=50",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FT-IR 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-15",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=15",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "GAMMA 조사기 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-74",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=74",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "GC-HRTOFMS 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-19",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=19",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "HRXRD 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-21",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=21",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ICP-MS 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-114",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=114",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MICADAS 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-113",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=113",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MRI 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-irf-91",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=91",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "XRM 공식 보유기기 상세",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-shared-sinyang",
+      "url": "https://eng.snu.ac.kr/about/support-facilities/sinyang-library",
+      "organization": "서울대학교 공과대학",
+      "title": "신양학술정보관 공식 시설현황",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-shared-engineer-house",
+      "url": "https://eng.snu.ac.kr/about/support-facilities/engineering-house",
+      "organization": "서울대학교 공과대학",
+      "title": "엔지니어하우스 공식 시설현황",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "src-shared-gece",
+      "url": "https://eng.snu.ac.kr/about/support-facilities/GECE",
+      "organization": "서울대학교 공과대학",
+      "title": "글로벌공학교육센터 공식 시설현황",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T11:09:09Z",
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "irf-applications-105",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=105",
+      "title": "300kV Cryo-EM 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-1",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=1",
+      "title": "300MHz NMR 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-109",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=109",
+      "title": "CD 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-84",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=84",
+      "title": "CLSM LSM980 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-108",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=108",
+      "title": "Cryo Sample Prep_Vitrobot 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-53",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=53",
+      "title": "Cs-STEM 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-106",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=106",
+      "title": "ESCA Axis Supra+ 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-100",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=100",
+      "title": "ESR 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-54",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=54",
+      "title": "FE-EPMA 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-89",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=89",
+      "title": "FIB II 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-74",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=74",
+      "title": "GC-HRTOFMS 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-19",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=19",
+      "title": "HRXRD 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-21",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=21",
+      "title": "ICP-MS 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-114",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=114",
+      "title": "MICADAS 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-113",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=113",
+      "title": "MRI 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-91",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=91",
+      "title": "XRM 공식 상세 · 기기활용",
+      "organization": "서울대학교 기초과학공동기기원",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "source-irf-equipment-52",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=52",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Cs-TEM 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-82",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=82",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-TEM 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-57",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=57",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "NANO MILL 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-69",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=69",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "WD-XRF(S8 TIGER) 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-64",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=64",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ESCA II 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-62",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=62",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Powder XRD 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-66",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=66",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "SC-XRD 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-97",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=97",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Surface Profiler 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-63",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=63",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "TOF-SIMS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-48",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=48",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FIB 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-55",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=55",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-SEM 7800F Prime 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-90",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=90",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Mini SEM 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-86",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=86",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Mounting and Polishing 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-85",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=85",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ColdSpray-LC-TOF-MS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-16",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=16",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "GC-HRMS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-61",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=61",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "GC-MS/MS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-56",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=56",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Microscope IR 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-20",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=20",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ICP-AES 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-4",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=4",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "500MHz Solid NMR 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-60",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=60",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "850MHz Cryo NMR 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-72",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=72",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "CAE-Simulator 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-102",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=102",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-SEM GeminiSEM 560 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-92",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=92",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "LA-ICP-MS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-24",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=24",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MALDI-TOF 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-68",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=68",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MALDI-TOFTOF 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-65",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=65",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MC-ICP-MS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-67",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=67",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Raman (DXR2xi) 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-83",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=83",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "SAICAS 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-irf-equipment-42",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=42",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "TEM(200kV) (구 TEM II) 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "source-cbe-shared-equipment",
+      "url": "https://cbe.snu.ac.kr/cbe/main/contents.do?menuNo=300033",
+      "organization": "서울대학교 화학생물공학부",
+      "title": "화학생물공학부 공동기기실 주요 기기 현황",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:08:08.684Z",
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z"
+    },
+    {
+      "id": "source-irf-equipment-3",
+      "url": "https://irf.snu.ac.kr/possessed_device/possessed_device.php?idx=3",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "600MHz-NMR 공식 보유기기 안내",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-26T17:03:13.722Z",
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "irf-applications-3",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=3",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "600MHz-NMR 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-52",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=52",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Cs-TEM 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-82",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=82",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-TEM 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-57",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=57",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "NANO MILL 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-64",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=64",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ESCA II 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-62",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=62",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Powder XRD 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-97",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=97",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Surface Profiler 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-63",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=63",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "TOF-SIMS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-48",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=48",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FIB 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-55",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=55",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-SEM 7800F Prime 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-90",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=90",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Mini SEM 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-86",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=86",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Mounting and Polishing 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-85",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=85",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ColdSpray-LC-TOF-MS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-61",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=61",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "GC-MS/MS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-56",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=56",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Microscope IR 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-20",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=20",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "ICP-AES 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-4",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=4",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "500MHz Solid NMR 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-60",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=60",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "850MHz Cryo NMR 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-72",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=72",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "CAE-Simulator 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-102",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=102",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "FE-SEM GeminiSEM 560 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-92",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=92",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "LA-ICP-MS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-65",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=65",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "MC-ICP-MS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-67",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=67",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "Raman (DXR2xi) 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    },
+    {
+      "id": "irf-applications-83",
+      "url": "https://irf.snu.ac.kr/possessed_device/pop_detail.php?idx=83",
+      "organization": "서울대학교 기초과학공동기기원",
+      "title": "SAICAS 공식 상세 · 기기활용",
+      "sourceType": "official-page",
+      "retrievedAt": "2026-10-27T01:50:01.150Z",
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z"
+    }
+  ],
+  "resources": [
+    {
+      "id": "eq-irf-105",
+      "kind": "equipment",
+      "name": "300kV 초저온 전자현미경 · 300kV Cryo-EM",
+      "summary": "공식 기기활용: 단백질의 3차원 구조 분석; 단백질 간 상호 작용 규명; 발병기작의 이해와 신약 개발에 기여; 초저온 전자토모그래피 분석; 초저온 Micro-ED 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "300kV 초저온 전자현미경",
+        "300kV Cryo-EM",
+        "Krios G4 Cryo-EM",
+        "단백질의 3차원 구조 분석",
+        "단백질 간 상호 작용 규명",
+        "발병기작의 이해와 신약 개발에 기여",
+        "초저온 전자토모그래피 분석",
+        "초저온 Micro-ED 분석"
+      ],
+      "sourceIds": [
+        "src-irf-105",
+        "irf-applications-105"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-1",
+      "kind": "equipment",
+      "name": "핵자기 공명 분광기 300MHz · 300MHz NMR",
+      "summary": "공식 기기활용: 본 기관의 300MHz NMR은 매년 개최하는 Workshop을 통한 교육을 이수한 사람에 한하여 본인이 직접 기기를 사용할 수 있습니다.; 현재 1차원 실험(PROTON-1H, CARBON-13C) 위주로 운영하고 있으며 간단한 2차원 실험도 할 수 있습니다.; 어떤 종류의 핵을 관찰할 수 있을 지 결정하는 것은 자기장 내부에 있는 Probehead 인데, 본 기기가 가지고 있는 Probehead 는 5 mm QNP ( 1H/ 13C/ 19F/ 31P ), 5 mm Dual( 1H / 13C ), 10 mm Dual(1H / 13C) 이기 때문; 온도 제어장치가 완비되어 있기 때문에 -100℃ ∼ +100℃ 사이에서 온도 변화를 주면서 실험을 할 수도 있습니다. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "핵자기 공명 분광기 300MHz",
+        "300MHz NMR",
+        "AvanceIII HD",
+        "본 기관의 300MHz NMR은 매년 개최하는 Workshop을 통한 교육을 이수한 사람에 한하여 본인이 직접 기기를 사용할 수 있습니다.",
+        "현재 1차원 실험(PROTON-1H, CARBON-13C) 위주로 운영하고 있으며 간단한 2차원 실험도 할 수 있습니다.",
+        "온도 제어장치가 완비되어 있기 때문에 -100℃ ∼ +100℃ 사이에서 온도 변화를 주면서 실험을 할 수도 있습니다."
+      ],
+      "sourceIds": [
+        "src-irf-1",
+        "irf-applications-1"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-109",
+      "kind": "equipment",
+      "name": "원편광 이색성 분광광도계 · CD",
+      "summary": "공식 기기활용: 원형 이색성 분광편광계는 단백질 이차구조분석 및 polypeptide, 핵산 등 생명과학 분야에서 주로 사용되었으나, 최근들어 디스플레이, 태양광, 반도체, 인체 공학 등 첨단 재료 소재 분야에서도 사용된다.; 생명공학 뿐 아니라 chiral 물질 분석이 필요한 다양한 분야에서의 활용이 가능하다.; 특히, MCD(가변)을 장착하여 자기장을 이용한 분석이 가능하다. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "원편광 이색성 분광광도계",
+        "CD",
+        "J-1700",
+        "생명공학 뿐 아니라 chiral 물질 분석이 필요한 다양한 분야에서의 활용이 가능하다.",
+        "특히, MCD(가변)을 장착하여 자기장을 이용한 분석이 가능하다."
+      ],
+      "sourceIds": [
+        "src-irf-109",
+        "irf-applications-109"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-84",
+      "kind": "equipment",
+      "name": "공초점 레이저 주사 현미경 · CLSM LSM980",
+      "summary": "공식 기기활용: 세포, 조직 혹은 개체의 section된 형광 이미지 관찰; 생체조직의 손상을 최소화하며 3차원적 세포 및 조직 단면의 정보 획득; 시료의 3차원 형상 재구축; 형광물질의 정량 분석 및 분자 간의 상호작용 분석 가능; 고정된 조직 혹은 live cell의 실시간 관찰 가능; 다형광 표지를 통한 단백질 분포 양상 관찰 및 단백질의 화학적 변화 감지 가능; 의학, 생물학, 환경 미생물학, 식물학, 동물학, 유전학 등 광범위한 분야에서 활용 가능 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "공초점 레이저 주사 현미경",
+        "CLSM LSM980",
+        "LSM980",
+        "세포, 조직 혹은 개체의 section된 형광 이미지 관찰",
+        "생체조직의 손상을 최소화하며 3차원적 세포 및 조직 단면의 정보 획득",
+        "시료의 3차원 형상 재구축",
+        "형광물질의 정량 분석 및 분자 간의 상호작용 분석 가능",
+        "고정된 조직 혹은 live cell의 실시간 관찰 가능",
+        "다형광 표지를 통한 단백질 분포 양상 관찰 및 단백질의 화학적 변화 감지 가능",
+        "의학, 생물학, 환경 미생물학, 식물학, 동물학, 유전학 등 광범위한 분야에서 활용 가능"
+      ],
+      "sourceIds": [
+        "src-irf-84",
+        "irf-applications-84"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-108",
+      "kind": "equipment",
+      "name": "초저온 시편제조기 · Cryo Sample Prep_Vitrobot",
+      "summary": "공식 기기활용: Vitrobot 시스템은 Cryo-TEM 전용 시료 준비 장치로서 세포 생물학 및 분자 이미징 같은 까다로운 과학 분야에서 매우 가치가 높다.; 분석 물질의 진정한 콜로이달(colloidal) 구조가 중요시되는 식품, 산업계, 제약 및 나노 기술 응용 분야에도 동일하게 적용될 수 있다. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "초저온 시편제조기",
+        "Cryo Sample Prep_Vitrobot",
+        "Vitrobot",
+        "Vitrobot 시스템은 Cryo-TEM 전용 시료 준비 장치로서 세포 생물학 및 분자 이미징 같은 까다로운 과학 분야에서 매우 가치가 높다.",
+        "분석 물질의 진정한 콜로이달(colloidal) 구조가 중요시되는 식품, 산업계, 제약 및 나노 기술 응용 분야에도 동일하게 적용될 수 있다."
+      ],
+      "sourceIds": [
+        "src-irf-108",
+        "irf-applications-108"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-53",
+      "kind": "equipment",
+      "name": "구면수차보정 주사투과전자현미경 · Cs-STEM",
+      "summary": "공식 기기활용: (1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰; (2) 내부구조 (결함,전위), 결정구조, 원자배열; (3) 화학조성, 원소분석 (정량, 정성, Mapping), 전자결합상태분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "구면수차보정 주사투과전자현미경",
+        "Cs-STEM",
+        "JEM-ARM200F",
+        "(1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰",
+        "(2) 내부구조 (결함,전위), 결정구조, 원자배열",
+        "(3) 화학조성, 원소분석 (정량, 정성, Mapping), 전자결합상태분석"
+      ],
+      "sourceIds": [
+        "src-irf-53",
+        "irf-applications-53"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-10",
+      "kind": "equipment",
+      "name": "원소 분석기 · Elemental Analyzer",
+      "summary": "원소 분석기. 공식 상세에 모델 Flash2000, 호실 139동 402호으로 안내되어 있다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "원소 분석기",
+        "Elemental Analyzer",
+        "Flash2000"
+      ],
+      "sourceIds": [
+        "src-irf-10"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-106",
+      "kind": "equipment",
+      "name": "표면분석장치 · ESCA Axis Supra+",
+      "summary": "공식 기기활용: 1. 유·무기 재료, 금속 및 고분자 재료의 화학적 특성 연구와 상대정량 분석; 2. 재료 개발 분야의 신뢰성 평가; 3. 표면의 산화물, 오염물 분석; 4. 깊이에 따른 분석; 5. ARXPS, Depth Profile, XPS Imaging, UPS, AES 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "표면분석장치",
+        "ESCA Axis Supra+",
+        "AXIS SUPRA+",
+        "1. 유·무기 재료, 금속 및 고분자 재료의 화학적 특성 연구와 상대정량 분석",
+        "2. 재료 개발 분야의 신뢰성 평가",
+        "3. 표면의 산화물, 오염물 분석",
+        "4. 깊이에 따른 분석",
+        "5. ARXPS, Depth Profile, XPS Imaging, UPS, AES"
+      ],
+      "sourceIds": [
+        "src-irf-106",
+        "irf-applications-106"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-100",
+      "kind": "equipment",
+      "name": "전자스핀공명 분광기 · ESR",
+      "summary": "공식 기기활용: 물질 내부의 미세 또는 초미세 상호 작용력을 통한 전자 상태 연구; 유기 고분자 물질의 자유 라디칼의 평형 또는 동적 기하학 연구; 생명체 내의 활성 산소 라디칼의 상태 연구; 격자 결함을 통한 화석 연령 및 지질학적 특성 연구; 전자 스핀의 들뜬 상태로의 전이 과정을 통한 스핀 동역학 연구 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "전자스핀공명 분광기",
+        "ESR",
+        "EMXplus-9.5/12/P/L System",
+        "물질 내부의 미세 또는 초미세 상호 작용력을 통한 전자 상태 연구",
+        "유기 고분자 물질의 자유 라디칼의 평형 또는 동적 기하학 연구",
+        "생명체 내의 활성 산소 라디칼의 상태 연구",
+        "격자 결함을 통한 화석 연령 및 지질학적 특성 연구",
+        "전자 스핀의 들뜬 상태로의 전이 과정을 통한 스핀 동역학 연구"
+      ],
+      "sourceIds": [
+        "src-irf-100",
+        "irf-applications-100"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-35",
+      "kind": "equipment",
+      "name": "초고속 유세포 분리기 · FACS AriaII",
+      "summary": "초고속 유세포 분리기. 공식 상세에 모델 FACS AriaII, 호실 139동 408호으로 안내되어 있다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "초고속 유세포 분리기",
+        "FACS AriaII",
+        "FACS AriaII"
+      ],
+      "sourceIds": [
+        "src-irf-35"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-54",
+      "kind": "equipment",
+      "name": "전계방사 전자현미분석기 · FE-EPMA",
+      "summary": "공식 기기활용: 금속, 반도체, 암석, 광물 등 각종 고체물질의 미세영역에서; (1) 고도 정밀 화학조성 분석; (2) 극 미량 조성, 원소분석(정량, 정성, mapping)을 한다. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "전계방사 전자현미분석기",
+        "FE-EPMA",
+        "JXA-8530F",
+        "금속, 반도체, 암석, 광물 등 각종 고체물질의 미세영역에서",
+        "(1) 고도 정밀 화학조성 분석",
+        "(2) 극 미량 조성, 원소분석(정량, 정성, mapping)을 한다."
+      ],
+      "sourceIds": [
+        "src-irf-54",
+        "irf-applications-54"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-89",
+      "kind": "equipment",
+      "name": "이온빔집속장치 · FIB II",
+      "summary": "공식 기기활용: 1) 재료 내부 구조 분석 : 금속 석출상, 개재물 등 분포 분석; 2) 금속/세라믹/전자/분말 소재의 투과전자현미경(TEM) 샘플 제작; 3) 품질 문제 대응 및 신소재, 신기술 분야 재료 미세 구조 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "이온빔집속장치",
+        "FIB II",
+        "Helios G4",
+        "1) 재료 내부 구조 분석 : 금속 석출상, 개재물 등 분포 분석",
+        "2) 금속/세라믹/전자/분말 소재의 투과전자현미경(TEM) 샘플 제작",
+        "3) 품질 문제 대응 및 신소재, 신기술 분야 재료 미세 구조 분석"
+      ],
+      "sourceIds": [
+        "src-irf-89",
+        "irf-applications-89"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-50",
+      "kind": "equipment",
+      "name": "푸리에 변환 적외선 분광기 · FT-IR",
+      "summary": "푸리에 변환 적외선 분광기. 공식 상세에 모델 TENSOR27, 호실 139동 306호으로 안내되어 있다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "푸리에 변환 적외선 분광기",
+        "FT-IR",
+        "TENSOR27"
+      ],
+      "sourceIds": [
+        "src-irf-50"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-15",
+      "kind": "equipment",
+      "name": "감마선 조사기 · GAMMA 조사기",
+      "summary": "감마선 조사기. 공식 상세에 모델 GC 3000 Elan, 호실 139동 401호으로 안내되어 있다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "감마선 조사기",
+        "GAMMA 조사기",
+        "GC 3000 Elan"
+      ],
+      "sourceIds": [
+        "src-irf-15"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-74",
+      "kind": "equipment",
+      "name": "기체크로마토그래피 고분해능 비행시간형 질량분석기 · GC-HRTOFMS",
+      "summary": "공식 기기활용: 유기 합성 물질들의 분리 및 합성물의 분자량, 동위 원소량, 분자 구조 및 형태 파악.; 동위 원소의 분리 및 정량 분석. 신물질 및 고분자 물질의 분자 구조 결정 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "기체크로마토그래피 고분해능 비행시간형 질량분석기",
+        "GC-HRTOFMS",
+        "JMS-T2000GC",
+        "유기 합성 물질들의 분리 및 합성물의 분자량, 동위 원소량, 분자 구조 및 형태 파악.",
+        "동위 원소의 분리 및 정량 분석. 신물질 및 고분자 물질의 분자 구조 결정"
+      ],
+      "sourceIds": [
+        "src-irf-74",
+        "irf-applications-74"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-19",
+      "kind": "equipment",
+      "name": "고분해능 X-선 회절분석기 · HRXRD",
+      "summary": "공식 기기활용: 격자상수 변화에 대한 분포 - ω/2theta scan; 결정의 배향성, 결정성 -ω scan; X-선 반사를 이용한 박막의 두께, 거칠기 및 밀도 측정 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "고분해능 X-선 회절분석기",
+        "HRXRD",
+        "SmartLab",
+        "격자상수 변화에 대한 분포 - ω/2theta scan",
+        "결정의 배향성, 결정성 -ω scan",
+        "X-선 반사를 이용한 박막의 두께, 거칠기 및 밀도 측정"
+      ],
+      "sourceIds": [
+        "src-irf-19",
+        "irf-applications-19"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-21",
+      "kind": "equipment",
+      "name": "유도결합 플라즈마 질량분석기 · ICP-MS",
+      "summary": "공식 기기활용: 분석대상; AAS나 ICP-AES로 분석하기 어려운 음용수 또는 폐수중의 중금속 분석; 순수 무기 물질내의 불순물 측정; 무기 및 유기화합물내의 미량, 희토류원소의 정량적 분석; 암석 및 퇴적물중의 미량 및 희토류 원소 분석; 강우, 담수 등 자연수중의 미량원소 분석; 생물체내 중금속 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "유도결합 플라즈마 질량분석기",
+        "ICP-MS",
+        "NexION 350D",
+        "분석대상",
+        "AAS나 ICP-AES로 분석하기 어려운 음용수 또는 폐수중의 중금속 분석",
+        "순수 무기 물질내의 불순물 측정",
+        "무기 및 유기화합물내의 미량, 희토류원소의 정량적 분석",
+        "암석 및 퇴적물중의 미량 및 희토류 원소 분석",
+        "강우, 담수 등 자연수중의 미량원소 분석",
+        "생물체내 중금속 분석"
+      ],
+      "sourceIds": [
+        "src-irf-21",
+        "irf-applications-21"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-114",
+      "kind": "equipment",
+      "name": "소형탄소연대측정시스템 · MICADAS",
+      "summary": "공식 기기활용: 1.방사성탄소 연대측정, 환경·지구과학 분야의 탄소순환 및 탄소 기원 추적; 2.바이오매스/화석탄소 기여율 분석, 탄산염 및 초미량 탄소 시료 분석; 3.고고학·법과학 등의 14C 분석에 활용 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "소형탄소연대측정시스템",
+        "MICADAS",
+        "1.방사성탄소 연대측정, 환경·지구과학 분야의 탄소순환 및 탄소 기원 추적",
+        "2.바이오매스/화석탄소 기여율 분석, 탄산염 및 초미량 탄소 시료 분석",
+        "3.고고학·법과학 등의 14C 분석에 활용"
+      ],
+      "sourceIds": [
+        "src-irf-114",
+        "irf-applications-114"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-113",
+      "kind": "equipment",
+      "name": "차세대 뇌과학 연구용 3T 자기공명영상장치 · MRI",
+      "summary": "공식 기기활용: 첨단 뇌신경과학 연구; 인간 커넥톰 (Human Connectome) 매핑 및 분석; 고해상도 확산 MRI(dMRI)및 기능적 MRI(fMRI) 연구; 신경 및 정신 질환의 병태생리 기전 및 바이오마커 연구; 뇌의 구조적, 기능적 재조직화 과정에 대한 심층 연구 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "차세대 뇌과학 연구용 3T 자기공명영상장치",
+        "MRI",
+        "Siemens MAGNETOM Cima.X",
+        "첨단 뇌신경과학 연구",
+        "인간 커넥톰 (Human Connectome) 매핑 및 분석",
+        "고해상도 확산 MRI(dMRI)및 기능적 MRI(fMRI) 연구",
+        "신경 및 정신 질환의 병태생리 기전 및 바이오마커 연구",
+        "뇌의 구조적, 기능적 재조직화 과정에 대한 심층 연구"
+      ],
+      "sourceIds": [
+        "src-irf-113",
+        "irf-applications-113"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-91",
+      "kind": "equipment",
+      "name": "고분해능 3차원 X선 이미징 시스템 · XRM",
+      "summary": "공식 기기활용: XRM장비는 비파괴 방식으로 내부구조, 기공, 결함영역 등의 3D 가시화 또는 2차원 단면상을 볼 수 있고, 이를 재구성하여 고분해능 3D 구조를 분석 할 수 있다.; 특히, 시료에서 관심 영역을 고분해능(Voxel resolution) 기반에서 Overview 뿐만 아니라 특정 ROI로 확대하여 2차원 및 3차원 내부 구조 분석이 가능하다.; 분석대상은 재료과학분야, 자연과학분야 및 생명과학분야 뿐만 아니라 다양한 산업, 과학 연구 분야에 대한 불특정 다수 시료의 분석 및 연구에 활용할 수 있다.; Energy Materials, Soft Materials & Biomaterials, Metals, Nanomaterials, Ceramics, Glass, Building Materials, Thin Films/Coatings, Catalyst/Nuclear, Electronics,; 다방면의 연구에 공동 활용이 가능하다.; 반도체 부품 소재/제품 등의 구조; 시멘트 등의 굳을 때의 pore 크기; Polymer의 기공 size 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "고분해능 3차원 X선 이미징 시스템",
+        "XRM",
+        "Xradia 620 Versa",
+        "분석대상은 재료과학분야, 자연과학분야 및 생명과학분야 뿐만 아니라 다양한 산업, 과학 연구 분야에 대한 불특정 다수 시료의 분석 및 연구에 활용할 수 있다.",
+        "다방면의 연구에 공동 활용이 가능하다.",
+        "반도체 부품 소재/제품 등의 구조",
+        "시멘트 등의 굳을 때의 pore 크기",
+        "Polymer의 기공 size"
+      ],
+      "sourceIds": [
+        "src-irf-91",
+        "irf-applications-91"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-info",
+      "kind": "space",
+      "name": "신양학술정보관 정보화 열람실",
+      "summary": "44-1동 1층의 정보화 열람실 및 인터넷카페로 안내된 공간.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "열람",
+        "인터넷",
+        "학술"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-pc206",
+      "kind": "space",
+      "name": "신양학술정보관 PC 실습실 1",
+      "summary": "44-1동 206호 PC 실습실. 공식 안내의 PC 사양은 오래된 운영체제를 포함하므로 현장 최신 상태 확인이 필요하다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "PC",
+        "실습",
+        "컴퓨터"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-pc207",
+      "kind": "space",
+      "name": "신양학술정보관 PC 실습실 2",
+      "summary": "44-1동 207호 PC 실습실. 공식 안내의 PC 사양은 오래된 운영체제를 포함하므로 현장 최신 상태 확인이 필요하다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "PC",
+        "실습",
+        "컴퓨터"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-reading306",
+      "kind": "space",
+      "name": "신양학술정보관 자유열람실",
+      "summary": "44-1동 306호로 안내된 자유열람실.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "열람",
+        "학술",
+        "자습"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-seminar302",
+      "kind": "space",
+      "name": "신양학술정보관 세미나실",
+      "summary": "44-1동 302호로 안내된 세미나 공간.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "세미나",
+        "학술",
+        "발표"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-group4",
+      "kind": "space",
+      "name": "신양학술정보관 그룹 스터디실",
+      "summary": "44-1동 4층 그룹 스터디 공간. 공식 안내에 예약하샤를 통한 예약이 명시되어 있다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "스터디",
+        "토론",
+        "모임"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-sinyang-print201",
+      "kind": "space",
+      "name": "신양학술정보관 대형출력실",
+      "summary": "44-1동 201호 대형출력실. 공식 안내에 대형 출력·스캔·래미네이팅 장비가 기재되어 있다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "출력",
+        "스캔",
+        "포스터"
+      ],
+      "sourceIds": [
+        "src-shared-sinyang"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-engineer-auditorium101",
+      "kind": "space",
+      "name": "엔지니어하우스 대강당",
+      "summary": "엔지니어하우스 101호 대강당. 공식 시설현황에 200명 수용과 발표 지원시설이 안내되어 있다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "강당",
+        "발표",
+        "학술행사"
+      ],
+      "sourceIds": [
+        "src-shared-engineer-house"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-engineer-lectureb106",
+      "kind": "space",
+      "name": "엔지니어하우스 산학강의실",
+      "summary": "엔지니어하우스 B106호 강의실. 공식 시설현황에 40명 수용과 발표 지원시설이 안내되어 있다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "강의",
+        "세미나",
+        "산학"
+      ],
+      "sourceIds": [
+        "src-shared-engineer-house"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-gece-media",
+      "kind": "space",
+      "name": "글로벌공학교육센터 개방형 미디어 창작소",
+      "summary": "글로벌공학교육센터 공식 층별 시설현황에 기재된 미디어 창작 공간. 이용 조건은 공식 센터에서 확인해야 한다.",
+      "departmentId": "shared-engineering",
+      "keywords": [
+        "미디어",
+        "콘텐츠",
+        "제작"
+      ],
+      "sourceIds": [
+        "src-shared-gece"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-irf-b112",
+      "kind": "space",
+      "name": "기초과학공동기기원 139-1동 B112호",
+      "summary": "300kV Cryo-EM과 초저온 시편제조기의 공식 설치 호실. 자유 이용 공간이나 예약 가능 여부를 의미하지 않는다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "전자현미경",
+        "초저온",
+        "시편제조"
+      ],
+      "sourceIds": [
+        "src-irf-105",
+        "src-irf-108"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-irf-103",
+      "kind": "space",
+      "name": "기초과학공동기기원 139동 103호",
+      "summary": "300MHz NMR의 공식 설치 호실. 자유 이용 공간이나 예약 가능 여부를 의미하지 않는다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "핵자기공명",
+        "분광"
+      ],
+      "sourceIds": [
+        "src-irf-1"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-101",
+      "kind": "space",
+      "name": "139동 101호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 구면수차보정 주사투과전자현미경 · Cs-STEM, 구면수차보정 투과전자현미경 · Cs-TEM, 전계방사 투과전자현미경 · FE-TEM, 나노밀 · NANO MILL. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "101호"
+      ],
+      "sourceIds": [
+        "src-irf-53",
+        "source-irf-equipment-52",
+        "source-irf-equipment-82",
+        "source-irf-equipment-57"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-402",
+      "kind": "space",
+      "name": "139동 402호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 원소 분석기 · Elemental Analyzer, 파장분산형 X선 형광 분석기 · WD-XRF(S8 TIGER). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "402호"
+      ],
+      "sourceIds": [
+        "src-irf-10",
+        "source-irf-equipment-69"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-1-254",
+      "kind": "space",
+      "name": "139-1동 254호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 표면분석장치 · ESCA Axis Supra+, 고분해능 X-선 회절분석기 · HRXRD, 표면분석장치 II · ESCA II, 분말 X-선 회절 분석기 · Powder XRD, 단결정 X-선 회절분석기 · SC-XRD, 접촉식 단차 측정기 · Surface Profiler, 비행시간형 이차이온질량분석기 · TOF-SIMS. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139-1동",
+        "254호"
+      ],
+      "sourceIds": [
+        "src-irf-106",
+        "src-irf-19",
+        "source-irf-equipment-64",
+        "source-irf-equipment-62",
+        "source-irf-equipment-66",
+        "source-irf-equipment-97",
+        "source-irf-equipment-63"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-108",
+      "kind": "space",
+      "name": "139동 108호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 전자스핀공명 분광기 · ESR, 이온빔집속장치 · FIB. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "108호"
+      ],
+      "sourceIds": [
+        "src-irf-100",
+        "source-irf-equipment-48"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-408",
+      "kind": "space",
+      "name": "139동 408호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 초고속 유세포 분리기 · FACS AriaII. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "408호"
+      ],
+      "sourceIds": [
+        "src-irf-35"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-130",
+      "kind": "space",
+      "name": "139동 130호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 전계방사 전자현미분석기 · FE-EPMA, 이온빔집속장치 · FIB II, 전계방사 주사전자현미경 · FE-SEM 7800F Prime, 미니  주사전자현미경 · Mini SEM, 전자현미경전처리장비 · Mounting and Polishing. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "130호"
+      ],
+      "sourceIds": [
+        "src-irf-54",
+        "src-irf-89",
+        "source-irf-equipment-55",
+        "source-irf-equipment-90",
+        "source-irf-equipment-86"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-306",
+      "kind": "space",
+      "name": "139동 306호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 푸리에 변환 적외선 분광기 · FT-IR, 기체크로마토그래피 고분해능 비행시간형 질량분석기 · GC-HRTOFMS, 액체 크로마토그래피 비행시간차 질량분석기 · ColdSpray-LC-TOF-MS, 기체 크로마토그래피 고분해능 질량분석기 · GC-HRMS, 기체 크로마토그래피 탠덤 질량분석기 · GC-MS/MS, 현미경 적외선 분광기 · Microscope IR. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "306호"
+      ],
+      "sourceIds": [
+        "src-irf-50",
+        "src-irf-74",
+        "source-irf-equipment-85",
+        "source-irf-equipment-16",
+        "source-irf-equipment-61",
+        "source-irf-equipment-56"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-401",
+      "kind": "space",
+      "name": "139동 401호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 감마선 조사기 · GAMMA 조사기. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "401호"
+      ],
+      "sourceIds": [
+        "src-irf-15"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-207",
+      "kind": "space",
+      "name": "139동 207호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 유도결합 플라즈마 질량분석기 · ICP-MS, 유도결합 플라즈마 방출 분광기 · ICP-AES. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "207호"
+      ],
+      "sourceIds": [
+        "src-irf-21",
+        "source-irf-equipment-20"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-1-151",
+      "kind": "space",
+      "name": "139-1동 151호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 차세대 뇌과학 연구용 3T 자기공명영상장치 · MRI. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139-1동",
+        "151호"
+      ],
+      "sourceIds": [
+        "src-irf-113"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-209",
+      "kind": "space",
+      "name": "139동 209호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 고분해능 3차원 X선 이미징 시스템 · XRM. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "209호"
+      ],
+      "sourceIds": [
+        "src-irf-91"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-106",
+      "kind": "space",
+      "name": "139동 106호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 고체상 핵자기공명 분광기 · 500MHz Solid NMR. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "106호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-4"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-1-120",
+      "kind": "space",
+      "name": "139-1동 120호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 핵자기 공명 분광기 850MHz · 850MHz Cryo NMR. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139-1동",
+        "120호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-60"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-307-1",
+      "kind": "space",
+      "name": "139동 307-1호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 이미지 분석 시뮬레이터 · CAE-Simulator. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "307-1호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-72"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-1-130",
+      "kind": "space",
+      "name": "139-1동 130호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 전계방사 주사전자현미경 · FE-SEM GeminiSEM 560. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139-1동",
+        "130호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-102"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-207-1",
+      "kind": "space",
+      "name": "139동 207-1호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 레이저 삭마 유도결합 플라즈마 질량 분석기 · LA-ICP-MS. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "207-1호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-92"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-412",
+      "kind": "space",
+      "name": "139동 412호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 고분해능 거대질량 분석기 · MALDI-TOF, 고분해능 거대질량 분석기 · MALDI-TOFTOF. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "412호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-24",
+        "source-irf-equipment-68"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-208",
+      "kind": "space",
+      "name": "139동 208호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 다중검출 유도결합플라즈마 질량분석기 · MC-ICP-MS. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "208호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-65"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-404",
+      "kind": "space",
+      "name": "139동 404호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 라만분광기 · Raman (DXR2xi). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "404호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-67"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-413",
+      "kind": "space",
+      "name": "139동 413호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 계면 특성 분석 시스템 · SAICAS. 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139동",
+        "413호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-83"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-139-1-251",
+      "kind": "space",
+      "name": "139-1동 251호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 투과전자현미경 · TEM(200kV) (구 TEM II). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "장비 설치실",
+        "139-1동",
+        "251호"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-42"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-302-214",
+      "kind": "space",
+      "name": "302동 214호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 가스크로마토그래프/질량분석기(GC/MS), 고성능 액체크로마토그래피(HPLC), 공초점레이저현미경(CLSM), 시차열량주사계(DSC)/열중량분석기(TGA), 적외선분광기(Cary600), 적외선분광기(PerkinElmer), 전계 방사형 주사 전자 현미경(FE-SEM), 전자스핀자기공명분광기(EPR), 주사탐침현미경(AFM), 태양전지 성능평가 시스템(IPCE), 핵자기 공명 분광기(NMR), 헤드스페이스 가스크로마토그래피/질량분석기 (Headspace GC/MS), 유도결합플라즈마 분광분석기(ICPS), 원소분석기(EA), X-ray 회절 분석기(XRD)(D/Max), X-ray 회절 분석기(XRD)(SmartLab). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "chemical",
+      "keywords": [
+        "장비 설치실",
+        "302동",
+        "214호"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-302-714",
+      "kind": "space",
+      "name": "302동 714호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 겔투과크로마토그래피(GPC). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "chemical",
+      "keywords": [
+        "장비 설치실",
+        "302동",
+        "714호"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-302-716",
+      "kind": "space",
+      "name": "302동 716호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: 미생물유세포분석기(FACS). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "chemical",
+      "keywords": [
+        "장비 설치실",
+        "302동",
+        "716호"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "space-installation-37-204",
+      "kind": "space",
+      "name": "37동 204호 · 장비 설치실",
+      "summary": "공식 장비 설치 안내에 명시된 장소입니다. 설치 장비: X-ray 광전자 분석기(XPS), X-ray 회절 분석기(XRD). 학생 자유 이용·예약 가능 여부는 운영기관 안내에서 확인해야 합니다.",
+      "departmentId": "chemical",
+      "keywords": [
+        "장비 설치실",
+        "37동",
+        "204호"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-29T05:15:24.974Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-3",
+      "kind": "equipment",
+      "name": "핵자기 공명 분광기 600MHz · 600MHz-NMR",
+      "summary": "공식 기기활용: 본 기관의 600MHz NMR은 Cryoprobe (z-gradient, 5mm TCI : 1H /13C /15N)를 설치 운영하고 있습니다. Cryoprobe는 insert coil을 극저온(-243℃, 시료측정온도와 별개)에서 작동시켜, 기존의 Probehead 보다 1D, 2D 및; ※ 분석 및 연구에 관하여 상담을 원하시는 분은 자세한 사항을 메일을 통해 문의 해주십시오. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "600MHz-NMR",
+        "AvanceIII-600",
+        "※ 분석 및 연구에 관하여 상담을 원하시는 분은 자세한 사항을 메일을 통해 문의 해주십시오."
+      ],
+      "sourceIds": [
+        "source-irf-equipment-3",
+        "irf-applications-3"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-52",
+      "kind": "equipment",
+      "name": "구면수차보정 투과전자현미경 · Cs-TEM",
+      "summary": "공식 기기활용: (1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰; (2) 내부구조 (결함, 전위), 결정구조, 원자배열; (3) 화학조성, 원소분석 (정량, 정성, Mapping) 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Cs-TEM",
+        "JEM-ARM200F",
+        "(1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰",
+        "(2) 내부구조 (결함, 전위), 결정구조, 원자배열",
+        "(3) 화학조성, 원소분석 (정량, 정성, Mapping)"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-52",
+        "irf-applications-52"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-82",
+      "kind": "equipment",
+      "name": "전계방사 투과전자현미경 · FE-TEM",
+      "summary": "공식 기기활용: (1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰; (2) 내부구조 (결함, 전위), 결정구조, 원자배열; (3) 화학조성, 원소분석 (정량, 정성, mapping); (4) 3차원 TEM, STEM image 및 3차원 EDS mapping 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "FE-TEM",
+        "JEM-F200(TFEG)",
+        "(1) 각종물질 (Hard, Soft & Hybrid materials) 의 미세영역에서 형상, 형태관찰",
+        "(2) 내부구조 (결함, 전위), 결정구조, 원자배열",
+        "(3) 화학조성, 원소분석 (정량, 정성, mapping)",
+        "(4) 3차원 TEM, STEM image 및 3차원 EDS mapping"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-82",
+        "irf-applications-82"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-57",
+      "kind": "equipment",
+      "name": "나노밀 · NANO MILL",
+      "summary": "공식 기기활용: 1. FIB시료의 Ar 초 저 에너지 이온빔으로 시편 추가밀링; 2. FIB작업중 발생되는 Ga damage 제거 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "NANO MILL",
+        "M1040",
+        "1. FIB시료의 Ar 초 저 에너지 이온빔으로 시편 추가밀링",
+        "2. FIB작업중 발생되는 Ga damage 제거"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-57",
+        "irf-applications-57"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-69",
+      "kind": "equipment",
+      "name": "파장분산형 X선 형광 분석기 · WD-XRF(S8 TIGER)",
+      "summary": "공식 장비 안내의 모델 S8 TIGER, 설치 호실 139동 402호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "WD-XRF(S8 TIGER)",
+        "S8 TIGER"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-69"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-64",
+      "kind": "equipment",
+      "name": "표면분석장치 II · ESCA II",
+      "summary": "공식 기기활용: 1. 유·무기 재료, 금속 및 고분자 재료의 화학적 특성 연구와 상대정량 분석; 2. 재료 개발 분야의 신뢰성 평가; 3. 표면의 산화물, 오염물 분석; 4. 깊이에 따른 분석; 5. ARXPS, Depth Profile, XPS Imaging, UPS 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "ESCA II",
+        "AXIS SUPRA",
+        "1. 유·무기 재료, 금속 및 고분자 재료의 화학적 특성 연구와 상대정량 분석",
+        "2. 재료 개발 분야의 신뢰성 평가",
+        "3. 표면의 산화물, 오염물 분석",
+        "4. 깊이에 따른 분석",
+        "5. ARXPS, Depth Profile, XPS Imaging, UPS"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-64",
+        "irf-applications-64"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-62",
+      "kind": "equipment",
+      "name": "분말 X-선 회절 분석기 · Powder XRD",
+      "summary": "공식 기기활용: 분말 시료의 결정 상 분석; 분말 시료의 정량 분석; 분말 시료의 결정화도 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Powder XRD",
+        "SmartLab",
+        "분말 시료의 결정 상 분석",
+        "분말 시료의 정량 분석",
+        "분말 시료의 결정화도 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-62",
+        "irf-applications-62"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-66",
+      "kind": "equipment",
+      "name": "단결정 X-선 회절분석기 · SC-XRD",
+      "summary": "공식 장비 안내의 모델 XtaLAB PRO, 설치 호실 139-1동 254호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "SC-XRD",
+        "XtaLAB PRO"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-66"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-97",
+      "kind": "equipment",
+      "name": "접촉식 단차 측정기 · Surface Profiler",
+      "summary": "공식 기기활용: 태양 전지, 필름, 반도체, 안과, 의료 기기, 및 MEMS 시료 등 모든 고체 재료의 단차 측정에 활용; TOF-SIMS의 depth profile 분석 후 etching time을 두께로 변환한 결과 제공 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Surface Profiler",
+        "ET200",
+        "태양 전지, 필름, 반도체, 안과, 의료 기기, 및 MEMS 시료 등 모든 고체 재료의 단차 측정에 활용",
+        "TOF-SIMS의 depth profile 분석 후 etching time을 두께로 변환한 결과 제공"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-97",
+        "irf-applications-97"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-63",
+      "kind": "equipment",
+      "name": "비행시간형 이차이온질량분석기 · TOF-SIMS",
+      "summary": "공식 기기활용: 원소 및 분자 분석; 분자 구조 분석; 미량 원소 분석(H 포함); 화학 매핑(SIMS 이미지); 깊이 분포도 분석 및 3차원 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "TOF-SIMS",
+        "TOF.SIMS-5",
+        "원소 및 분자 분석",
+        "분자 구조 분석",
+        "미량 원소 분석(H 포함)",
+        "화학 매핑(SIMS 이미지)",
+        "깊이 분포도 분석 및 3차원 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-63",
+        "irf-applications-63"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-48",
+      "kind": "equipment",
+      "name": "이온빔집속장치 · FIB",
+      "summary": "공식 기기활용: 1) 재료 내부 구조 분석 : 금속 석출상, 개재물 등 분포 분석; 2) 금속/세라믹/전자/분말 소재의 투과전자현미경(TEM) 샘플 제작; 3) 품질 문제 대응 및 신소재, 신기술 분야 재료 미세 구조 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "FIB",
+        "Helios 650",
+        "1) 재료 내부 구조 분석 : 금속 석출상, 개재물 등 분포 분석",
+        "2) 금속/세라믹/전자/분말 소재의 투과전자현미경(TEM) 샘플 제작",
+        "3) 품질 문제 대응 및 신소재, 신기술 분야 재료 미세 구조 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-48",
+        "irf-applications-48"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-55",
+      "kind": "equipment",
+      "name": "전계방사 주사전자현미경 · FE-SEM 7800F Prime",
+      "summary": "공식 기기활용: (1) Hard, Soft, Hybrid materials 등 각종 물질의 미세 영역 표면 관찰; (2) Electron channeling contrast; (3) 화학조성 및 원소분석 (정량, 정성, mapping) 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "FE-SEM 7800F Prime",
+        "JSM-7800F Prime",
+        "(1) Hard, Soft, Hybrid materials 등 각종 물질의 미세 영역 표면 관찰",
+        "(2) Electron channeling contrast",
+        "(3) 화학조성 및 원소분석 (정량, 정성, mapping)"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-55",
+        "irf-applications-55"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-90",
+      "kind": "equipment",
+      "name": "미니  주사전자현미경 · Mini SEM",
+      "summary": "공식 기기활용: 1. 분석 샘플: 전도성 & 비전도성 샘플(Low Vacuum mode) 분석 가능.; 2. High Vacuum mode에서 SEI & BEI 이미지.; : SEI: 샘플 표면의 선명한 이미지 확인.; : BEI 이미지에 입체감 구현 가능. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Mini SEM",
+        "JCM-6000",
+        "1. 분석 샘플: 전도성 & 비전도성 샘플(Low Vacuum mode) 분석 가능.",
+        "2. High Vacuum mode에서 SEI & BEI 이미지.",
+        ": SEI: 샘플 표면의 선명한 이미지 확인.",
+        ": BEI 이미지에 입체감 구현 가능."
+      ],
+      "sourceIds": [
+        "source-irf-equipment-90",
+        "irf-applications-90"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-86",
+      "kind": "equipment",
+      "name": "전자현미경전처리장비 · Mounting and Polishing",
+      "summary": "공식 기기활용: (1) 전자현미경용 마운팅 시료 제작; (2) 미세구조 관찰을 위한 전처리(폴리싱) 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Mounting and Polishing",
+        "LaboPol-30",
+        "(1) 전자현미경용 마운팅 시료 제작",
+        "(2) 미세구조 관찰을 위한 전처리(폴리싱)"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-86",
+        "irf-applications-86"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-85",
+      "kind": "equipment",
+      "name": "액체 크로마토그래피 비행시간차 질량분석기 · ColdSpray-LC-TOF-MS",
+      "summary": "공식 기기활용: 1. 의약품, 약물, 합성 유기체 정성분석; 2. 반응 중간체 구조 분석; 3. 대기압 상태에서 실시간 정성분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "ColdSpray-LC-TOF-MS",
+        "JMS-T100LP 4G",
+        "1. 의약품, 약물, 합성 유기체 정성분석",
+        "2. 반응 중간체 구조 분석",
+        "3. 대기압 상태에서 실시간 정성분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-85",
+        "irf-applications-85"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-16",
+      "kind": "equipment",
+      "name": "기체 크로마토그래피 고분해능 질량분석기 · GC-HRMS",
+      "summary": "공식 장비 안내의 모델 JMS-700(JEOL, Japan), 6890 Series, 설치 호실 139동 306호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "GC-HRMS",
+        "JMS-700(JEOL, Japan), 6890 Series"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-16"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-61",
+      "kind": "equipment",
+      "name": "기체 크로마토그래피 탠덤 질량분석기 · GC-MS/MS",
+      "summary": "공식 기기활용: 고분자, 식품, 바이오/생명과학, 나노/신소재, 약물 대사연구, 신약개발, 환경 등 휘발성 유기화합물의 정성 및 정량 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "GC-MS/MS",
+        "TSQ 8000 Evo / TRACE 1310",
+        "고분자, 식품, 바이오/생명과학, 나노/신소재, 약물 대사연구, 신약개발, 환경 등 휘발성 유기화합물의 정성 및 정량"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-61",
+        "irf-applications-61"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-56",
+      "kind": "equipment",
+      "name": "현미경 적외선 분광기 · Microscope IR",
+      "summary": "공식 기기활용: 화학 작용기의 확인; 고분자 물질의 종류 확인; 다층 필름, 고분자 블렌드, 비드 등의 분석; 산업체에서 제품의 품질 향상(이물 분석, 마이크로 영역의 불량 원인 분석) 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Microscope IR",
+        "Spotlight 400",
+        "화학 작용기의 확인",
+        "고분자 물질의 종류 확인",
+        "다층 필름, 고분자 블렌드, 비드 등의 분석",
+        "산업체에서 제품의 품질 향상(이물 분석, 마이크로 영역의 불량 원인 분석)"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-56",
+        "irf-applications-56"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-20",
+      "kind": "equipment",
+      "name": "유도결합 플라즈마 방출 분광기 · ICP-AES",
+      "summary": "공식 기기활용: 용액 상태의 주성분 원소, 미량원소의 분석; 수질오염에 따른 중금속 원소 분석; 생체, 생물 시료의 중금속 원소 분석; 환경, 화학시료의 무기원소 분석; 금속, 광물, 암석시료의 무기원소 분석; 식품 및 토양시료의 무기원소 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "ICP-AES",
+        "OPTIMA 8300",
+        "용액 상태의 주성분 원소, 미량원소의 분석",
+        "수질오염에 따른 중금속 원소 분석",
+        "생체, 생물 시료의 중금속 원소 분석",
+        "환경, 화학시료의 무기원소 분석",
+        "금속, 광물, 암석시료의 무기원소 분석",
+        "식품 및 토양시료의 무기원소 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-20",
+        "irf-applications-20"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-4",
+      "kind": "equipment",
+      "name": "고체상 핵자기공명 분광기 · 500MHz Solid NMR",
+      "summary": "공식 기기활용: 1) 기기구성; 공동기기원 Solid 500MHz NMR 은 위에서 소개한 방법들을 다양한 시료에 대해 적용하기 위해 0.7mm, 2.5mm, 4mm, 7mm 등 4가지 probe head (1H,19F~15N)와 확산계수 측정용 pulse field gradient probe (1H)를 갖추고 있으며; 2) 이용분야; 화학, 생물, 재료, 의학, 천연물 분야에서의 구조분석; 물리학 및 재료 공학 분야에서 물성 연구; 다공성 물질의 기공크기 분포 연구; 고체시료의 결정상태 연구; 액체시료의 확산계수 측정 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "500MHz Solid NMR",
+        "Bruker Avance III HD",
+        "1) 기기구성",
+        "2) 이용분야",
+        "화학, 생물, 재료, 의학, 천연물 분야에서의 구조분석",
+        "물리학 및 재료 공학 분야에서 물성 연구",
+        "다공성 물질의 기공크기 분포 연구",
+        "고체시료의 결정상태 연구",
+        "액체시료의 확산계수 측정"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-4",
+        "irf-applications-4"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-60",
+      "kind": "equipment",
+      "name": "핵자기 공명 분광기 850MHz · 850MHz Cryo NMR",
+      "summary": "공식 기기활용: 본 기관의 850MHz NMRM.은 Cryoprobe (z-gradient, 5mm TCI : 1H /13C /15N)를 설치 운영하고 있습니다. Cryoprobe는 insert coil을 극저온(-243℃, 시료측정온도와 별개)에서 작동시켜, 기존의 Probehead 보다 1D, 2D; ※ 분석 및 연구에 관하여 상담을 원하시는 분은 자세한 사항을 이메일을 통해 문의 해주십시오. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "850MHz Cryo NMR",
+        "AVNACE III HD",
+        "※ 분석 및 연구에 관하여 상담을 원하시는 분은 자세한 사항을 이메일을 통해 문의 해주십시오."
+      ],
+      "sourceIds": [
+        "source-irf-equipment-60",
+        "irf-applications-60"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-72",
+      "kind": "equipment",
+      "name": "이미지 분석 시뮬레이터 · CAE-Simulator",
+      "summary": "공식 기기활용: CPU기반 마이크로 프로세서나 GPU기반의 Co-processor등을 네트워크로 연결, 분산처리 메커니즘에 의해 병렬 프로세싱을 구현,; CAE작업 즉, 유한요소해석(FEA), 전산유체역학(CFD), 다물체동력학(MBD), 최적화등 과학연산시뮬레이션 수행 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "CAE-Simulator",
+        "CAE-Simulator ThunderBolt/ R2N24C4V48G/10g",
+        "CPU기반 마이크로 프로세서나 GPU기반의 Co-processor등을 네트워크로 연결, 분산처리 메커니즘에 의해 병렬 프로세싱을 구현,",
+        "CAE작업 즉, 유한요소해석(FEA), 전산유체역학(CFD), 다물체동력학(MBD), 최적화등 과학연산시뮬레이션 수행"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-72",
+        "irf-applications-72"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-102",
+      "kind": "equipment",
+      "name": "전계방사 주사전자현미경 · FE-SEM GeminiSEM 560",
+      "summary": "공식 기기활용: Chemical powder morphology 및 Non coating 시료의 정밀 표면 관찰; Material Channeling Contrast; Beam damage 최소화하여 이차전지 분리막 등 soft material 관찰; 자기장시료의 관찰; 야금분말 및 세라믹 시료의 EBSD 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "FE-SEM GeminiSEM 560",
+        "ZEISS GeminiSEM 560",
+        "Chemical powder morphology 및 Non coating 시료의 정밀 표면 관찰",
+        "Material Channeling Contrast",
+        "Beam damage 최소화하여 이차전지 분리막 등 soft material 관찰",
+        "자기장시료의 관찰",
+        "야금분말 및 세라믹 시료의 EBSD 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-102",
+        "irf-applications-102"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-92",
+      "kind": "equipment",
+      "name": "레이저 삭마 유도결합 플라즈마 질량 분석기 · LA-ICP-MS",
+      "summary": "공식 기기활용: (1) Laser(193nm)를 활용해 고체표면을 Ablation하여 고체시료를 대상으로 ppb 수준에 이르는 미량원소 함량 분석; (2) 암석시료를 기존 습식 전처리 방식 대신 비드, 펠렛으로 전처리하여 미량원소(희토류원소) 정량 분석; (3) 지질, 광물, 재료, 금속 등 다양한 분야에서 활용; (4) 각종 환경 시료 등 비파괴 미량원소 함량 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "LA-ICP-MS",
+        "ICP-MS iCAP RQ, Laser NWR 193",
+        "(1) Laser(193nm)를 활용해 고체표면을 Ablation하여 고체시료를 대상으로 ppb 수준에 이르는 미량원소 함량 분석",
+        "(2) 암석시료를 기존 습식 전처리 방식 대신 비드, 펠렛으로 전처리하여 미량원소(희토류원소) 정량 분석",
+        "(3) 지질, 광물, 재료, 금속 등 다양한 분야에서 활용",
+        "(4) 각종 환경 시료 등 비파괴 미량원소 함량 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-92",
+        "irf-applications-92"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-24",
+      "kind": "equipment",
+      "name": "고분해능 거대질량 분석기 · MALDI-TOF",
+      "summary": "공식 장비 안내의 모델 MALDI TOF Voyager DE-STR, 설치 호실 139동 412호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "MALDI-TOF",
+        "MALDI TOF Voyager DE-STR"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-24"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-68",
+      "kind": "equipment",
+      "name": "고분해능 거대질량 분석기 · MALDI-TOFTOF",
+      "summary": "공식 장비 안내의 모델 MALDI TOF-TOF 5800 System, 설치 호실 139동 412호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "MALDI-TOFTOF",
+        "MALDI TOF-TOF 5800 System"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-68"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-65",
+      "kind": "equipment",
+      "name": "다중검출 유도결합플라즈마 질량분석기 · MC-ICP-MS",
+      "summary": "공식 기기활용: 분석대상 : 지구과학 및 환경시료중 Li, Mg, Sr, Pb등 동위원소 분석 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "MC-ICP-MS",
+        "Plasma 3",
+        "분석대상 : 지구과학 및 환경시료중 Li, Mg, Sr, Pb등 동위원소 분석"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-65",
+        "irf-applications-65"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-67",
+      "kind": "equipment",
+      "name": "라만분광기 · Raman (DXR2xi)",
+      "summary": "공식 기기활용: 재료 표면의 화학적 조성 분포 확인을 위한 Chemical 이미징 및 박막 시료의 confocal depth profile 측정; 그래핀(Graphene), Graphite, 탄소나노소재 등의 카본 소재의 특성 분석; 조직 및 세포의 주요 특성 성분 확인 및 Chemical 이미징.; 리튬 이온 베터리에 사용되는 양극, 음극, 전해질, 분리막 성분 분석. 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "Raman (DXR2xi)",
+        "DXR2xi",
+        "재료 표면의 화학적 조성 분포 확인을 위한 Chemical 이미징 및 박막 시료의 confocal depth profile 측정",
+        "그래핀(Graphene), Graphite, 탄소나노소재 등의 카본 소재의 특성 분석",
+        "조직 및 세포의 주요 특성 성분 확인 및 Chemical 이미징.",
+        "리튬 이온 베터리에 사용되는 양극, 음극, 전해질, 분리막 성분 분석."
+      ],
+      "sourceIds": [
+        "source-irf-equipment-67",
+        "irf-applications-67"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-83",
+      "kind": "equipment",
+      "name": "계면 특성 분석 시스템 · SAICAS",
+      "summary": "공식 기기활용: Micro scale에서의 계면평가, 구조제어 및 기능 발현기구의 해석; 적층박막에 대한 정확한 계면에서의 물성평가 & 박막에 대한 다양한 응용지원; 깊이방향에 대해 물리화학적 3차원 해석이 가능 : Depth Profiling, Micro Sampling (시료표면으로부터 내부, 적층 계면에 걸쳐 연속적인 물성분포 및 화학구조의 평가가 가능); 내부구조를 상세하게 해석 가능 : 대각선 절삭에 의한 관찰면 확대 (화학구조해석이 불가능했던 수 µm 이하의 박막구조를 수 백배로 분석영역을 확대시켜 구조해석 가능); 이종 재료의 계면상태 관찰; 도막이나 혼합재의 깊이 방향의 관찰에 의한 균일, 불 균일 등의 분산 상태의 해석; 내후성 시험 후의 표층으로부터의 내면까지의 열화 상태의 추적 모델과 설치 위치·이용 조건은 아래 공식 정보와 출처 확인.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "SAICAS",
+        "SAICAS EN-EX",
+        "Micro scale에서의 계면평가, 구조제어 및 기능 발현기구의 해석",
+        "적층박막에 대한 정확한 계면에서의 물성평가 & 박막에 대한 다양한 응용지원",
+        "이종 재료의 계면상태 관찰",
+        "도막이나 혼합재의 깊이 방향의 관찰에 의한 균일, 불 균일 등의 분산 상태의 해석",
+        "내후성 시험 후의 표층으로부터의 내면까지의 열화 상태의 추적"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-83",
+        "irf-applications-83"
+      ],
+      "lastVerifiedAt": "2026-10-27T01:50:01.150Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-irf-42",
+      "kind": "equipment",
+      "name": "투과전자현미경 · TEM(200kV) (구 TEM II)",
+      "summary": "공식 장비 안내의 모델 JEM-2100, 설치 호실 139-1동 251호. 이용 조건·장비 상태는 원문 확인 필요.",
+      "departmentId": "shared-irf",
+      "keywords": [
+        "TEM(200kV) (구 TEM II)",
+        "JEM-2100"
+      ],
+      "sourceIds": [
+        "source-irf-equipment-42"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-a",
+      "kind": "equipment",
+      "name": "가스크로마토그래프/질량분석기(GC/MS)",
+      "summary": "공식 기기 현황의 규격 Agilent 7890A Gas chromatograph and 5977A Mass selective detector, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Agilent 7890A Gas chromatograph and 5977A Mass selective detector"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-c",
+      "kind": "equipment",
+      "name": "고성능 액체크로마토그래피(HPLC)",
+      "summary": "공식 기기 현황의 규격 Agilent technologies 1260 infinity Ⅱ, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Agilent technologies 1260 infinity Ⅱ"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-d",
+      "kind": "equipment",
+      "name": "공초점레이저현미경(CLSM)",
+      "summary": "공식 기기 현황의 규격 ECLIPSE C1 plus confocal microscope system, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "ECLIPSE C1 plus confocal microscope system"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-f",
+      "kind": "equipment",
+      "name": "시차열량주사계(DSC)/열중량분석기(TGA)",
+      "summary": "공식 기기 현황의 규격 DSC25 / TGA55, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "DSC25 / TGA55"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-h",
+      "kind": "equipment",
+      "name": "적외선분광기(Cary600)",
+      "summary": "공식 기기 현황의 규격 Cary 600 Series FT-IR Spectrometer, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Cary 600 Series FT-IR Spectrometer"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-i",
+      "kind": "equipment",
+      "name": "적외선분광기(PerkinElmer)",
+      "summary": "공식 기기 현황의 규격 Frontier, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Frontier"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-j",
+      "kind": "equipment",
+      "name": "전계 방사형 주사 전자 현미경(FE-SEM)",
+      "summary": "공식 기기 현황의 규격 JSM-6701F, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "JSM-6701F"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-k",
+      "kind": "equipment",
+      "name": "전자스핀자기공명분광기(EPR)",
+      "summary": "공식 기기 현황의 규격 EMXmicro-9.5/2.7, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "EMXmicro-9.5/2.7"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-l",
+      "kind": "equipment",
+      "name": "주사탐침현미경(AFM)",
+      "summary": "공식 기기 현황의 규격 INNV-BASE, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "INNV-BASE"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-m",
+      "kind": "equipment",
+      "name": "태양전지 성능평가 시스템(IPCE)",
+      "summary": "공식 기기 현황의 규격 QEX7, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "QEX7"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-n",
+      "kind": "equipment",
+      "name": "핵자기 공명 분광기(NMR)",
+      "summary": "공식 기기 현황의 규격 Bruker Avance III 400 FT-NMR, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Bruker Avance III 400 FT-NMR"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-o",
+      "kind": "equipment",
+      "name": "헤드스페이스 가스크로마토그래피/질량분석기 (Headspace GC/MS)",
+      "summary": "공식 기기 현황의 규격 7697A Headspace / 8890 Mainframe MS / 5977B HES MSD Turbo EI Mainframe, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "7697A Headspace / 8890 Mainframe MS / 5977B HES MSD Turbo EI Mainframe"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-q",
+      "kind": "equipment",
+      "name": "유도결합플라즈마 분광분석기(ICPS)",
+      "summary": "공식 기기 현황의 규격 ICPS-8100, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "ICPS-8100"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-r",
+      "kind": "equipment",
+      "name": "원소분석기(EA)",
+      "summary": "공식 기기 현황의 규격 TruSpec® Micro CHNS, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "TruSpec® Micro CHNS"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-u",
+      "kind": "equipment",
+      "name": "X-ray 회절 분석기(XRD)(D/Max)",
+      "summary": "공식 기기 현황의 규격 JP/D/MAX-2500H, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "JP/D/MAX-2500H"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-v",
+      "kind": "equipment",
+      "name": "X-ray 회절 분석기(XRD)(SmartLab)",
+      "summary": "공식 기기 현황의 규격 RIGAKU Mode 1 Smart Lab, 설치장소 302-214. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "RIGAKU Mode 1 Smart Lab"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-b",
+      "kind": "equipment",
+      "name": "겔투과크로마토그래피(GPC)",
+      "summary": "공식 기기 현황의 규격 Spectra System P1000, 설치장소 302-714. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Spectra System P1000"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-e",
+      "kind": "equipment",
+      "name": "미생물유세포분석기(FACS)",
+      "summary": "공식 기기 현황의 규격 S3e™ Cell Sorter, 설치장소 302-716. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "S3e™ Cell Sorter"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-s",
+      "kind": "equipment",
+      "name": "X-ray 광전자 분석기(XPS)",
+      "summary": "공식 기기 현황의 규격 Sigma probe, 설치장소 37-204. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "Sigma probe"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    },
+    {
+      "id": "eq-cbe-t",
+      "kind": "equipment",
+      "name": "X-ray 회절 분석기(XRD)",
+      "summary": "공식 기기 현황의 규격 JP/D/MAX-2500H, 설치장소 37-204. 최신 운영 상태·개별 이용 절차는 공식 안내 확인 필요.",
+      "departmentId": "chemical",
+      "keywords": [
+        "JP/D/MAX-2500H"
+      ],
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:08:08.684Z",
+      "verificationRequired": true
+    }
+  ],
+  "relations": [
+    {
+      "id": "located-irf-105",
+      "from": "eq-irf-105",
+      "to": "space-irf-b112",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-105"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "located-irf-108",
+      "from": "eq-irf-108",
+      "to": "space-irf-b112",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-108"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "located-irf-1",
+      "from": "eq-irf-1",
+      "to": "space-irf-103",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-1"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-3",
+      "from": "eq-irf-3",
+      "to": "space-irf-103",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-3"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-53",
+      "from": "eq-irf-53",
+      "to": "space-installation-139-101",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-53"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-52",
+      "from": "eq-irf-52",
+      "to": "space-installation-139-101",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-52"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-82",
+      "from": "eq-irf-82",
+      "to": "space-installation-139-101",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-82"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-57",
+      "from": "eq-irf-57",
+      "to": "space-installation-139-101",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-57"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-10",
+      "from": "eq-irf-10",
+      "to": "space-installation-139-402",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-10"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-69",
+      "from": "eq-irf-69",
+      "to": "space-installation-139-402",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-69"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-106",
+      "from": "eq-irf-106",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-106"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-19",
+      "from": "eq-irf-19",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-19"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-64",
+      "from": "eq-irf-64",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-64"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-62",
+      "from": "eq-irf-62",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-62"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-66",
+      "from": "eq-irf-66",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-66"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-97",
+      "from": "eq-irf-97",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-97"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-63",
+      "from": "eq-irf-63",
+      "to": "space-installation-139-1-254",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-63"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-100",
+      "from": "eq-irf-100",
+      "to": "space-installation-139-108",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-100"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-48",
+      "from": "eq-irf-48",
+      "to": "space-installation-139-108",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-48"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-35",
+      "from": "eq-irf-35",
+      "to": "space-installation-139-408",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-35"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-54",
+      "from": "eq-irf-54",
+      "to": "space-installation-139-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-54"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-89",
+      "from": "eq-irf-89",
+      "to": "space-installation-139-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-89"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-55",
+      "from": "eq-irf-55",
+      "to": "space-installation-139-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-55"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-90",
+      "from": "eq-irf-90",
+      "to": "space-installation-139-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-90"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-86",
+      "from": "eq-irf-86",
+      "to": "space-installation-139-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-86"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-50",
+      "from": "eq-irf-50",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-50"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-74",
+      "from": "eq-irf-74",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-74"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-85",
+      "from": "eq-irf-85",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-85"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-16",
+      "from": "eq-irf-16",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-16"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-61",
+      "from": "eq-irf-61",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-61"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-56",
+      "from": "eq-irf-56",
+      "to": "space-installation-139-306",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-56"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-15",
+      "from": "eq-irf-15",
+      "to": "space-installation-139-401",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-15"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-21",
+      "from": "eq-irf-21",
+      "to": "space-installation-139-207",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-21"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-20",
+      "from": "eq-irf-20",
+      "to": "space-installation-139-207",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-20"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-113",
+      "from": "eq-irf-113",
+      "to": "space-installation-139-1-151",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-113"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-91",
+      "from": "eq-irf-91",
+      "to": "space-installation-139-209",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "src-irf-91"
+      ],
+      "lastVerifiedAt": "2026-10-26T11:09:09Z"
+    },
+    {
+      "id": "installation-eq-irf-4",
+      "from": "eq-irf-4",
+      "to": "space-installation-139-106",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-4"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-60",
+      "from": "eq-irf-60",
+      "to": "space-installation-139-1-120",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-60"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-72",
+      "from": "eq-irf-72",
+      "to": "space-installation-139-307-1",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-72"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-102",
+      "from": "eq-irf-102",
+      "to": "space-installation-139-1-130",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-102"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-92",
+      "from": "eq-irf-92",
+      "to": "space-installation-139-207-1",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-92"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-24",
+      "from": "eq-irf-24",
+      "to": "space-installation-139-412",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-24"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-68",
+      "from": "eq-irf-68",
+      "to": "space-installation-139-412",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-68"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-65",
+      "from": "eq-irf-65",
+      "to": "space-installation-139-208",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-65"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-67",
+      "from": "eq-irf-67",
+      "to": "space-installation-139-404",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-67"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-83",
+      "from": "eq-irf-83",
+      "to": "space-installation-139-413",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-83"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-irf-42",
+      "from": "eq-irf-42",
+      "to": "space-installation-139-1-251",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-irf-equipment-42"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:03:13.722Z"
+    },
+    {
+      "id": "installation-eq-cbe-a",
+      "from": "eq-cbe-a",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-c",
+      "from": "eq-cbe-c",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-d",
+      "from": "eq-cbe-d",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-f",
+      "from": "eq-cbe-f",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-h",
+      "from": "eq-cbe-h",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-i",
+      "from": "eq-cbe-i",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-j",
+      "from": "eq-cbe-j",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-k",
+      "from": "eq-cbe-k",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-l",
+      "from": "eq-cbe-l",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-m",
+      "from": "eq-cbe-m",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-n",
+      "from": "eq-cbe-n",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-o",
+      "from": "eq-cbe-o",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-q",
+      "from": "eq-cbe-q",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-r",
+      "from": "eq-cbe-r",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-u",
+      "from": "eq-cbe-u",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-v",
+      "from": "eq-cbe-v",
+      "to": "space-installation-302-214",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-b",
+      "from": "eq-cbe-b",
+      "to": "space-installation-302-714",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-e",
+      "from": "eq-cbe-e",
+      "to": "space-installation-302-716",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-s",
+      "from": "eq-cbe-s",
+      "to": "space-installation-37-204",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    },
+    {
+      "id": "installation-eq-cbe-t",
+      "from": "eq-cbe-t",
+      "to": "space-installation-37-204",
+      "type": "LOCATED_AT",
+      "label": "공식 설치 호실",
+      "sourceIds": [
+        "source-cbe-shared-equipment"
+      ],
+      "lastVerifiedAt": "2026-10-26T17:10:25.544Z"
+    }
+  ],
+  "evidence": []
+}

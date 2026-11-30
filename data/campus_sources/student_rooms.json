@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "scope": "공개 학생 운영 문서에서 명칭·건물·호실을 확인한 학생 공간; 학과 전체 과방 목록 아님",
+  "availability_policy": "ignore_hours_and_access",
+  "source_files": [
+    {
+      "repository": "bacchus-snu/bacchus-snu.github.io",
+      "commit": "a52ccdf1c5747e39eae3645bc6ecb5f3df913a46",
+      "path": "services/index.html",
+      "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/services/index.html",
+      "raw_url": "https://raw.githubusercontent.com/bacchus-snu/bacchus-snu.github.io/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/services/index.html",
+      "sha256": "11c4e448f1891cc3bb37b3a480fd7afee2445f5df9d78610cd61b970fa53750a",
+      "bytes": 15244,
+      "quote": "과방(301-314) / 과방의 실습용 PC를 관리하고 있습니다(S-lab 제외).",
+      "acquired_at": "2026-11-29T11:32:30.844112+00:00",
+      "saved_path": "student_room_sources/bacchus-services-pinned.html"
+    },
+    {
+      "repository": "bacchus-snu/bacchus-snu.github.io",
+      "commit": "a52ccdf1c5747e39eae3645bc6ecb5f3df913a46",
+      "path": "announcement/20180323announce/index.html",
+      "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/announcement/20180323announce/index.html",
+      "raw_url": "https://raw.githubusercontent.com/bacchus-snu/bacchus-snu.github.io/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/announcement/20180323announce/index.html",
+      "sha256": "3739049b7bbe513e82b1b6f03a7e83986ac3e7045c30477e33fdfdebbf4e4ff4",
+      "bytes": 9812,
+      "quote": "26일 오후 7시부터 9시 반까지 301동 314호 (과방) 컴퓨터에서 로그인 및 로그아웃 시 데이터가 동기화되지 않을 수 있으니 주의바랍니다.",
+      "acquired_at": "2026-11-29T11:32:31.149916+00:00",
+      "saved_path": "student_room_sources/bacchus-20180323-pinned.html"
+    },
+    {
+      "repository": "integraldx/HowToSNUCSE",
+      "commit": "6312f59330b6cbccffd4a8707b58c4b2d4abef43",
+      "path": "기초_용어_및_개념/markup_language/markdown.md",
+      "source_url": "https://github.com/integraldx/HowToSNUCSE/blob/6312f59330b6cbccffd4a8707b58c4b2d4abef43/%EA%B8%B0%EC%B4%88_%EC%9A%A9%EC%96%B4_%EB%B0%8F_%EA%B0%9C%EB%85%90/markup_language/markdown.md",
+      "raw_url": "https://raw.githubusercontent.com/integraldx/HowToSNUCSE/6312f59330b6cbccffd4a8707b58c4b2d4abef43/%EA%B8%B0%EC%B4%88_%EC%9A%A9%EC%96%B4_%EB%B0%8F_%EA%B0%9C%EB%85%90/markup_language/markdown.md",
+      "sha256": "2b13d5f9565eefb37cedb02047ecf3f382e8e441eef46a31a7fb1e0371bd0bc1",
+      "bytes": 4108,
+      "quote": "301동 / 314호 / 컴퓨터공학부 학생과방",
+      "acquired_at": "2026-11-29T11:32:31.445258+00:00",
+      "saved_path": "student_room_sources/howto-snucse-markdown-pinned.md"
+    },
+    {
+      "repository": "univstudentgovernance/SNUTESTING",
+      "commit": "cbb15cb7415e2dcef03c304c66001e8a1448182b",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf",
+      "sha256": "c6bbebcab4d86a95220e0ffc365d6494c76cf4b7ffd1142529b0e185466422af",
+      "bytes": 67655,
+      "source_date": "2025-05-01",
+      "source_commit_date": "2026-09-03",
+      "acquisition_method": "public Git repository checkout at recorded commit"
+    },
+    {
+      "repository": "univstudentgovernance/SNUTESTING",
+      "commit": "cbb15cb7415e2dcef03c304c66001e8a1448182b",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+      "saved_path": "student_room_sources/social-science-space-rules-20250501.json",
+      "sha256": "72e9b0438ad5cd2dafd6e7458dd4ef4bdbf72e1f53282a1690360a6ff3005ae0",
+      "bytes": 20597,
+      "source_date": "2025-05-01",
+      "source_commit_date": "2026-09-03",
+      "acquisition_method": "public Git repository checkout at recorded commit"
+    }
+  ],
+  "records": [
+    {
+      "id": "department-room:computer-science-301-314",
+      "name": "컴퓨터공학부 과방",
+      "department": "컴퓨터공학부",
+      "building_number": "301",
+      "room": "314",
+      "parent_place_id": "snapshot:snu-301",
+      "source_date": "2018-03-23",
+      "category": "department_room",
+      "location_status": "documented_historical",
+      "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/services/index.html",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/services/index.html",
+          "quote": "과방(301-314) / 과방의 실습용 PC를 관리하고 있습니다(S-lab 제외).",
+          "saved_path": "student_room_sources/bacchus-services-pinned.html"
+        },
+        {
+          "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/announcement/20180323announce/index.html",
+          "quote": "26일 오후 7시부터 9시 반까지 301동 314호 (과방) 컴퓨터에서 로그인 및 로그아웃 시 데이터가 동기화되지 않을 수 있으니 주의바랍니다.",
+          "saved_path": "student_room_sources/bacchus-20180323-pinned.html"
+        },
+        {
+          "source_url": "https://github.com/integraldx/HowToSNUCSE/blob/6312f59330b6cbccffd4a8707b58c4b2d4abef43/%EA%B8%B0%EC%B4%88_%EC%9A%A9%EC%96%B4_%EB%B0%8F_%EA%B0%9C%EB%85%90/markup_language/markdown.md",
+          "quote": "301동 / 314호 / 컴퓨터공학부 학생과방",
+          "saved_path": "student_room_sources/howto-snucse-markdown-pinned.md"
+        }
+      ],
+      "candidate_reason": "컴퓨터공학부 전산 운영 동아리 Bacchus 서비스 문서와 2018-03-23 공지가 과방을 301동 314호로 명시하며 학생 가이드도 일치. 공개 과거 문서의 위치이고 현행 위치는 미확인.",
+      "source_freshness_note": "Bacchus 운영 서비스 문서와 2018년 공지에 동일 호실 기재; 2021년 저장소 고정본. 현재 위치 재확인 전. 학생 가이드 2020년 고정본도 보조 일치."
+    },
+    {
+      "id": "candidate:social-student-space-16-104-1",
+      "name": "사회과학대학 학생자치공간 (16동 104-1호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "104-1",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 1호: 16동 104-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 104-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-104-2",
+      "name": "사회과학대학 학생자치공간 (16동 104-2호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "104-2",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 2호: 16동 104-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 104-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-104-3",
+      "name": "사회과학대학 학생자치공간 (16동 104-3호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "104-3",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 3호: 16동 104-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 104-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-105-1",
+      "name": "사회과학대학 학생자치공간 (16동 105-1호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "105-1",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 4호: 16동 105-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 105-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-105-2",
+      "name": "사회과학대학 학생자치공간 (16동 105-2호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "105-2",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 5호: 16동 105-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 105-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-105-3",
+      "name": "사회과학대학 학생자치공간 (16동 105-3호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "105-3",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 6호: 16동 105-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 105-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-111-1",
+      "name": "사회과학대학 학생자치공간 (16동 111-1호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "111-1",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 7호: 16동 111-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 111-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-111-2",
+      "name": "사회과학대학 학생자치공간 (16동 111-2호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "111-2",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 8호: 16동 111-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 111-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-111-3",
+      "name": "사회과학대학 학생자치공간 (16동 111-3호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "111-3",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 9호: 16동 111-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 111-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-111-4",
+      "name": "사회과학대학 학생자치공간 (16동 111-4호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "111-4",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 10호: 16동 111-4호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 111-4호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-212",
+      "name": "사회과학대학 학생자치공간 (16동 212호)",
+      "category": "student_space",
+      "building_number": "16",
+      "room": "212",
+      "parent_place_id": "snapshot:snu-16",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 11호: 16동 212호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16동 212호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-311-1",
+      "name": "사회과학대학 학생자치공간 (16-1동 311-1호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "311-1",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 12호: 16-1동 311-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 311-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-311-2",
+      "name": "사회과학대학 학생자치공간 (16-1동 311-2호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "311-2",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 13호: 16-1동 311-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 311-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-311-3",
+      "name": "사회과학대학 학생자치공간 (16-1동 311-3호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "311-3",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 14호: 16-1동 311-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 311-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-311-4",
+      "name": "사회과학대학 학생자치공간 (16-1동 311-4호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "311-4",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 15호: 16-1동 311-4호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 311-4호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-312-1",
+      "name": "사회과학대학 학생자치공간 (16-1동 312-1호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "312-1",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 16호: 16-1동 312-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 312-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-312-2",
+      "name": "사회과학대학 학생자치공간 (16-1동 312-2호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "312-2",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 17호: 16-1동 312-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 312-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-312-3",
+      "name": "사회과학대학 학생자치공간 (16-1동 312-3호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "312-3",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 18호: 16-1동 312-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 312-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-313-1",
+      "name": "사회과학대학 학생자치공간 (16-1동 313-1호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "313-1",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 19호: 16-1동 313-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 313-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-313-2",
+      "name": "사회과학대학 학생자치공간 (16-1동 313-2호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "313-2",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 20호: 16-1동 313-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 313-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-313-3",
+      "name": "사회과학대학 학생자치공간 (16-1동 313-3호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "313-3",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 21호: 16-1동 313-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 313-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-314-1",
+      "name": "사회과학대학 학생자치공간 (16-1동 314-1호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "314-1",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 22호: 16-1동 314-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 314-1호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-314-2",
+      "name": "사회과학대학 학생자치공간 (16-1동 314-2호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "314-2",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 23호: 16-1동 314-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 314-2호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    },
+    {
+      "id": "candidate:social-student-space-16-1-314-3",
+      "name": "사회과학대학 학생자치공간 (16-1동 314-3호)",
+      "category": "student_space",
+      "building_number": "16-1",
+      "room": "314-3",
+      "parent_place_id": "snapshot:snu-16-1",
+      "source_date": "2025-05-01",
+      "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+      "candidate_reason": "2025-05-01 제정 공간조정세칙에 학생자치공간으로 명시된 호실. 각 호실의 현재 학과·반·동아리 배정은 미확인.",
+      "department_assignment_status": "not_mapped_to_individual_department",
+      "location_status": "assignment_unverified",
+      "college": "사회과학대학",
+      "evidence_sources": [
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/assets/original-documents/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%20%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99%20%282025.%2005.%2001.%20%EC%A0%9C%EC%A0%95%29.pdf",
+          "quote": "서울대학교 사회과학대학 공간조정세칙 제2조(자치 공간) ① 24호: 16-1동 314-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.pdf"
+        },
+        {
+          "source_url": "https://github.com/univstudentgovernance/SNUTESTING/blob/cbb15cb7415e2dcef03c304c66001e8a1448182b/data/documents/SNU-CSS-02-001-999_%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%82%AC%ED%9A%8C%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99_%EA%B3%B5%EA%B0%84%EC%A1%B0%EC%A0%95%EC%84%B8%EC%B9%99.json",
+          "quote": "16-1동 314-3호",
+          "saved_path": "student_room_sources/social-science-space-rules-20250501.json"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "과거 문서 기재 위치와 현재 위치 확인을 구분한다.",
+    "공식 학과 홈페이지 직접 수집은 실행 환경의 도메인 정책으로 차단되어 있다.",
+    "학과 사무실·연구실·단과대 학생회 주소를 학과 과방으로 전환하지 않는다.",
+    "사회과학대학24개 학생자치공간의 개별 학과·반·동아리 배정은 이 문서에 없으므로 학과 과방으로 분류하지 않는다."
+  ],
+  "license_note": "Bacchus 공개 운영문서 출처를 보존하며 별도 라이선스를 가정하지 않는다. HowToSNUCSE 보조 문서는 CC BY-SA 4.0; 학교 시설 최소 사실 및 짧은 인용에 근거한다."
+}

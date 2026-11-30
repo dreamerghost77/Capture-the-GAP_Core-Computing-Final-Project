@@ -1,0 +1,3891 @@
+{
+  "generated_at": "2026-11-29T11:33:35+00:00",
+  "scope": "2026학년도 2학기 강좌 목록에서 degree=학사이고 department가 비어 있지 않은 99개 개설단위. 협동전공 등을 포함하며 서울대학교 전체 학과 공식 목록이나 관악캠퍼스 전용 명단이 아님.",
+  "source_catalog": "courses_2026_2.json",
+  "source_catalog_sha256": "7fbe98735aad12487bbad0f52083e9618269c980b8d9c9a05fe1c06fd970943b",
+  "source_file_metadata": {
+    "file_name": "26-2_강좌검색.xls",
+    "sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+    "sheet": "Sheet1",
+    "header_row": 3,
+    "data_rows": 8654,
+    "snapshot_date": null,
+    "imported_at": "2026-11-29T07:54:02+00:00",
+    "preamble": "강좌검색                         년도 : 2026학년도,   학기 : 2학기,   교양영역 : 전체,   상위영역 : 전체,   이수과정 : 전체,   학년 : 전체,   개설대학 : 전체,   개설학과 : 전체,   개설전공 : 전체,   수업진행형태 : 전체,   성적부여형태 : 전체"
+  },
+  "filter": {
+    "degree": "학사",
+    "department": "nonempty",
+    "group_by": [
+      "college",
+      "department"
+    ]
+  },
+  "counts": {
+    "tracked_offering_units": 99,
+    "historically_documented_units": 1,
+    "location_not_found_in_reviewed_sources": 98,
+    "current_verified_units": 0
+  },
+  "interpretation": "개설단위에서 과방 존재를 가정하지 않습니다. 미확보는 부재가 아니며, 과거 문서 위치는 현재 위치 검증이 아닙니다. 과방·학생회실·학과사무실·교수실은 구분합니다.",
+  "records": [
+    {
+      "id": "course-offering-unit-001",
+      "college": "경영대학",
+      "department": "경영학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-251.207A-001",
+        "2026-2-251.207A-002",
+        "2026-2-251.207A-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-251.207A-001",
+          "title": "경영과학",
+          "source_row": 251,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-251.207A-002",
+          "title": "경영과학",
+          "source_row": 252,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-251.207A-003",
+          "title": "경영과학",
+          "source_row": 253,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 76,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-002",
+      "college": "공과대학",
+      "department": "건설환경도시공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-457.308-001",
+        "2026-2-457.408-001",
+        "2026-2-457.408-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-457.308-001",
+          "title": "건설시공학",
+          "source_row": 206,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-457.408-001",
+          "title": "건설시스템종합설계",
+          "source_row": 207,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-457.408-002",
+          "title": "건설시스템종합설계",
+          "source_row": 208,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 25,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-003",
+      "college": "공과대학",
+      "department": "건축학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1498.002200-001",
+        "2026-2-4013.408-001",
+        "2026-2-4013.308-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1498.002200-001",
+          "title": "건물설비시스템",
+          "source_row": 195,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-4013.408-001",
+          "title": "건설경영",
+          "source_row": 202,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-4013.308-001",
+          "title": "건설관리",
+          "source_row": 203,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 44,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-004",
+      "college": "공과대학",
+      "department": "기계공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2794.001000-001",
+        "2026-2-400.003-001",
+        "2026-2-400.320-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2794.001000-001",
+          "title": "고체역학",
+          "source_row": 496,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-400.003-001",
+          "title": "공학수학 3",
+          "source_row": 593,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-400.320-003",
+          "title": "공학연구의 실습 1",
+          "source_row": 605,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 52,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-005",
+      "college": "공과대학",
+      "department": "산업공학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-406.315-001",
+        "2026-2-406.317-001",
+        "2026-2-406.314-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-406.315-001",
+          "title": "경영과학 1",
+          "source_row": 255,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-406.317-001",
+          "title": "경영과학 2",
+          "source_row": 256,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-406.314-001",
+          "title": "경제성공학",
+          "source_row": 284,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 14,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-006",
+      "college": "공과대학",
+      "department": "에너지자원공학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-465.326-001",
+        "2026-2-465.215A-001",
+        "2026-2-M1594.002400-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-465.326-001",
+          "title": "암반공학응용 및 설계",
+          "source_row": 5965,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-465.215A-001",
+          "title": "에너지GIS",
+          "source_row": 6065,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1594.002400-001",
+          "title": "에너지사업 타당성평가",
+          "source_row": 6068,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 16,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-007",
+      "college": "공과대학",
+      "department": "원자핵공학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-409.310A-001",
+        "2026-2-M1509.001700-001",
+        "2026-2-M1509.000900-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-409.310A-001",
+          "title": "수치해석기초",
+          "source_row": 5550,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1509.001700-001",
+          "title": "원자력 재료 실험",
+          "source_row": 6279,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1509.000900-001",
+          "title": "원자력열유체공학",
+          "source_row": 6280,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 11,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-008",
+      "college": "공과대학",
+      "department": "재료공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-445.206-001",
+        "2026-2-445.206-002",
+        "2026-2-445.206-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-445.206-001",
+          "title": "결정학개론",
+          "source_row": 246,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-445.206-002",
+          "title": "결정학개론",
+          "source_row": 247,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-445.206-003",
+          "title": "결정학개론",
+          "source_row": 248,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 36,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-009",
+      "college": "공과대학",
+      "department": "전기·정보공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-400.320-001",
+        "2026-2-400.420-002",
+        "2026-2-430.423-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-400.320-001",
+          "title": "공학연구의 실습 1",
+          "source_row": 603,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-400.420-002",
+          "title": "공학연구의 실습 2",
+          "source_row": 607,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-430.423-001",
+          "title": "광전자공학",
+          "source_row": 680,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 62,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-010",
+      "college": "공과대학",
+      "department": "조선해양공학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-414.252-001",
+        "2026-2-414.336-001",
+        "2026-2-M1513.002400-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-414.252-001",
+          "title": "구조동역학",
+          "source_row": 777,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-414.336-001",
+          "title": "기초유한요소이론",
+          "source_row": 1143,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1513.002400-001",
+          "title": "선박 해양 탄소중립 에너지 개론",
+          "source_row": 5213,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 16,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-011",
+      "college": "공과대학",
+      "department": "컴퓨터공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3244.000800-001",
+        "2026-2-400.320-002",
+        "2026-2-4190.428-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3244.000800-001",
+          "title": "AI클래스 논문 연구 1",
+          "source_row": 123,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-400.320-002",
+          "title": "공학연구의 실습 1",
+          "source_row": 604,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-4190.428-001",
+          "title": "기계학습 개론",
+          "source_row": 1052,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 33,
+      "status": "documented_historical",
+      "documented_rooms": [
+        {
+          "id": "department-room:computer-science-301-314",
+          "building_number": "301",
+          "room": "314",
+          "parent_place_id": "snapshot:snu-301",
+          "source_date": "2018-03-23",
+          "source_url": "https://github.com/bacchus-snu/bacchus-snu.github.io/blob/a52ccdf1c5747e39eae3645bc6ecb5f3df913a46/services/index.html",
+          "location_status": "documented_historical"
+        }
+      ],
+      "campus_status": "gwanak_parent_building_matched_current_room_unverified",
+      "current_location_verified": false,
+      "notice": "과거 공개 운영문서에서 위치를 확보했으며 현재 위치는 미검증입니다."
+    },
+    {
+      "id": "course-offering-unit-012",
+      "college": "공과대학",
+      "department": "항공우주공학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3229.004400-001",
+        "2026-2-M2795.004500-001",
+        "2026-2-M2795.002100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3229.004400-001",
+          "title": "드론 비행 및 운용",
+          "source_row": 4205,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2795.004500-001",
+          "title": "비행동역학및제어",
+          "source_row": 4837,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2795.002100-001",
+          "title": "운동체역학",
+          "source_row": 6258,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 15,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-013",
+      "college": "공과대학",
+      "department": "화학생물공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-458.312-001",
+        "2026-2-458.308-001",
+        "2026-2-458.414A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-458.312-001",
+          "title": "고분자화학",
+          "source_row": 476,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-458.308-001",
+          "title": "공정제어 및 설계",
+          "source_row": 568,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-458.414A-001",
+          "title": "기기분석",
+          "source_row": 1055,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 37,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-014",
+      "college": "농업생명과학대학",
+      "department": "농경제사회학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2649.001400-001",
+        "2026-2-M2649.001600-001",
+        "2026-2-M2649.001200-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2649.001400-001",
+          "title": "거시경제이론",
+          "source_row": 182,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2649.001600-001",
+          "title": "경제수학",
+          "source_row": 286,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2649.001200-001",
+          "title": "경제원론 2",
+          "source_row": 292,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-015",
+      "college": "농업생명과학대학",
+      "department": "바이오시스템·소재학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-5262.364A-001",
+        "2026-2-5262.366-001",
+        "2026-2-M1704.001000-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-5262.364A-001",
+          "title": "고분자재료 및 공정",
+          "source_row": 471,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5262.366-001",
+          "title": "고분자화학 2",
+          "source_row": 477,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1704.001000-001",
+          "title": "기계학습 기초 및 바이오시스템공학 응용",
+          "source_row": 1054,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 22,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-016",
+      "college": "농업생명과학대학",
+      "department": "산림과학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-5241.218-002",
+        "2026-2-5242.204-001",
+        "2026-2-5242.202-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-5241.218-002",
+          "title": "국제자연환경관리실습",
+          "source_row": 920,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5242.204-001",
+          "title": "목재물리학 및 실험",
+          "source_row": 4352,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5242.202-001",
+          "title": "목재화학 및 실험",
+          "source_row": 4353,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 18,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-017",
+      "college": "농업생명과학대학",
+      "department": "스마트시스템과학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3704.002400-001",
+        "2026-2-M3704.001100-001",
+        "2026-2-M3704.001800-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3704.002400-001",
+          "title": "기후스마트농업 시스템 개론",
+          "source_row": 1164,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3704.001100-001",
+          "title": "스마트시스템 기계학습 및 딥러닝",
+          "source_row": 5657,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3704.001800-001",
+          "title": "스마트시스템과학개론",
+          "source_row": 5658,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 4,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-018",
+      "college": "농업생명과학대학",
+      "department": "식물생산과학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-5172.203-001",
+        "2026-2-500.E304-001",
+        "2026-2-M1671.000800-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-5172.203-001",
+          "title": "과수학 및 실험",
+          "source_row": 611,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-500.E304-001",
+          "title": "농업교육학개론",
+          "source_row": 1239,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1671.000800-001",
+          "title": "산업인력개발 통계분석 및 실습",
+          "source_row": 4946,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 24,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-019",
+      "college": "농업생명과학대학",
+      "department": "식품·동물생명공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1702.000600-001",
+        "2026-2-5251.412-001",
+        "2026-2-5252.308A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1702.000600-001",
+          "title": "경제동물생산학 및 실습",
+          "source_row": 279,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5251.412-001",
+          "title": "기능성식품학",
+          "source_row": 1060,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5252.308A-001",
+          "title": "동물미생물학 및 실험",
+          "source_row": 4139,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-020",
+      "college": "농업생명과학대학",
+      "department": "응용생물화학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1678.000300-001",
+        "2026-2-E11.105-001",
+        "2026-2-5192.454-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1678.000300-001",
+          "title": "고급응용생명화학",
+          "source_row": 445,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.105-001",
+          "title": "곤충과 인간",
+          "source_row": 502,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5192.454-001",
+          "title": "곤충독성학개론",
+          "source_row": 503,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 21,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-021",
+      "college": "농업생명과학대학",
+      "department": "조경·지역시스템공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-5271.321-001",
+        "2026-2-5272.423-001",
+        "2026-2-M1708.000500-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-5271.321-001",
+          "title": "공원녹지계획",
+          "source_row": 566,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-5272.423-001",
+          "title": "그린지역계획론",
+          "source_row": 960,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1708.000500-001",
+          "title": "농업방재공학",
+          "source_row": 1241,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 24,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-022",
+      "college": "미술대학",
+      "department": "공예과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1774.004900-001",
+        "2026-2-6124.4106-001",
+        "2026-2-6124.3102-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1774.004900-001",
+          "title": "개별연구 및 세미나 4",
+          "source_row": 176,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6124.4106-001",
+          "title": "공간과 장식 2",
+          "source_row": 524,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6124.3102-001",
+          "title": "금속공예 2",
+          "source_row": 1000,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 23,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-023",
+      "college": "미술대학",
+      "department": "동양화과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1765.000300-001",
+        "2026-2-M2182.001600-001",
+        "2026-2-601.306A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1765.000300-001",
+          "title": "동양화 기초 2",
+          "source_row": 4193,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2182.001600-001",
+          "title": "미술교과논리 및 논술",
+          "source_row": 4543,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-601.306A-001",
+          "title": "벽화기법 2",
+          "source_row": 4722,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 21,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-024",
+      "college": "미술대학",
+      "department": "디자인과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3389.002200-001",
+        "2026-2-M3389.001200-001",
+        "2026-2-M3389.001300-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3389.002200-001",
+          "title": "3D그래픽디자인",
+          "source_row": 108,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3389.001200-001",
+          "title": "AI응용디자인",
+          "source_row": 121,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3389.001300-001",
+          "title": "UI,UX디자인프로젝트2",
+          "source_row": 131,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 33,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-025",
+      "college": "미술대학",
+      "department": "서양화과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1766.004000-001",
+        "2026-2-M1766.002200-001",
+        "2026-2-M1766.001800-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1766.004000-001",
+          "title": "동시대 미술의 쟁점 2",
+          "source_row": 4160,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1766.002200-001",
+          "title": "드로잉: 긋기와 그리기",
+          "source_row": 4203,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1766.001800-001",
+          "title": "드로잉: 언어와 이미지",
+          "source_row": 4204,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 37,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-026",
+      "college": "미술대학",
+      "department": "조소과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1767.002700-001",
+        "2026-2-M1767.001700-001",
+        "2026-2-M1767.001800-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1767.002700-001",
+          "title": "3D 미디어 워크숍 2",
+          "source_row": 104,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1767.001700-001",
+          "title": "금속조 1: 형태와 기법",
+          "source_row": 1010,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1767.001800-001",
+          "title": "금속조 2: 재료와 맥락",
+          "source_row": 1011,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 32,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-027",
+      "college": "법학전문대학원",
+      "department": "법학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C30.114-001",
+        "2026-2-C30.116-001",
+        "2026-2-E11.185-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C30.114-001",
+          "title": "민주시민과 기본적 인권",
+          "source_row": 4589,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C30.116-001",
+          "title": "법학개론",
+          "source_row": 4683,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.185-001",
+          "title": "함께 사는 법 – 노동, 복지 그리고 삶",
+          "source_row": 8261,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 3,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-028",
+      "college": "보건대학원",
+      "department": "환경보건학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-E11.190-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-E11.190-001",
+          "title": "환경과 건강",
+          "source_row": 8604,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-029",
+      "college": "사범대학",
+      "department": "교육학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.022-004",
+        "2026-2-700.022-005",
+        "2026-2-700.007-019"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.022-004",
+          "title": "교육과정",
+          "source_row": 697,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.022-005",
+          "title": "교육과정",
+          "source_row": 698,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.007-019",
+          "title": "교육방법 및 교육공학",
+          "source_row": 702,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 50,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-030",
+      "college": "사범대학",
+      "department": "교직연합전공 통합사회",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1855.000700-001",
+        "2026-2-M1855.000600-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1855.000700-001",
+          "title": "통합사회교과 교재 및 연구법",
+          "source_row": 7837,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1855.000600-001",
+          "title": "통합사회교과교육론",
+          "source_row": 7838,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 2,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-031",
+      "college": "사범대학",
+      "department": "국어교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.022-001",
+        "2026-2-700.021-001",
+        "2026-2-705.423-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.022-001",
+          "title": "교육과정",
+          "source_row": 694,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.021-001",
+          "title": "교직실무",
+          "source_row": 753,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-705.423-001",
+          "title": "국어교육세미나",
+          "source_row": 883,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-032",
+      "college": "사범대학",
+      "department": "독어교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.021-021",
+        "2026-2-700.124-001",
+        "2026-2-M1853.000900-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.021-021",
+          "title": "교직실무",
+          "source_row": 757,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.124-001",
+          "title": "기초독문법",
+          "source_row": 1108,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1853.000900-001",
+          "title": "다중언어교육의 이해",
+          "source_row": 1268,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 14,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-033",
+      "college": "사범대학",
+      "department": "물리교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-717.327A-001",
+        "2026-2-717.414-001",
+        "2026-2-717.223A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-717.327A-001",
+          "title": "물리교육실험",
+          "source_row": 4404,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-717.414-001",
+          "title": "물리교재연구및지도법",
+          "source_row": 4405,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-717.223A-001",
+          "title": "물리수학 및 교육 1",
+          "source_row": 4407,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 9,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-034",
+      "college": "사범대학",
+      "department": "불어교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.007-002",
+        "2026-2-700.021-019",
+        "2026-2-M1851.001700-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.007-002",
+          "title": "교육방법 및 교육공학",
+          "source_row": 700,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.021-019",
+          "title": "교직실무",
+          "source_row": 755,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1851.001700-001",
+          "title": "기초프랑스어회화 2",
+          "source_row": 1150,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 13,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-035",
+      "college": "사범대학",
+      "department": "사회교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-711.384-001",
+        "2026-2-700.022-003",
+        "2026-2-700.023-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-711.384-001",
+          "title": "경제교육연습",
+          "source_row": 276,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.022-003",
+          "title": "교육과정",
+          "source_row": 696,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.023-002",
+          "title": "교육평가",
+          "source_row": 741,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-036",
+      "college": "사범대학",
+      "department": "생물교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.401A-002",
+        "2026-2-M1878.000900-001",
+        "2026-2-719.235-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.401A-002",
+          "title": "과학논리 및 논술",
+          "source_row": 629,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1878.000900-001",
+          "title": "다문화 교육과정과 교수법",
+          "source_row": 1262,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-719.235-001",
+          "title": "동물분류학 및 지도법",
+          "source_row": 4143,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 13,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-037",
+      "college": "사범대학",
+      "department": "수학교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-715.214-001",
+        "2026-2-715.216-001",
+        "2026-2-F31.105-100"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-715.214-001",
+          "title": "미분방정식개론",
+          "source_row": 4537,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-715.216-001",
+          "title": "선형대수학 2",
+          "source_row": 5289,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F31.105-100",
+          "title": "수학 2",
+          "source_row": 5581,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 15,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-038",
+      "college": "사범대학",
+      "department": "역사교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.023-001",
+        "2026-2-700.021-020",
+        "2026-2-712.202-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.023-001",
+          "title": "교육평가",
+          "source_row": 740,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-700.021-020",
+          "title": "교직실무",
+          "source_row": 756,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-712.202-001",
+          "title": "국사교육강독",
+          "source_row": 788,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 17,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-039",
+      "college": "사범대학",
+      "department": "영어교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.007-020",
+        "2026-2-707.309A-001",
+        "2026-2-707.305A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.007-020",
+          "title": "교육방법 및 교육공학",
+          "source_row": 703,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-707.309A-001",
+          "title": "미국문학과 미국문화의 이해",
+          "source_row": 4504,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-707.305A-001",
+          "title": "어휘와 문법 지도법",
+          "source_row": 6049,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-040",
+      "college": "사범대학",
+      "department": "윤리교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.021-024",
+        "2026-2-C30.104-001",
+        "2026-2-C30.106-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.021-024",
+          "title": "교직실무",
+          "source_row": 760,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C30.104-001",
+          "title": "국가와 시민",
+          "source_row": 786,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C30.106-001",
+          "title": "글로벌 이슈와 윤리적 사고",
+          "source_row": 979,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 20,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-041",
+      "college": "사범대학",
+      "department": "융합학습과학전공",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3762.001000-001",
+        "2026-2-M3762.001100-001",
+        "2026-2-M3762.002100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3762.001000-001",
+          "title": "다양한 학습자 이해와 맞춤형 학습",
+          "source_row": 1267,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3762.001100-001",
+          "title": "사회혁신과 평생학습",
+          "source_row": 4920,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3762.002100-001",
+          "title": "에듀테크의 개발과 활용",
+          "source_row": 6086,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 9,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-042",
+      "college": "사범대학",
+      "department": "지구과학교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-721.264-001",
+        "2026-2-721.222-001",
+        "2026-2-721.312-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-721.264-001",
+          "title": "고체지구과학 및 실험 2",
+          "source_row": 499,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-721.222-001",
+          "title": "고체지구물리학 및 실험 2",
+          "source_row": 500,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-721.312-001",
+          "title": "대기지구과학 및 실험 2",
+          "source_row": 1285,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 10,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-043",
+      "college": "사범대학",
+      "department": "지리교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-713.228-001",
+        "2026-2-713.435-001",
+        "2026-2-713.214-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-713.228-001",
+          "title": "경제지리교육론",
+          "source_row": 299,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-713.435-001",
+          "title": "교통지리교육론",
+          "source_row": 767,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-713.214-001",
+          "title": "기후환경론",
+          "source_row": 1169,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 13,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-044",
+      "college": "사범대학",
+      "department": "체육교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-E43.101-001",
+        "2026-2-722.444A-001",
+        "2026-2-E43.102-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-E43.101-001",
+          "title": "건강과 삶",
+          "source_row": 193,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-722.444A-001",
+          "title": "골프",
+          "source_row": 510,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E43.102-001",
+          "title": "골프초급",
+          "source_row": 511,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 158,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-045",
+      "college": "사범대학",
+      "department": "화학교육과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-700.401A-001",
+        "2026-2-718.312-001",
+        "2026-2-718.208-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-700.401A-001",
+          "title": "과학논리 및 논술",
+          "source_row": 628,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-718.312-001",
+          "title": "무기화학 2",
+          "source_row": 4368,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-718.208-001",
+          "title": "물리화학 1",
+          "source_row": 4493,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 10,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-046",
+      "college": "사회과학대학",
+      "department": "경제학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1314.005800-001",
+        "2026-2-M1314.001900-002",
+        "2026-2-212.202-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1314.005800-001",
+          "title": "AI 금융경제",
+          "source_row": 111,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1314.001900-002",
+          "title": "거시 금융 경제학",
+          "source_row": 181,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-212.202-001",
+          "title": "거시경제이론",
+          "source_row": 183,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 49,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-047",
+      "college": "사회과학대학",
+      "department": "사회복지학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1311.004000-001",
+        "2026-2-M1311.000700-001",
+        "2026-2-209.222-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1311.004000-001",
+          "title": "가족 다양성과 돌봄",
+          "source_row": 145,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1311.000700-001",
+          "title": "복지국가론",
+          "source_row": 4763,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-209.222-001",
+          "title": "사회문제론",
+          "source_row": 4873,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 14,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-048",
+      "college": "사회과학대학",
+      "department": "사회학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1304.003000-001",
+        "2026-2-205.212-001",
+        "2026-2-M1304.003100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1304.003000-001",
+          "title": "계산사회과학 입문",
+          "source_row": 325,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-205.212-001",
+          "title": "도시사회학",
+          "source_row": 4068,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1304.003100-001",
+          "title": "변화하는 산업과 일의 세계",
+          "source_row": 4723,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 11,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-049",
+      "college": "사회과학대학",
+      "department": "심리학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-2071.401-001",
+        "2026-2-2071.302-001",
+        "2026-2-207.230-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-2071.401-001",
+          "title": "뇌-마음-행동 개별연구",
+          "source_row": 1250,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-2071.302-001",
+          "title": "뇌-마음-행동 세미나",
+          "source_row": 1251,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-207.230-001",
+          "title": "사회심리학 및 실험",
+          "source_row": 4899,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 21,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-050",
+      "college": "사회과학대학",
+      "department": "언론정보학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-2114.408A-001",
+        "2026-2-211.418A-001",
+        "2026-2-2114.407-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-2114.408A-001",
+          "title": "HCI이론 및 실습",
+          "source_row": 124,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-211.418A-001",
+          "title": "PR론",
+          "source_row": 128,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-2114.407-001",
+          "title": "가상현실입문",
+          "source_row": 141,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 31,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-051",
+      "college": "사회과학대학",
+      "department": "인류학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-206.454-001",
+        "2026-2-206.211A-001",
+        "2026-2-C10.138-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-206.454-001",
+          "title": "몸의 인류학",
+          "source_row": 4359,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-206.211A-001",
+          "title": "문화와 심리",
+          "source_row": 4397,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.138-001",
+          "title": "언어와 사회",
+          "source_row": 6056,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 13,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-052",
+      "college": "사회과학대학",
+      "department": "정치외교학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-216B.228-001",
+        "2026-2-216A.325-001",
+        "2026-2-216B.326-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-216B.228-001",
+          "title": "개발과 협력의 국제정치경제",
+          "source_row": 173,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-216A.325-001",
+          "title": "공공선택이론",
+          "source_row": 535,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-216B.326-001",
+          "title": "국제기구론",
+          "source_row": 902,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 35,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-053",
+      "college": "사회과학대학",
+      "department": "지리학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M0000.028600-001",
+        "2026-2-208.407A-001",
+        "2026-2-M0.014400-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M0000.028600-001",
+          "title": "공간정보분석 2: 머신러닝",
+          "source_row": 531,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-208.407A-001",
+          "title": "공간정치와 지정학",
+          "source_row": 533,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M0.014400-001",
+          "title": "생태환경과 지리",
+          "source_row": 5143,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 12,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-054",
+      "college": "사회과학대학",
+      "department": "협동과정  여성학전공",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C30.123-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C30.123-001",
+          "title": "섹슈얼리티와 성평등",
+          "source_row": 5380,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-055",
+      "college": "생활과학대학",
+      "department": "소비자아동학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-357.201B-001",
+        "2026-2-357.311-001",
+        "2026-2-M2808.003800-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-357.201B-001",
+          "title": "가계경제론",
+          "source_row": 135,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-357.311-001",
+          "title": "가족관계",
+          "source_row": 147,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2808.003800-001",
+          "title": "가족생활교육",
+          "source_row": 148,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 29,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-056",
+      "college": "생활과학대학",
+      "department": "식품영양학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-352.213B-001",
+        "2026-2-352.327B-001",
+        "2026-2-352.326A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-352.213B-001",
+          "title": "급식경영학",
+          "source_row": 1018,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-352.327B-001",
+          "title": "기초영양학",
+          "source_row": 1131,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-352.326A-001",
+          "title": "생애주기영양학",
+          "source_row": 5119,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 15,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-057",
+      "college": "생활과학대학",
+      "department": "의류학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1461.002600-001",
+        "2026-2-M1461.003500-001",
+        "2026-2-M3754.000200-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1461.002600-001",
+          "title": "3D 패션스튜디오",
+          "source_row": 105,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1461.003500-001",
+          "title": "3D 패턴 CAD 및 가상착의 1",
+          "source_row": 106,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3754.000200-001",
+          "title": "리테일 산학연계 프로젝트",
+          "source_row": 4299,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 19,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-058",
+      "college": "음악대학",
+      "department": "관현악과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-6532.2240-001",
+        "2026-2-6532.2240-002",
+        "2026-2-6532.2240-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-6532.2240-001",
+          "title": "관악실기(악기명)",
+          "source_row": 645,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6532.2240-002",
+          "title": "관악실기(악기명)",
+          "source_row": 646,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6532.2240-003",
+          "title": "관악실기(악기명)",
+          "source_row": 647,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 90,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-059",
+      "college": "음악대학",
+      "department": "국악과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2183.007400-001",
+        "2026-2-E42.101-001",
+        "2026-2-E42.102-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2183.007400-001",
+          "title": "공연제작워크숍",
+          "source_row": 563,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E42.101-001",
+          "title": "교양연주- 가야금",
+          "source_row": 685,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E42.102-001",
+          "title": "교양연주- 거문고",
+          "source_row": 686,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 103,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-060",
+      "college": "음악대학",
+      "department": "성악과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-E42.107-001",
+        "2026-2-651.2316-001",
+        "2026-2-M1795.000100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-E42.107-001",
+          "title": "교양연주-합창",
+          "source_row": 690,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-651.2316-001",
+          "title": "독일가곡",
+          "source_row": 4112,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1795.000100-001",
+          "title": "독일어 딕션 1",
+          "source_row": 4123,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 71,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-061",
+      "college": "음악대학",
+      "department": "음악학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2183.003400-001",
+        "2026-2-M2183.003600-001",
+        "2026-2-6522.1236-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2183.003400-001",
+          "title": "스튜디오 뮤직 메이킹 (로직, 거라지밴드) 입문",
+          "source_row": 5,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2183.003600-001",
+          "title": "스튜디오 뮤직 메이킹 (로직, 사운드 디자인) 입문",
+          "source_row": 6,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6522.1236-001",
+          "title": "대위법(이론) 2",
+          "source_row": 1299,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 43,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-062",
+      "college": "음악대학",
+      "department": "작곡과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-650.1289-001",
+        "2026-2-650.1289-002",
+        "2026-2-650.1289-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-650.1289-001",
+          "title": "건반화성",
+          "source_row": 197,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-650.1289-002",
+          "title": "건반화성",
+          "source_row": 198,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-650.1289-003",
+          "title": "건반화성",
+          "source_row": 199,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 55,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-063",
+      "college": "음악대학",
+      "department": "피아노과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1800.000200-001",
+        "2026-2-6531.2101-001",
+        "2026-2-M2183.000100-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1800.000200-001",
+          "title": "공연현장실습",
+          "source_row": 565,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-6531.2101-001",
+          "title": "기악반주",
+          "source_row": 1095,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2183.000100-003",
+          "title": "선택실기",
+          "source_row": 5222,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 77,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-064",
+      "college": "의과대학",
+      "department": "의예과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2605.000500-001",
+        "2026-2-M2605.002700-001",
+        "2026-2-801P.108-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2605.000500-001",
+          "title": "국제의학의 이해",
+          "source_row": 919,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2605.002700-001",
+          "title": "기초의생명과학",
+          "source_row": 1144,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-801P.108-001",
+          "title": "기초의학통계학 및 실험",
+          "source_row": 1145,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 14,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-065",
+      "college": "의과대학",
+      "department": "의학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1923.006200-001",
+        "2026-2-M1923.005600-001",
+        "2026-2-M1923.007700-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1923.006200-001",
+          "title": "감염과 면역",
+          "source_row": 167,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1923.005600-001",
+          "title": "감염의 기초",
+          "source_row": 171,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1923.007700-001",
+          "title": "근골격, 피부 및 감각기",
+          "source_row": 963,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 47,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-066",
+      "college": "인문대학",
+      "department": "고고미술사학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1265.000700-003",
+        "2026-2-C20.101-001",
+        "2026-2-116.430A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1265.000700-003",
+          "title": "20세기의 한국 회화",
+          "source_row": 100,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C20.101-001",
+          "title": "고고학개론",
+          "source_row": 331,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-116.430A-001",
+          "title": "고고학방법론",
+          "source_row": 332,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 21,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-067",
+      "college": "인문대학",
+      "department": "국어국문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-E11.102-001",
+        "2026-2-F27.301-001",
+        "2026-2-F27.301-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-E11.102-001",
+          "title": "21세기 한국소설의 이해",
+          "source_row": 103,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F27.301-001",
+          "title": "고급한국어",
+          "source_row": 458,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F27.301-002",
+          "title": "고급한국어",
+          "source_row": 459,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 117,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-068",
+      "college": "인문대학",
+      "department": "노어노문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1242.002700-001",
+        "2026-2-M1242.000600-001",
+        "2026-2-C10.107-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1242.002700-001",
+          "title": "21세기 러시아 문학",
+          "source_row": 102,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1242.000600-001",
+          "title": "고급 러시아어",
+          "source_row": 342,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.107-001",
+          "title": "도스토예프스키와 톨스토이",
+          "source_row": 4058,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 26,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-069",
+      "college": "인문대학",
+      "department": "독어독문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3774.000200-001",
+        "2026-2-F22.301-001",
+        "2026-2-105.228-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3774.000200-001",
+          "title": "공연예술과 음악",
+          "source_row": 557,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F22.301-001",
+          "title": "독문강독",
+          "source_row": 4097,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-105.228-001",
+          "title": "독문법 및 작문",
+          "source_row": 4098,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 38,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-070",
+      "college": "인문대학",
+      "department": "미학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1262.000100-001",
+        "2026-2-C10.102-001",
+        "2026-2-C10.102-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1262.000100-001",
+          "title": "고중세미학",
+          "source_row": 494,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.102-001",
+          "title": "공연예술의 이해",
+          "source_row": 559,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.102-002",
+          "title": "공연예술의 이해",
+          "source_row": 560,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 42,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-071",
+      "college": "인문대학",
+      "department": "불어불문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-104.322-001",
+        "2026-2-C10.117-001",
+        "2026-2-C10.118-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-104.322-001",
+          "title": "20세기프랑스소설",
+          "source_row": 101,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.117-001",
+          "title": "문학 속 인간과 기계",
+          "source_row": 4384,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.118-001",
+          "title": "문학과 공연예술",
+          "source_row": 4386,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 38,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-072",
+      "college": "인문대학",
+      "department": "서어서문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1244.000300-001",
+        "2026-2-C30.111-001",
+        "2026-2-107.437A-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1244.000300-001",
+          "title": "고급스페인어작문",
+          "source_row": 414,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C30.111-001",
+          "title": "라틴아메리카 문학과 사회",
+          "source_row": 4262,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-107.437A-001",
+          "title": "라틴아메리카 영화와 현대사회",
+          "source_row": 4263,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 53,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-073",
+      "college": "인문대학",
+      "department": "아시아언어문명학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2752.000700-001",
+        "2026-2-M2752.000900-001",
+        "2026-2-F29.119-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2752.000700-001",
+          "title": "고급 아랍어 2",
+          "source_row": 346,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2752.000900-001",
+          "title": "고급 터키어 2",
+          "source_row": 356,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F29.119-001",
+          "title": "고급일본어 2",
+          "source_row": 447,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 36,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-074",
+      "college": "인문대학",
+      "department": "언어학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-F29.109-001",
+        "2026-2-108.317-001",
+        "2026-2-100.132-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-F29.109-001",
+          "title": "몽골어 1",
+          "source_row": 4360,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-108.317-001",
+          "title": "사회언어학",
+          "source_row": 4901,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-100.132-001",
+          "title": "세계의 언어",
+          "source_row": 5362,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 27,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-075",
+      "college": "인문대학",
+      "department": "역사학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3545.002400-002",
+        "2026-2-M3533.001800-001",
+        "2026-2-M3563.000600-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3545.002400-002",
+          "title": "개관일본사",
+          "source_row": 172,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3533.001800-001",
+          "title": "공공역사의 이론과 실천",
+          "source_row": 538,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3563.000600-001",
+          "title": "과학기술과 동아시아 근대사",
+          "source_row": 620,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 90,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-076",
+      "college": "인문대학",
+      "department": "영어영문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-F21.301-001",
+        "2026-2-F21.301-002",
+        "2026-2-F21.301-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-F21.301-001",
+          "title": "고급영어: 문학",
+          "source_row": 418,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F21.301-002",
+          "title": "고급영어: 문학",
+          "source_row": 419,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F21.301-003",
+          "title": "고급영어: 문학",
+          "source_row": 420,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 140,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-077",
+      "college": "인문대학",
+      "department": "종교학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-100.151-001",
+        "2026-2-E11.116-001",
+        "2026-2-E11.116-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-100.151-001",
+          "title": "기독교개론",
+          "source_row": 1063,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.116-001",
+          "title": "동서양의 종교적 지혜",
+          "source_row": 4158,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.116-002",
+          "title": "동서양의 종교적 지혜",
+          "source_row": 4159,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 23,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-078",
+      "college": "인문대학",
+      "department": "중어중문학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-102.321-001",
+        "2026-2-C10.113-001",
+        "2026-2-F25.303-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-102.321-001",
+          "title": "고급중국어",
+          "source_row": 449,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.113-001",
+          "title": "동양의 고전",
+          "source_row": 4185,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F25.303-001",
+          "title": "미디어중국어",
+          "source_row": 4525,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 61,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-079",
+      "college": "인문대학",
+      "department": "철학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C40.102-001",
+        "2026-2-C40.103-001",
+        "2026-2-C40.103-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C40.102-001",
+          "title": "과학과 비판적 사고",
+          "source_row": 614,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C40.103-001",
+          "title": "과학의 철학적 이해",
+          "source_row": 633,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C40.103-002",
+          "title": "과학의 철학적 이해",
+          "source_row": 634,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 52,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-080",
+      "college": "인문대학",
+      "department": "협동과정  비교문학전공",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C10.110-001",
+        "2026-2-C10.110-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C10.110-001",
+          "title": "동서양 명작 읽기",
+          "source_row": 4156,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.110-002",
+          "title": "동서양 명작 읽기",
+          "source_row": 4157,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 2,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-081",
+      "college": "인문대학",
+      "department": "협동과정  서양고전학전공",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C10.101-001",
+        "2026-2-F29.102-001",
+        "2026-2-C10.103-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C10.101-001",
+          "title": "고대그리스.로마문학의 세계",
+          "source_row": 462,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F29.102-001",
+          "title": "고전그리스어 2",
+          "source_row": 485,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C10.103-001",
+          "title": "그리스.로마신화",
+          "source_row": 950,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 11,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-082",
+      "college": "자연과학대학",
+      "department": "과학학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-E11.106-001",
+        "2026-2-E11.107-001",
+        "2026-2-E11.107-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-E11.106-001",
+          "title": "과학기술과 대중문화",
+          "source_row": 619,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.107-001",
+          "title": "과학기술과 사회",
+          "source_row": 622,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.107-002",
+          "title": "과학기술과 사회",
+          "source_row": 623,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 4,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-083",
+      "college": "자연과학대학",
+      "department": "뇌인지과학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C40.141-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C40.141-001",
+          "title": "맥락의 뇌과학",
+          "source_row": 4326,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-084",
+      "college": "자연과학대학",
+      "department": "물리·천문학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1419.001800-001",
+        "2026-2-M1419.001900-001",
+        "2026-2-M2173.004500-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1419.001800-001",
+          "title": "고급 양자물리",
+          "source_row": 347,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1419.001900-001",
+          "title": "고급 양자물리 연습",
+          "source_row": 348,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2173.004500-001",
+          "title": "고급 역학",
+          "source_row": 350,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 112,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-085",
+      "college": "자연과학대학",
+      "department": "생명과학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M2888.001000-001",
+        "2026-2-M2888.000400-001",
+        "2026-2-F35.102-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M2888.001000-001",
+          "title": "과학기술과 사회정의",
+          "source_row": 624,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2888.000400-001",
+          "title": "과학커뮤니케이션",
+          "source_row": 638,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F35.102-001",
+          "title": "기초생물학 2",
+          "source_row": 1113,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 98,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-086",
+      "college": "자연과학대학",
+      "department": "수리과학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-F31.113-001",
+        "2026-2-F31.113-002",
+        "2026-2-F31.113-003"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-F31.113-001",
+          "title": "경영학을 위한 수학",
+          "source_row": 270,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F31.113-002",
+          "title": "경영학을 위한 수학",
+          "source_row": 271,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F31.113-003",
+          "title": "경영학을 위한 수학",
+          "source_row": 272,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 153,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-087",
+      "college": "자연과학대학",
+      "department": "지구환경과학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1411.004800-001",
+        "2026-2-3345.309-001",
+        "2026-2-M1411.003600-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1411.004800-001",
+          "title": "광물학: 지구행성물질과학 및 실험",
+          "source_row": 679,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-3345.309-001",
+          "title": "구조지질학 및 실험",
+          "source_row": 783,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M1411.003600-001",
+          "title": "기상기후모델링 개론 및 실습",
+          "source_row": 1073,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 38,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-088",
+      "college": "자연과학대학",
+      "department": "통계학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-326.316-001",
+        "2026-2-326.411-001",
+        "2026-2-C40.108-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-326.316-001",
+          "title": "다변량자료분석 및 실습",
+          "source_row": 1266,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-326.411-001",
+          "title": "베이즈통계 및 실습",
+          "source_row": 4717,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-C40.108-001",
+          "title": "불확실성의 세계와 통계학",
+          "source_row": 4806,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 43,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-089",
+      "college": "자연과학대학",
+      "department": "화학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-3343.404-001",
+        "2026-2-886.031-001",
+        "2026-2-F34.102-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-3343.404-001",
+          "title": "기기분석",
+          "source_row": 1056,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-886.031-001",
+          "title": "기초유기화학",
+          "source_row": 1139,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-F34.102-001",
+          "title": "기초화학 2",
+          "source_row": 1152,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 83,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-090",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3637.002100-001",
+        "2026-2-M3636.000600-001",
+        "2026-2-M3636.000700-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3637.002100-001",
+          "title": "결정학 기초",
+          "source_row": 245,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3636.000600-001",
+          "title": "고분자재료개론",
+          "source_row": 473,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3636.000700-001",
+          "title": "고체재료의 이해",
+          "source_row": 498,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 50,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-091",
+      "college": "치의학대학원",
+      "department": "치의학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-883.016-002",
+        "2026-2-M2839.002500-001",
+        "2026-2-M2043.000400-002"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-883.016-002",
+          "title": "기초의학통계학 및 실험",
+          "source_row": 1146,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2839.002500-001",
+          "title": "디지털 치의학 개론",
+          "source_row": 4242,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M2043.000400-002",
+          "title": "웹기반 비판적 사고의 실제",
+          "source_row": 6286,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 21,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-092",
+      "college": "학부대학",
+      "department": "연계전공 러시아학",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3714.000100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3714.000100-001",
+          "title": "중앙아시아-한민족교류사",
+          "source_row": 7268,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-093",
+      "college": "학부대학",
+      "department": "연계전공 유럽지역학",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3715.000100-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3715.000100-001",
+          "title": "유럽 포퓰리즘",
+          "source_row": 6314,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-094",
+      "college": "학부대학",
+      "department": "연계전공 일본학",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3716.000200-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3716.000200-001",
+          "title": "일본의 사회변동과 시민사회",
+          "source_row": 6661,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 1,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-095",
+      "college": "학부대학",
+      "department": "연합전공 계산과학",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-3349.204-001",
+        "2026-2-3349.309-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-3349.204-001",
+          "title": "계산과학 이론 및 실습2",
+          "source_row": 324,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-3349.309-001",
+          "title": "데이터과학",
+          "source_row": 4016,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 2,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-096",
+      "college": "학부대학",
+      "department": "연합전공 글로벌환경경영학",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-538.401-001",
+        "2026-2-538.302A-001",
+        "2026-2-538.404-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-538.401-001",
+          "title": "기후변화협약과 환경기술",
+          "source_row": 1162,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-538.302A-001",
+          "title": "생태철학과 환경윤리",
+          "source_row": 5141,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-538.404-001",
+          "title": "환경경영 실습(인턴과정)",
+          "source_row": 8598,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 6,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-097",
+      "college": "학부대학",
+      "department": "자유전공학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M1314.001700-201",
+        "2026-2-991.307-001",
+        "2026-2-991.308-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M1314.001700-201",
+          "title": "경제학연습",
+          "source_row": 312,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-991.307-001",
+          "title": "고전탐구세미나 1",
+          "source_row": 492,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-991.308-001",
+          "title": "고전탐구세미나 2",
+          "source_row": 493,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 20,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-098",
+      "college": "행정대학원",
+      "department": "행정학과",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-C30.152-001",
+        "2026-2-E11.214-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-C30.152-001",
+          "title": "현대 민주주의의 주요 도전과 정책 문제",
+          "source_row": 8349,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-E11.214-001",
+          "title": "현대국가와 행정",
+          "source_row": 8357,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 2,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    },
+    {
+      "id": "course-offering-unit-099",
+      "college": "혁신공유학부",
+      "department": "혁신공유학부",
+      "roster_basis": "2026학년도 2학기 XLS 학사 강좌 개설단위",
+      "source_course_ids": [
+        "2026-2-M3502.019800-001",
+        "2026-2-M3502.010100-001",
+        "2026-2-M3500.000200-001"
+      ],
+      "source_examples": [
+        {
+          "course_id": "2026-2-M3502.019800-001",
+          "title": "(공유)AI 기반 창업 방법론",
+          "source_row": 7,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3502.010100-001",
+          "title": "(공유)AI와 문화예술",
+          "source_row": 8,
+          "source_sheet": "Sheet1"
+        },
+        {
+          "course_id": "2026-2-M3500.000200-001",
+          "title": "(공유)AI입문",
+          "source_row": 9,
+          "source_sheet": "Sheet1"
+        }
+      ],
+      "source_file": "data/course_source_2026_2.xls",
+      "source_display_name": "26-2_강좌검색.xls",
+      "source_file_sha256": "3301a712cf795e38657ef404a224f5d6d007ad615ceb621723213c2954f427a1",
+      "course_count": 91,
+      "status": "location_not_found_in_reviewed_sources",
+      "documented_rooms": [],
+      "campus_status": "not_confirmed_from_course_offering_unit",
+      "current_location_verified": false,
+      "notice": "과방 위치를 미확보했다는 뜻이며 과방이 존재하지 않는다는 뜻이 아닙니다."
+    }
+  ]
+}

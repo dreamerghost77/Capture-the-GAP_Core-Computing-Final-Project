@@ -1,0 +1,25 @@
+{
+  "provider": "SNU Ieum public repository snapshot",
+  "commit": "e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340",
+  "acquired_at": "2026-11-29T11:23:57+00:00",
+  "files": [
+    {
+      "source_path": "data/drafts/shared.json",
+      "saved_path": "data/campus_sources/snu_ieum_shared.json",
+      "source_url": "https://github.com/sesepark/snu-ieum/blob/e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340/data/drafts/shared.json",
+      "raw_url": "https://raw.githubusercontent.com/sesepark/snu-ieum/e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340/data/drafts/shared.json",
+      "sha256": "9e728469d0882a09a6805f4245e11557ba1596b46e82716f8ac038595dd3fc0c",
+      "bytes": 147031
+    },
+    {
+      "source_path": "data/drafts/gece-spaces.json",
+      "saved_path": "data/campus_sources/snu_ieum_gece-spaces.json",
+      "source_url": "https://github.com/sesepark/snu-ieum/blob/e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340/data/drafts/gece-spaces.json",
+      "raw_url": "https://raw.githubusercontent.com/sesepark/snu-ieum/e5574b4d5a9dc9b99f7ce216b65fbfcc0b319340/data/drafts/gece-spaces.json",
+      "sha256": "b474ded3d21e89c0269ba7d5e275d22977790ed88e566de09f6b5e02161831fe",
+      "bytes": 7265
+    }
+  ],
+  "scope": "Published campus facility minimal facts; supplement to 284-building source. Not a live SNU or Naver API result.",
+  "license_note": "Source identities and original URLs preserved; upstream prototype facts, source descriptions and independent operating permission remain distinct."
+}

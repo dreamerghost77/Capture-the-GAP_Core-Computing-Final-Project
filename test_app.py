@@ -63,7 +63,7 @@ class DisplayDataTests(unittest.TestCase):
         script=(ROOT/'web/app.js').read_text()
         literal_ids=set(re.findall(r"\$\('([^']+)'\)",script))
         self.assertFalse(literal_ids-set(parser.ids))
-        self.assertEqual(parser.assets,['/app.js'])
+        self.assertEqual(parser.assets,['/app.js','/campus.js'])
 
 
 class HttpTests(unittest.TestCase):

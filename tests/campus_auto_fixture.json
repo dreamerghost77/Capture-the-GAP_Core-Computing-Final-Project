@@ -1,0 +1,14 @@
+{
+  "description": "Retained 2026-2 undergraduate catalog courses, with two conflict-free Gwanak gaps on both Monday and Wednesday.",
+  "course_ids": [
+    "2026-2-F31.105-001",
+    "2026-2-F31.110-002",
+    "2026-2-M1419.001800-001"
+  ],
+  "search_codes": ["F31.105", "F31.110", "M1419.001800"],
+  "expected_weekdays": [0, 2],
+  "expected_daily_gaps": [
+    {"start_time": "10:50", "end_time": "12:30", "minutes": 100, "from": "25동 101호", "to": "24동 207호"},
+    {"start_time": "13:45", "end_time": "15:30", "minutes": 105, "from": "24동 207호", "to": "28동 101호"}
+  ]
+}
