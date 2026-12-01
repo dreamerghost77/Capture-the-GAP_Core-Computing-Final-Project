@@ -105,6 +105,33 @@ class PagesTests(unittest.TestCase):
                 self.assertTrue(actual['route_sources'])
         self.assertEqual(before,self.store.export_snapshot())
 
+    def test_personal_events_and_detailed_purposes_match_python(self):
+        from campus_purposes import PURPOSES
+        event={'id':'lunch','title':'점심','weekdays':[0,2],'start':'11:20','end':'11:40','kind':'lunch','room':'','place_id':''}
+        payload={'course_ids':self.fixture['course_ids'],'personal_events':[event]}
+        result=self.run_requests([{'url':'/api/timetable','data':payload}])[0]
+        expected=timetable(load_catalog(),**payload)
+        for key in ('personal_events','meetings','gaps','conflicts','pending'):
+            self.assertEqual(result[key],expected[key],key)
+        query={'mode':'automatic','start':'26동 102호','end':'28동 101호','weekday':0,'start_time':'12:00','end_time':'14:00','limit':3}
+        requests=[{'url':'/api/campus/recommend','data':dict(query,task=task)} for task in PURPOSES]
+        for request,result in zip(requests,self.run_requests(requests)):
+            expected=self.store.recommend_gap(request['data'])
+            self.assertNotIn('error',result)
+            self.assertEqual(result['request']['task'],request['data']['task'])
+            self.assertTrue(result['ranked_plans'])
+            self.assertEqual([p['place_id'] for p in result['ranked_plans']],[p['place_id'] for p in expected['ranked_plans']])
+            for actual,reference in zip(result['ranked_plans'],expected['ranked_plans']):
+                self.assertAlmostEqual(actual['score'],reference['score'],places=7)
+
+    def test_map_retains_source_geometries(self):
+        from campus import campus_map
+        result=self.run_requests([{'url':'/api/campus/map'}])[0]
+        self.assertEqual(result,campus_map(self.store.overview()))
+        self.assertEqual(len(result['buildings']),259)
+        self.assertEqual(len(result['paths']),997)
+        self.assertEqual(len(result['places']),284)
+
     def test_invalid_settings_and_other_campuses_do_not_produce_plans(self):
         base={'mode':'automatic','start':'26동 102호','end':'28동 101호','weekday':0,'start_time':'12:00','end_time':'13:00','task':'study'}
         changes=[{'start':'연건 26동 102호'},

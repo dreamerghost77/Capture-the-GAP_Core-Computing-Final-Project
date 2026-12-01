@@ -11,6 +11,7 @@ import re
 from campus import DEFAULT_WEIGHTS
 from planner import FEATURES, TASKS, clock, dijkstra, graph_of, number, path_to, recommend
 from snu_catalog import MIN_GAP_MINUTES
+from campus_purposes import PURPOSES
 
 # These are product policy values, not surveyed measurements of these facilities.
 # Teaching buildings are fallback study locations, rather than verified reading rooms.
@@ -91,14 +92,16 @@ def resolve_classroom(label, state, *, meeting=None, indoor_minutes=2):
 
 
 def _profile(record, task, overrides=None):
+    purpose=PURPOSES[task]
+    base=purpose['base']
     quiet, uncrowded, preference, facility = PROFILES.get(record['category'], PROFILES['other'])
     defaults = {'quiet': quiet, 'uncrowded': uncrowded, 'preference': preference,
-                'facility': dict(zip(TASKS, facility))[task]}
+                'facility': purpose.get('facility',{}).get(record['category'],dict(zip(TASKS, facility))[base])}
     scores, modeled = {}, []
     for key in FEATURES:
         value = (overrides or {}).get(key)
         if value is None:
-            value = (record.get('facility') or {}).get(task) if key == 'facility' else record.get(key)
+            value = (record.get('facility') or {}).get(base) if key == 'facility' else record.get(key)
         if value is None:
             scores[key] = defaults[key]
             modeled.append(key)
@@ -114,8 +117,9 @@ def recommend_automatic(store, payload):
         raise ValueError('공강 요청 객체가 필요합니다.')
     q = {key: payload.get(key) for key in ('start', 'end', 'weekday', 'start_time', 'end_time', 'task')}
     q.update(buffer=payload.get('buffer', 5), min_activity=payload.get('min_activity', 20))
-    if q['task'] not in TASKS or type(q['weekday']) is not int or not 0 <= q['weekday'] <= 6:
+    if q['task'] not in PURPOSES or type(q['weekday']) is not int or not 0 <= q['weekday'] <= 6:
         raise ValueError('요일과 공강 목적을 확인하세요.')
+    base_task=PURPOSES[q['task']]['base']
     begin, finish = clock(q['start_time']), clock(q['end_time'])
     if begin >= finish:
         raise ValueError('같은 날의 공강 종료 시각은 시작보다 늦어야 합니다.')
@@ -126,7 +130,7 @@ def recommend_automatic(store, payload):
     room_indoor = number(payload.get('named_space_indoor_minutes', 2), '공간 실내 이동 여유', 0, 120)
     weights = payload.get('weights')
     if weights is None:
-        weights = DEFAULT_WEIGHTS[q['task']]
+        weights = DEFAULT_WEIGHTS[base_task]
     if not isinstance(weights, dict) or set(weights) != set(FEATURES):
         raise ValueError('중요도는 quiet, uncrowded, facility, preference 네 항목입니다.')
     for key, value in weights.items():
@@ -169,7 +173,7 @@ def recommend_automatic(store, payload):
         # weighted score is applied to every feasible plan before limiting results.
         weights = {key: ranking_weights[key] for key in FEATURES}
         if not sum(weights.values()):
-            weights = DEFAULT_WEIGHTS[q['task']]
+            weights = DEFAULT_WEIGHTS[base_task]
     resolution = {side: resolve_classroom(q[side], state, meeting=payload.get(side + '_meeting'), indoor_minutes=classroom_indoor)
                   for side in ('start', 'end')}
     assumptions = [
@@ -212,7 +216,7 @@ def recommend_automatic(store, payload):
     for cid, record in candidates.items():
         if selected is not None and cid not in selected:
             continue
-        if record.get('purposes') and q['task'] not in record['purposes'] and not (ranking_weights is not None and selected is not None):
+        if record.get('purposes') and base_task not in record['purposes'] and not (ranking_weights is not None and selected is not None):
             rejected.append({'place_id':cid,'place':record['name'],'reason':'선택한 공강 목적과 맞지 않는 시설 종류'})
             continue
         anchor = cid if cid in places else record.get('parent_place_id')
@@ -236,7 +240,7 @@ def recommend_automatic(store, payload):
         details[virtual] = {'record':record,'anchor':anchor,'modeled_fields':modeled,'indoor':indoors,
                             'user_rated_fields': list(ratings.get(cid, {}))}
     data = {'nodes':list(nodes),'edges':edges,'places':planner_places,'weights':{t:weights for t in TASKS},
-            'request':dict(q,start='__auto_start',end='__auto_end',meal_required=False,meal_minutes=0)}
+            'request':dict(q,task=base_task,start='__auto_start',end='__auto_end',meal_required=False,meal_minutes=0)}
     result = recommend(data)
     directed = {}
     for edge in edges:

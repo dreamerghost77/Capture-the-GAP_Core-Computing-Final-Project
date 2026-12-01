@@ -16,7 +16,8 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.error import URLError
 from snu_catalog import load_catalog, search_courses, timetable, refresh_catalog
 from planner import recommend, baselines, clock
-from campus import CampusStore
+from campus import CampusStore, campus_map
+from campus_purposes import browser_purposes
 from naver_places import (building_inventory, naver_available, search_naver,
                           verified_walk_edge, NaverSetupRequired, NaverUnavailable)
 
@@ -142,9 +143,13 @@ class Handler(BaseHTTPRequestHandler):
                   '/campus.js': ('web/campus.js','text/javascript; charset=utf-8'),
                   '/api/demo': ('demo.json','application/json; charset=utf-8')}
         key = self.path.split('?',1)[0]
-        if key in ('/api/campus', '/api/campus/export', '/api/campus/candidates', '/api/campus/candidates.csv'):
+        if key=='/purposes.js':
+            return self.send_bytes(200,browser_purposes().encode(),'text/javascript; charset=utf-8')
+        if key in ('/api/campus', '/api/campus/export', '/api/campus/candidates', '/api/campus/candidates.csv','/api/campus/map'):
             try:
                 store = self.campus_store()
+                if key=='/api/campus/map':
+                    return self.send_json(200,campus_map(store.overview()))
                 if key == '/api/campus/candidates.csv':
                     return self.send_bytes(200, candidates_csv(store.candidate_catalog()), 'text/csv; charset=utf-8')
                 if key == '/api/campus/candidates':
@@ -201,7 +206,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif action == 'import': result = store.restore_snapshot(data)
                 else: result = store.recommend_gap(data)
             elif self.path == '/api/timetable':
-                result = timetable(load_catalog(), data.get('course_ids',[]),data.get('session_choices'),data.get('overrides'))
+                result = timetable(load_catalog(), data.get('course_ids',[]),data.get('session_choices'),data.get('overrides'),data.get('personal_events'))
                 result['buildings'] = building_inventory(result)
             elif self.path == '/api/maps/search':
                 result = search_naver(data.get('query'), data.get('client_id'), data.get('client_secret'))

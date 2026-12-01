@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import Handler, open_campus_store
 from playwright.sync_api import sync_playwright, expect
+from personal_flow import check_map, check_personal_events
 
 
 def main():
@@ -143,12 +144,14 @@ def main():
                 recommend(page.locator('[data-recommend="0"]'))
                 page.locator('.result-details summary').click()
                 expect(page.locator('.route-svg')).to_be_visible()
+                check_map(page)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                 if screenshot_dir:
                     page.screenshot(path=str(folder/'simple-result-mobile.png'),full_page=True)
                     page.set_viewport_size({'width':1280,'height':900})
                     page.evaluate('window.scrollTo(0,0)')
                     page.screenshot(path=str(folder/'simple-desktop.png'),full_page=True)
+                check_personal_events(page)
                 # A currently invalid rating must not silently use a previous score.
                 page.locator('#placesTab').click()
                 item=page.locator(f'[data-rating-id="{central}"]');item.locator('summary').click()

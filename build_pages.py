@@ -10,7 +10,8 @@ import tempfile
 
 from app import open_campus_store
 from campus_auto import PROFILES
-from campus import DEFAULT_WEIGHTS
+from campus import DEFAULT_WEIGHTS, campus_map
+from campus_purposes import PURPOSES, browser_purposes
 from campus_candidates import build_catalog, load_named_sources
 from campus_routing import build_graph
 from import_campus_snapshot import DEFAULT_INPUT
@@ -23,7 +24,7 @@ REPOSITORY = 'https://github.com/dreamerghost77/Capture-the-GAP_Core-Computing-F
 def build(output):
     output = Path(output).resolve()
     assets=('simple.js','simple.css','pages-engine.js','pages-client.js','pages-worker.js')
-    allowed={'index.html','.nojekyll','SOURCES.md',*assets,
+    allowed={'index.html','.nojekyll','SOURCES.md','purposes.js',*assets,
              *(f'data/{name}.json' for name in ('catalog','campus','routing','policy'))}
     if output.exists() and any(p.is_file() and p.relative_to(output).as_posix() not in allowed
                                for p in output.rglob('*')):
@@ -38,9 +39,9 @@ def build(output):
     data.mkdir(parents=True, exist_ok=True)
     payloads = {
         'catalog.json': catalog,
-        'campus.json': {k:state[k] for k in ('places','candidates','bindings','notice')},
+        'campus.json': {**{k:state[k] for k in ('places','candidates','bindings','notice')},'map':campus_map(state)},
         'routing.json': graph,
-        'policy.json': {'profiles':PROFILES, 'weights':DEFAULT_WEIGHTS,
+        'policy.json': {'profiles':PROFILES, 'weights':DEFAULT_WEIGHTS,'purposes':PURPOSES,
                         'gap_threshold_minutes':MIN_GAP_MINUTES,
                         'attribution':state['metadata']['source']['attribution'],
                         'source':REPOSITORY+'/tree/main/data/campus_sources'},
@@ -49,12 +50,14 @@ def build(output):
         (data/name).write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
     for name in assets:
         shutil.copyfile(ROOT/'web'/name,output/name)
+    (output/'purposes.js').write_text(browser_purposes(),encoding='utf-8')
     version_hash=hashlib.sha256()
     for file in sorted(list(data.glob('*.json'))+list(output.glob('*.js'))+list(output.glob('*.css'))):
         version_hash.update(file.read_bytes())
     version=version_hash.hexdigest()[:16]
     html = (ROOT/'web/index.html').read_text(encoding='utf-8')
     html = html.replace('href="/simple.css"',f'href="./simple.css?v={version}"')
+    html = html.replace('src="/purposes.js"',f'src="./purposes.js?v={version}"')
     html = html.replace('<script defer src="/simple.js"></script>',
                         f'<script src="./pages-client.js?v={version}"></script><script defer src="./simple.js?v={version}"></script>')
     html = html.replace('href="/"','href="./"')

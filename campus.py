@@ -33,6 +33,17 @@ DEFAULT_WEIGHTS = {
 }
 
 
+def campus_map(state):
+    """Retained geometry for visualization, distinct from modeled routing edges."""
+    source=state.get('metadata',{}).get('source',{})
+    return {'buildings':source.get('reference_buildings',[]),
+            'paths':source.get('reference_paths',[]),
+            'places':[{k:p[k] for k in ('id','name','lat','lng','building_number') if k in p}
+                      for p in state['places']],
+            'attribution':source.get('attribution','© OpenStreetMap contributors'),
+            'source_url':source.get('source_url',''), 'license':'ODbL 1.0'}
+
+
 def _text(value, label, limit=200):
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
         raise ValueError(f'{label}: 1~{limit}자의 문자열을 입력하세요.')

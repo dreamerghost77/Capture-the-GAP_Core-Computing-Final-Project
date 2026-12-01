@@ -167,7 +167,29 @@ def _merge_course_meetings(meetings):
     return result
 
 
-def timetable(catalog,course_ids,session_choices=None,overrides=None):
+def normalize_personal_events(events):
+    """Recurring user events block time without inventing a location."""
+    if events is None:return []
+    if not isinstance(events,list) or len(events)>100:raise ValueError('개인 일정은 최대 100개까지 입력하세요.')
+    result=[];seen=set()
+    for event in events:
+        if not isinstance(event,dict):raise ValueError('개인 일정 형식을 확인하세요.')
+        ident=event.get('id');title=event.get('title');weekdays=event.get('weekdays')
+        if not isinstance(ident,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',ident) or ident in seen:raise ValueError('개인 일정 ID는 중복 없는 식별자여야 합니다.')
+        if not isinstance(title,str) or not title.strip() or len(title)>80:raise ValueError('일정 이름은 1~80자로 입력하세요.')
+        if not isinstance(weekdays,list) or not weekdays or len(weekdays)>7 or any(type(d) is not int or not 0<=d<=6 for d in weekdays) or len(set(weekdays))!=len(weekdays):raise ValueError('일정의 반복 요일을 선택하세요.')
+        start=normalized_time(event.get('start'));end=normalized_time(event.get('end'))
+        if minutes(start)>=minutes(end):raise ValueError('일정 종료는 같은 날 시작보다 늦어야 합니다.')
+        room=event.get('room','');place=event.get('place_id','')
+        if not isinstance(room,str) or len(room)>160 or not isinstance(place,str) or len(place)>160 or place and not re.fullmatch(r'[A-Za-z0-9_.:/-]+',place):raise ValueError('일정 장소를 확인하세요.')
+        kind=event.get('kind','personal')
+        if kind not in ('lunch','dinner','personal'):raise ValueError('개인 일정 종류를 확인하세요.')
+        result.append({'id':ident,'title':title.strip(),'weekdays':sorted(weekdays),'start':start,'end':end,'room':room,'place_id':place,'kind':kind})
+        seen.add(ident)
+    return result
+
+
+def timetable(catalog,course_ids,session_choices=None,overrides=None,personal_events=None):
     if not isinstance(course_ids,list) or any(not isinstance(x,str) for x in course_ids):
         raise ValueError('course_ids에 강좌 ID 목록을 입력하세요.')
     if len(course_ids)>50 or len(course_ids)!=len(set(course_ids)):
@@ -176,6 +198,7 @@ def timetable(catalog,course_ids,session_choices=None,overrides=None):
     if not isinstance(session_choices,dict) or not isinstance(overrides,dict):raise ValueError('실습반 선택과 직접 입력 구조를 확인하세요.')
     known=catalog.get('_by_id') or {c['id']:c for c in catalog['courses']}
     if any(cid not in known for cid in course_ids):raise ValueError('현재 목록에 없는 강좌입니다. 목록과 선택을 확인하세요.')
+    events=normalize_personal_events(personal_events)
     by_day={i:[] for i in range(7)};pending=[];selected=[];warnings=[]
     for cid in course_ids:
         c=known[cid];override=overrides.get(cid);options=c.get('session_options',[]);choice=session_choices.get(cid)
@@ -200,6 +223,15 @@ def timetable(catalog,course_ids,session_choices=None,overrides=None):
         for index,m in enumerate(effective):
             by_day[m['weekday']].append({**m,'course_id':cid,'meeting_index':index,'title':c['title'],'subtitle':c.get('subtitle',''),
                                         'section':c['section'],'code':c['code'],'source_url':c['source_url']})
+    from import_catalog_xls import parse_room
+    for event in events:
+        location=parse_room(event['room'])
+        if event['place_id']:location.update(node_label=event['place_id'],location_known=True)
+        for day in event['weekdays']:
+            by_day[day].append({**location,'weekday':day,'start':event['start'],'end':event['end'],
+                               'course_id':'personal:'+event['id'],'meeting_index':day,'title':event['title'],
+                               'event_id':event['id'],'kind':'personal','event_kind':event['kind'],
+                               'section':'','code':'','source_url':''})
     conflicts=[];gaps=[]
     for day,meetings in by_day.items():
         meetings.sort(key=lambda m:(minutes(m['start']),minutes(m['end']),m['course_id']))
@@ -218,9 +250,9 @@ def timetable(catalog,course_ids,session_choices=None,overrides=None):
                 gaps.append({'id':f"{day}:{before['course_id']}:{before['meeting_index']}:{after['course_id']}:{after['meeting_index']}",
                              'weekday':day,'minutes':gap,'start_time':before['end'],'end_time':after['start'],
                              'previous':before,'next':after,'applicable':applicable,
-                             'location_issue':'' if applicable else '양쪽 수업의 강의실을 확인하고 직접 입력하세요.'})
+                             'location_issue':'' if applicable else '앞뒤 수업·일정의 장소를 확인하세요.'})
     return {'year':2026,'semester':2,'meetings':{str(k):v for k,v in by_day.items()},
-            'selected_courses':selected,'conflicts':conflicts,'gaps':gaps,'pending':pending,'warnings':warnings,
+            'selected_courses':selected,'personal_events':events,'conflicts':conflicts,'gaps':gaps,'pending':pending,'warnings':warnings,
             'gap_threshold_minutes':MIN_GAP_MINUTES,
             'notice':'반복 주간 시간표입니다. 20분을 초과한 빈 시간만 공강으로 표시합니다. 미지정 시간·실습반을 확인해야 공강을 계산합니다. 휴강·시험·공휴일은 별도 확인하세요.'}
 

@@ -28,6 +28,16 @@
       if(rooms.length!==1||rooms.includes(''))Object.assign(last,{room:'',node_label:'강의실 확인 필요',location_known:false});
     }else out.push(m);}return out;
   }
+  function normalizeEvents(raw){
+    if(raw==null)return [];if(!Array.isArray(raw)||raw.length>100)throw Error('개인 일정은 최대 100개입니다.');
+    const seen=new Set();return raw.map(e=>{
+      if(!object(e)||typeof e.id!=='string'||!e.id.match(/^[A-Za-z0-9_-]{1,80}$/)||seen.has(e.id)||typeof e.title!=='string'||!e.title.trim()||e.title.length>80)throw Error('개인 일정 이름과 ID를 확인하세요.');seen.add(e.id);
+      const days=e.weekdays??[e.weekday];if(!Array.isArray(days)||!days.length||days.length>7||new Set(days).size!==days.length||days.some(d=>!Number.isInteger(d)||d<0||d>6))throw Error('반복 요일을 확인하세요.');
+      if(clock(e.start)>=clock(e.end))throw Error('일정 종료는 시작보다 늦어야 합니다.');
+      const room=e.room??'',place=e.place_id??'',kind=e.kind??'personal';if(typeof room!=='string'||room.length>160||typeof place!=='string'||place.length>160||(place&&!/^[A-Za-z0-9_.:/-]+$/.test(place))||!['lunch','dinner','personal'].includes(kind))throw Error('일정 장소와 종류를 확인하세요.');
+      return {id:e.id,title:e.title.trim(),weekdays:[...days].sort((a,b)=>a-b),start:normalized(e.start),end:normalized(e.end),room,place_id:place,kind};
+    });
+  }
   class Heap{
     constructor(){this.items=[];}
     push(distance,node){const item=[distance,node],a=this.items;let i=a.length;a.push(item);while(i){const p=(i-1)>>1;if(a[p][0]<distance||a[p][0]===distance&&a[p][1]<=node)break;a[i]=a[p];i=p;}a[i]=item;}
@@ -57,7 +67,7 @@
       return {...metadata,total:courses.length,matched:rows.length,page,pages,limit,courses:rows.slice((page-1)*limit,page*limit)};
     }
     function timetable(payload){
-      const ids=payload.course_ids,choices=payload.session_choices||{},overrides=payload.overrides||{};
+      const ids=payload.course_ids,choices=payload.session_choices||{},overrides=payload.overrides||{},events=normalizeEvents(payload.personal_events);
       if(!Array.isArray(ids)||ids.length>50||new Set(ids).size!==ids.length||ids.some(id=>!byCourse.has(id))||!object(choices)||!object(overrides))throw Error('시간표 강좌 목록을 확인하세요.');
       const days=Object.fromEntries(Array.from({length:7},(_,i)=>[String(i),[]])),selected=[],pending=[],warnings=[],conflicts=[],gaps=[];
       for(const id of ids){const c=byCourse.get(id),override=overrides[id],options=c.session_options||[],choice=choices[id],issues=[];let rows,mode='source';
@@ -70,13 +80,14 @@
         selected.push({...c,effective_meetings:rows,schedule_mode:mode,chosen_session:choice??null,schedule_issues:issues});
         rows.forEach((m,i)=>days[String(m.weekday)].push({...m,course_id:id,meeting_index:i,title:c.title,subtitle:c.subtitle||'',section:c.section,code:c.code,source_url:c.source_url}));
       }
+      for(const event of events){const location=parseRoom(event.room);if(event.place_id)Object.assign(location,{node_label:event.place_id,location_known:true});for(const day of event.weekdays)days[String(day)].push({...location,weekday:day,start:event.start,end:event.end,course_id:'personal:'+event.id,meeting_index:day,title:event.title,event_id:event.id,kind:'personal',event_kind:event.kind,section:'',code:'',source_url:''});}
       for(let day=0;day<7;day++){const rows=days[String(day)];rows.sort((a,b)=>clock(a.start)-clock(b.start)||clock(a.end)-clock(b.end)||compare(a.course_id,b.course_id));let active=[],hasConflict=false;
         for(const m of rows){active=active.filter(p=>clock(p.end)>clock(m.start));for(const previous of active){if(previous.course_id===m.course_id)continue;conflicts.push({weekday:day,first:previous,second:m});hasConflict=true;}active.push(m);}
         if(hasConflict||pending.length)continue;
         for(let i=1;i<rows.length;i++){const before=rows[i-1],after=rows[i],gap=clock(after.start)-clock(before.end);if(gap<=policy.gap_threshold_minutes)continue;
-          const applicable=[before,after].every(m=>m.location_known??!!m.room);gaps.push({id:`${day}:${before.course_id}:${before.meeting_index}:${after.course_id}:${after.meeting_index}`,weekday:day,minutes:gap,start_time:before.end,end_time:after.start,previous:before,next:after,applicable,location_issue:applicable?'':'양쪽 수업의 강의실을 확인하고 직접 입력하세요.'});}
+          const applicable=[before,after].every(m=>m.location_known??!!m.room);gaps.push({id:`${day}:${before.course_id}:${before.meeting_index}:${after.course_id}:${after.meeting_index}`,weekday:day,minutes:gap,start_time:before.end,end_time:after.start,previous:before,next:after,applicable,location_issue:applicable?'':'앞뒤 수업·일정의 장소를 확인하세요.'});}
       }
-      return {year:catalog.year,semester:catalog.semester,meetings:days,selected_courses:selected,conflicts,gaps,pending,warnings,gap_threshold_minutes:policy.gap_threshold_minutes,notice:'20분을 초과한 빈 시간만 공강으로 표시합니다. 반복 주간 시간표이며 휴강·시험은 별도 확인하세요.'};
+      return {year:catalog.year,semester:catalog.semester,meetings:days,selected_courses:selected,personal_events:events,conflicts,gaps,pending,warnings,gap_threshold_minutes:policy.gap_threshold_minutes,notice:'20분을 초과한 빈 시간만 공강으로 표시합니다. 반복 주간 시간표이며 휴강·시험은 별도 확인하세요.'};
     }
     function resolve(label,meeting={},indoor=2){
       if(typeof label!=='string'||!label.trim())return {resolved:false,label,reason:'강의실이 비어 있습니다.'};
@@ -92,7 +103,8 @@
       return {resolved:true,label,place_id:matches[0].id,building_number:num,indoor_minutes:indoor,source:'exact_building_number',source_url:matches[0].source_url};
     }
     function recommend(q){
-      if(!object(q)||!TASKS.includes(q.task)||!Number.isInteger(q.weekday)||q.weekday<0||q.weekday>6)throw Error('공강 목적과 요일을 확인하세요.');
+      if(!object(q)||!own(policy.purposes,q.task)||!Number.isInteger(q.weekday)||q.weekday<0||q.weekday>6)throw Error('공강 목적과 요일을 확인하세요.');
+      const purpose=policy.purposes[q.task],baseTask=purpose.base;
       const begin=clock(q.start_time),finish=clock(q.end_time),buffer=q.buffer??5,minimum=q.min_activity??20;
       if(begin>=finish)throw Error('공강 종료 시각을 확인하세요.');number(buffer,'준비 여유',0,1440);number(minimum,'최소 활동',.01,1440);
       if(q.speed_m_per_min!==undefined&&q.speed_m_per_min!==70)throw Error('웹 실행의 보행 모델은 70m/분입니다.');
@@ -102,8 +114,8 @@
       const selected=q.place_ids;if(selected!==undefined&&(!Array.isArray(selected)||selected.some(id=>!candidates.has(id))))throw Error('등록된 건물을 선택하세요.');
       const ratings=q.place_ratings??{};if(!object(ratings)||Object.keys(ratings).some(id=>!candidates.has(id)))throw Error('건물 평가를 확인하세요.');
       for(const scores of Object.values(ratings)){if(!object(scores)||Object.keys(scores).some(k=>!FEATURES.includes(k)))throw Error('건물 평가 항목을 확인하세요.');for(const value of Object.values(scores))number(value,'건물 평가',0,1);}
-      let ranking=q.ranking_weights??null,weights=q.weights??policy.weights[q.task];
-      if(ranking!==null){if(!object(ranking)||Object.keys(ranking).sort().join()!==[...FEATURES,'travel'].sort().join())throw Error('중요도 항목을 확인하세요.');for(const v of Object.values(ranking))number(v,'중요도',0,100);const sum=Object.values(ranking).reduce((a,b)=>a+b,0);if(!sum)throw Error('하나 이상의 중요도를 높여주세요.');ranking=Object.fromEntries(Object.entries(ranking).map(([k,v])=>[k,v/sum]));weights=Object.fromEntries(FEATURES.map(k=>[k,ranking[k]]));if(!FEATURES.some(k=>weights[k]))weights=policy.weights[q.task];}
+      let ranking=q.ranking_weights??null,weights=q.weights??policy.weights[baseTask];
+      if(ranking!==null){if(!object(ranking)||Object.keys(ranking).sort().join()!==[...FEATURES,'travel'].sort().join())throw Error('중요도 항목을 확인하세요.');for(const v of Object.values(ranking))number(v,'중요도',0,100);const sum=Object.values(ranking).reduce((a,b)=>a+b,0);if(!sum)throw Error('하나 이상의 중요도를 높여주세요.');ranking=Object.fromEntries(Object.entries(ranking).map(([k,v])=>[k,v/sum]));weights=Object.fromEntries(FEATURES.map(k=>[k,ranking[k]]));if(!FEATURES.some(k=>weights[k]))weights=policy.weights[baseTask];}
       if(!object(weights)||Object.keys(weights).sort().join()!==[...FEATURES].sort().join())throw Error('중요도를 확인하세요.');for(const v of Object.values(weights))number(v,'중요도',0,100);const scale=Object.values(weights).reduce((a,b)=>a+b,0);if(!scale)throw Error('중요도 중 하나 이상을 높여주세요.');
       const request={...q,buffer,min_activity:minimum},resolution={start:resolve(q.start,q.start_meeting,classroom),end:resolve(q.end,q.end_meeting,classroom)};
       const result={mode:'automatic',request,ranked_plans:[],rejected:[],missing_bindings:['start','end'].filter(s=>!resolution[s].resolved).map(s=>q[s]),resolution,direct_trip:null,weights,ranking_weights:ranking,candidate_count:candidates.size,assumptions:routing.metadata.assumptions,model_defaults:{speed_m_per_min:70,classroom_indoor_minutes:classroom,named_space_indoor_minutes:room,suitability_measured:false}};
@@ -113,12 +125,12 @@
       const direct=ds.distances.get(end);if(Number.isFinite(direct))result.direct_trip={minutes:direct+indoor,arrival:begin+direct+indoor,feasible:direct+indoor<=finish-begin-buffer,estimated:true};
       for(const p of candidates.values()){
         if(selected!==undefined&&!selected.includes(p.id))continue;
-        if(p.purposes?.length&&!p.purposes.includes(q.task)&&!(ranking!==null&&selected!==undefined)){result.rejected.push({place_id:p.id,place:p.name,reason:'선택한 공강 목적과 맞지 않는 시설 종류'});continue;}
+        if(p.purposes?.length&&!p.purposes.includes(baseTask)&&!(ranking!==null&&selected!==undefined)){result.rejected.push({place_id:p.id,place:p.name,reason:'선택한 공강 목적과 맞지 않는 시설 종류'});continue;}
         const anchor=places.has(p.id)?p.id:p.parent_place_id,into=ds.distances.get(anchor),out=de.distances.get(anchor),inside=p.scope==='named_space'?room:0;
         const inbound=(into??Infinity)+resolution.start.indoor_minutes+inside,outbound=(out??Infinity)+resolution.end.indoor_minutes+inside,travel=inbound+outbound,activity=finish-begin-buffer-travel;
         if(!Number.isFinite(travel)||activity<minimum){result.rejected.push({place_id:p.id,place:p.name,reason:'경로가 없거나 최소 활동시간을 충족하지 못함'});continue;}
-        const profile=policy.profiles[p.category]||policy.profiles.other,defaults={quiet:profile[0],uncrowded:profile[1],preference:profile[2],facility:profile[3][TASKS.indexOf(q.task)]},components={},modeled=[];
-        for(const k of FEATURES){const value=ratings[p.id]?.[k]??(k==='facility'?p.facility?.[q.task]:p[k]);if(value==null)modeled.push(k);components[k]=value??defaults[k];}
+        const profile=policy.profiles[p.category]||policy.profiles.other,defaults={quiet:profile[0],uncrowded:profile[1],preference:profile[2],facility:purpose.facility?.[p.category]??profile[3][TASKS.indexOf(baseTask)]},components={},modeled=[];
+        for(const k of FEATURES){const value=ratings[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);components[k]=value??defaults[k];}
         const quality=FEATURES.reduce((sum,k)=>sum+weights[k]*components[k],0)/scale,rankingComponents={...components,travel:Math.max(0,Math.min(1,1-travel/(finish-begin-buffer)))};
         const score=ranking?100*Object.keys(ranking).reduce((sum,k)=>sum+ranking[k]*rankingComponents[k],0):activity*quality;
         const incoming=path(ds,anchor),outgoing=path(de,anchor,true);
@@ -130,6 +142,7 @@
       if(path==='/api/catalog')return search(parsed.searchParams);
       if(path==='/api/catalog/selected'){const ids=(parsed.searchParams.get('ids')||'').split(',').filter(Boolean);return {courses:ids.filter(id=>byCourse.has(id)).map(id=>byCourse.get(id)),missing:ids.filter(id=>!byCourse.has(id))};}
       if(path==='/api/timetable')return timetable(data);
+      if(path==='/api/campus/map')return campus.map;
       if(path==='/api/campus/candidates')return {records:campus.candidates,metadata:{},stats:{candidate_count:candidates.size}};
       if(path==='/api/campus/recommend')return recommend(data);
       throw Error('이 기능은 Python으로 실행한 고급 화면에서 사용할 수 있습니다.');

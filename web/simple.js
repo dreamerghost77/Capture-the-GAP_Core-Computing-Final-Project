@@ -3,11 +3,11 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const TASKS = {study:'집중 공부',laptop:'노트북 과제',rest:'휴식'};
+  const TASKS = Object.fromEntries(Object.entries(window.GapPurposes).map(([key,value])=>[key,value.label]));
   const CRITERIA = {quiet:'집중도',uncrowded:'쾌적함',facility:'시설',preference:'선호도',travel:'이동시간'};
   const DAYS = ['월','화','수','목','금','토','일'];
   const KEY = 'gap-simple-v1';
-  const defaults = () => ({timetable:{course_ids:[],session_choices:{},overrides:{}},selected:[],ratings:{},weights:{quiet:3,uncrowded:2,facility:3,preference:2,travel:2},gaps:{}});
+  const defaults = () => ({timetable:{course_ids:[],session_choices:{},overrides:{},personal_events:[]},selected:[],ratings:{},weights:{quiet:3,uncrowded:2,facility:3,preference:2,travel:2},gaps:{}});
   const finite = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
   const num = value => Number(value).toFixed(1).replace(/\.0$/, '');
   const time = minutes => {const n = Math.round(minutes);return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
@@ -27,6 +27,15 @@
         return {weekday:m.weekday,start:m.start,end:m.end,room:m.room};
       })};
     }
+    const events=t.personal_events || [], seen=new Set();
+    if(!Array.isArray(events)||events.length>100)throw Error('개인 일정은 최대 100개입니다.');
+    const validClock=value=>{if(typeof value!=='string'||!/^\d\d:\d\d$/.test(value))return false;const [h,m]=value.split(':').map(Number);return h<=23&&m<=59||h===24&&m===0;};
+    out.timetable.personal_events=events.map(e=>{
+      if(!e||typeof e.id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(e.id)||seen.has(e.id)||typeof e.title!=='string'||!e.title.trim()||e.title.length>80)throw Error('개인 일정 이름과 ID를 확인하세요.');seen.add(e.id);
+      if(!Array.isArray(e.weekdays)||!e.weekdays.length||e.weekdays.length>7||new Set(e.weekdays).size!==e.weekdays.length||e.weekdays.some(d=>!Number.isInteger(d)||d<0||d>6)||!validClock(e.start)||!validClock(e.end)||e.start>=e.end)throw Error('개인 일정의 반복 요일·시간을 확인하세요.');
+      const room=e.room||'',place=e.place_id||'',kind=e.kind||'personal';if(typeof room!=='string'||room.length>160||typeof place!=='string'||place.length>160||(place&&!/^[A-Za-z0-9_.:/-]+$/.test(place))||!['lunch','dinner','personal'].includes(kind))throw Error('일정 장소·종류를 확인하세요.');
+      return {id:e.id,title:e.title.trim(),weekdays:[...e.weekdays].sort((a,b)=>a-b),start:e.start,end:e.end,room,place_id:place,kind};
+    });
     if (raw.selected !== undefined && (!Array.isArray(raw.selected) || raw.selected.length > 400 || raw.selected.some(id => typeof id !== 'string' || id.length > 160))) throw Error('선택한 건물 목록을 확인하세요.');
     out.selected = [...new Set(raw.selected || [])];
     for (const [id, scores] of Object.entries(raw.ratings || {}).slice(0,400)) {
@@ -49,7 +58,7 @@
     return out;
   }
   let state = defaults(), schedule = null, buildings = [], courses = new Map(), ready = false;
-  let generation = 0, scheduleGeneration = 0, searchGeneration = 0, searchTimer, pageNumber = 1, pages = 1, activeGapId = null;
+  let generation = 0, scheduleGeneration = 0, searchGeneration = 0, searchTimer, pageNumber = 1, pages = 1, activeGapId = null, mapData=null, mapPlan=null, mapResolution=null, mapExtent='route';
   try {
     const saved = localStorage.getItem(KEY);
     if (saved) state = normalize(JSON.parse(saved));
@@ -94,12 +103,48 @@
     }).join('') : '<div class="empty">이번 학기 듣는 강의를 검색해 담아보세요.</div>';
   }
   function renderSchedule() {
-    renderCourses();
+    renderCourses();renderPersonalEvents();
     const pending = schedule?.pending || [], conflicts = schedule?.conflicts || [];
     $('scheduleWarnings').innerHTML = [...pending.map(p => `<p class="warning">${esc(p.title)}: ${esc(p.message)}</p>`),...conflicts.map(c=>`<p class="warning">${DAYS[c.weekday]}요일 ${esc(c.first.title)} · ${esc(c.second.title)} 시간이 겹쳐요.</p>`)].join('');
     renderWeek();
     renderGaps();
   }
+  function renderEventPlaces() {
+    const selected=$('eventPlace').value;
+    $('eventPlace').innerHTML='<option value="">아직 정하지 않음</option>'+(mapData?.places||[]).map(p=>`<option value="${esc(p.id)}">${esc(display(p))}</option>`).join('');
+    $('eventPlace').options[0].textContent='아직 정하지 않음';$('eventPlace').value=selected;
+  }
+  function renderPersonalEvents() {
+    $('personalCount').textContent=state.timetable.personal_events.length+'개';
+    $('personalEvents').innerHTML=state.timetable.personal_events.map(e=>`<div class="personal-row"><button type="button" class="event-label" data-edit-event="${esc(e.id)}"><strong>${esc(e.title)}</strong><small>${e.weekdays.map(d=>DAYS[d]).join('·')} ${esc(e.start)}–${esc(e.end)} · ${esc(e.room||'장소 미정')}</small></button><button type="button" class="remove" data-delete-event="${esc(e.id)}" aria-label="${esc(e.title)} 일정 삭제">×</button></div>`).join('');
+  }
+  function editEvent(event) {
+    if(!ready)return notice('캠퍼스 자료를 불러온 뒤 일정을 추가해주세요.');
+    const e=event || {id:'',kind:'personal',title:'',weekdays:[0],start:'12:00',end:'13:00',place_id:''};
+    $('eventId').value=e.id;$('eventKind').value=e.kind;$('eventTitle').value=e.title;$('eventStart').value=e.start;$('eventEnd').value=e.end;$('eventPlace').value=e.place_id||'';
+    document.querySelectorAll('[data-event-day]').forEach(input=>input.checked=e.weekdays.includes(Number(input.value)));
+    $('eventEditor').open=true;$('eventEditor').scrollIntoView({behavior:'smooth',block:'nearest'});$('eventTitle').focus();
+  }
+  $('eventDays').innerHTML='<legend>반복 요일</legend>'+DAYS.map((day,i)=>`<label><input type="checkbox" data-event-day value="${i}" ${i<5?'checked':''}>${day}</label>`).join('');
+  document.querySelectorAll('[data-event-preset]').forEach(button=>button.addEventListener('click',()=>{
+    const kind=button.dataset.eventPreset;editEvent({id:'',kind,title:kind==='lunch'?'점심':kind==='dinner'?'저녁':'',weekdays:kind==='personal'?[0]:[0,1,2,3,4],start:kind==='dinner'?'18:00':'12:00',end:kind==='dinner'?'19:00':'13:00',place_id:''});
+  }));
+  $('cancelEvent').addEventListener('click',()=>$('eventEditor').open=false);
+  $('eventForm').addEventListener('submit',e=>{
+    e.preventDefault();const weekdays=[...document.querySelectorAll('[data-event-day]:checked')].map(i=>Number(i.value));
+    if(!weekdays.length)return notice('일정의 반복 요일을 하나 이상 고르세요.',true);
+    if($('eventStart').value>=$('eventEnd').value)return notice('일정 종료는 시작보다 늦어야 합니다.',true);
+    const ident=$('eventId').value;if(!ident&&state.timetable.personal_events.length>=100)return notice('개인 일정은 최대 100개입니다.',true);
+    const place=(mapData?.places||[]).find(p=>p.id===$('eventPlace').value);
+    const event={id:ident||('event-'+(crypto.randomUUID?.()||Date.now().toString(36))),kind:$('eventKind').value,title:$('eventTitle').value.trim(),weekdays,start:$('eventStart').value,end:$('eventEnd').value,place_id:place?.id||'',room:place?display(place):''};
+    if(!event.title)return notice('일정 이름을 입력하세요.',true);
+    const index=state.timetable.personal_events.findIndex(e=>e.id===ident);if(index<0)state.timetable.personal_events.push(event);else state.timetable.personal_events[index]=event;
+    $('eventEditor').open=false;notice('일정을 저장했어요. 해당 시간을 제외해 공강을 다시 계산합니다.');rebuild();
+  });
+  $('personalEvents').addEventListener('click',e=>{
+    const remove=e.target.closest('[data-delete-event]');if(remove){state.timetable.personal_events=state.timetable.personal_events.filter(x=>x.id!==remove.dataset.deleteEvent);rebuild();return;}
+    const edit=e.target.closest('[data-edit-event]');if(edit)editEvent(state.timetable.personal_events.find(x=>x.id===edit.dataset.editEvent));
+  });
   const minuteOf = text => {const [h,m]=text.split(':').map(Number);return h*60+m;};
   function courseColor(id) {
     const palette=[['#e5edfc','#385b8f'],['#f9e4db','#945b44'],['#e7e4f6','#67588b'],['#dfeee5','#416c54'],['#faefcf','#8b702d'],['#f3e2ed','#87526e']];
@@ -123,8 +168,8 @@
     for(let day=0;day<dayCount;day++) {
       const gaps=(schedule?.gaps || []).map((g,i)=>({g,i})).filter(({g})=>g.weekday===day && g.applicable!==false);
       html+=`<div class="grid-day-column" aria-label="${DAYS[day]}요일">${gaps.map(({g,i})=>`<button type="button" class="week-gap ${activeGapId===g.id?'active':''}" data-week-gap="${i}" style="top:${(minuteOf(g.start_time)-first*60)/span*100}%;height:calc(${g.minutes/span*100}% - 2px)" aria-label="${DAYS[day]} ${esc(g.start_time)}–${esc(g.end_time)} ${g.minutes}분 공강 선택">${g.minutes>=35?`${g.minutes}분 공강`:'공강'}</button>`).join('')}${layoutWeekMeetings(meetings[String(day)] || []).map(({m,lane,lanes})=>{
-        const [bg,ink]=courseColor(m.course_id);
-        return `<button type="button" class="week-class" data-week-course="${esc(m.course_id)}" style="--block-bg:${bg};--block-ink:${ink};top:${(minuteOf(m.start)-first*60)/span*100}%;height:calc(${(minuteOf(m.end)-minuteOf(m.start))/span*100}% - 2px);left:calc(${lane/lanes*100}% + 1px);width:calc(${100/lanes}% - 2px)" title="${esc(m.title)} · ${esc(m.start)}–${esc(m.end)} · ${esc(m.room || '강의실 미정')}" aria-label="${esc(m.title)} ${DAYS[day]} ${esc(m.start)}–${esc(m.end)} ${esc(m.node_label || m.room || '강의실 미정')} 수정"><strong>${esc(m.title)}</strong><small>${esc(m.room || '강의실 미정')}</small><time>${esc(m.start)}–${esc(m.end)}</time></button>`;
+        const [bg,ink]=m.kind==='personal'?['#f3e5cd','#876333']:courseColor(m.course_id);
+        return `<button type="button" class="week-class ${m.kind==='personal'?'personal-block':''}" ${m.event_id?`data-week-event="${esc(m.event_id)}"`:''} data-week-course="${esc(m.course_id)}" style="--block-bg:${bg};--block-ink:${ink};top:${(minuteOf(m.start)-first*60)/span*100}%;height:calc(${(minuteOf(m.end)-minuteOf(m.start))/span*100}% - 2px);left:calc(${lane/lanes*100}% + 1px);width:calc(${100/lanes}% - 2px)" title="${esc(m.title)} · ${esc(m.start)}–${esc(m.end)} · ${esc(m.room || '강의실 미정')}" aria-label="${esc(m.title)} ${DAYS[day]} ${esc(m.start)}–${esc(m.end)} ${esc(m.node_label || m.room || '강의실 미정')} 수정"><strong>${esc(m.title)}</strong><small>${esc(m.room || '강의실 미정')}</small><time>${esc(m.start)}–${esc(m.end)}</time></button>`;
       }).join('')}</div>`;
     }
     $('weekSchedule').innerHTML=html+'</div>';
@@ -134,8 +179,8 @@
     $('gapCount').textContent = gaps.length ? `${gaps.length}개` : '';
     $('gaps').innerHTML = gaps.length ? gaps.map((g,i) => {
       const v = goal(g);
-      return `<article class="gap-row ${activeGapId===g.id?'selected':''}" data-gap-id="${esc(g.id)}"><div class="gap-main"><div class="gap-time"><strong><span class="day">${DAYS[g.weekday]}</span>${esc(g.start_time)}–${esc(g.end_time)}</strong><small>${g.minutes}분 · ${esc(g.previous.room || '?')} → ${esc(g.next.room || '?')}</small></div><select aria-label="${DAYS[g.weekday]} ${g.start_time} 공강 목적" data-gap-setting="task">${Object.entries(TASKS).map(([key,label])=>`<option value="${key}" ${v.task===key?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="primary" data-recommend="${i}" ${g.applicable===false?'disabled':''}>추천</button></div>${g.applicable===false?'<p class="small muted">앞뒤 강의의 강의실을 확인하세요.</p>':''}<details><summary>시간 여유 설정</summary><div class="gap-settings"><label>최소 활동 <input aria-label="최소 활동" type="number" min="1" max="480" step="1" data-gap-setting="min_activity" value="${v.min_activity}">분</label><label>수업 전 여유 <input aria-label="수업 전 여유" type="number" min="0" max="120" step="1" data-gap-setting="buffer" value="${v.buffer}">분</label></div></details></article>`;
-    }).join('') : `<div class="panel empty">${schedule?.pending?.length || schedule?.conflicts?.length ? '수업 시간·실습반을 확인하면 공강을 찾아드려요.' : state.timetable.course_ids.length ? '20분을 초과한 공강이 없어요. 20분 이하의 빈 시간은 제외합니다.' : '강의를 담으면 20분을 초과한 공강을 찾아드려요.'}</div>`;
+      return `<article class="gap-row ${activeGapId===g.id?'selected':''}" data-gap-id="${esc(g.id)}"><div class="gap-main"><div class="gap-time"><strong><span class="day">${DAYS[g.weekday]}</span>${esc(g.start_time)}–${esc(g.end_time)}</strong><small>${g.minutes}분 · ${esc(g.previous.room || '?')} → ${esc(g.next.room || '?')}</small></div><select aria-label="${DAYS[g.weekday]} ${g.start_time} 공강 목적" data-gap-setting="task">${Object.entries(TASKS).map(([key,label])=>`<option value="${key}" ${v.task===key?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="primary" data-recommend="${i}" ${g.applicable===false?'disabled':''}>추천</button></div>${g.applicable===false?'<p class="small muted">앞뒤 수업·일정의 장소를 설정하세요.</p>':''}<details><summary>시간 여유 설정</summary><div class="gap-settings"><label>최소 활동 <input aria-label="최소 활동" type="number" min="1" max="480" step="1" data-gap-setting="min_activity" value="${v.min_activity}">분</label><label>수업 전 여유 <input aria-label="수업 전 여유" type="number" min="0" max="120" step="1" data-gap-setting="buffer" value="${v.buffer}">분</label></div></details></article>`;
+    }).join('') : `<div class="panel empty">${schedule?.pending?.length || schedule?.conflicts?.length ? '수업 시간·실습반을 확인하면 공강을 찾아드려요.' : state.timetable.course_ids.length || state.timetable.personal_events.length ? '20분을 초과한 공강이 없어요. 20분 이하의 빈 시간은 제외합니다.' : '강의나 개인 일정을 추가하면 20분을 초과한 공강을 찾아드려요.'}</div>`;
   }
   async function rebuild() {
     const token = ++scheduleGeneration;invalidate();schedule = null;renderSchedule();persist();
@@ -209,31 +254,52 @@
     finally {renderGaps();}
   }
   function routeSvg(plan) {
-    const lines = Object.values(plan.path_coordinates || {}).flat();const points = lines.flat();
-    if (!points.length) return '';
-    const xs = points.map(p=>p[1]), ys = points.map(p=>p[0]), mid = (Math.min(...ys)+Math.max(...ys))/2;
-    const aspect = Math.cos(mid*Math.PI/180), minX = Math.min(...xs)*aspect, maxX = Math.max(...xs)*aspect, minY = Math.min(...ys), maxY = Math.max(...ys);
-    const scale = Math.min(480/Math.max(maxX-minX,.0001),150/Math.max(maxY-minY,.0001));
-    const xy = p => [260+(p[1]*aspect-(maxX+minX)/2)*scale,95-(p[0]-(maxY+minY)/2)*scale];
-    const connectors = new Set((plan.route_sources || []).filter(e=>e.kind==='estimated_access_connector').map(e=>JSON.stringify(e.geometry)));
-    const polylines = Object.entries(plan.path_coordinates || {}).map(([side,parts])=>parts.map(line=>`<polyline points="${line.map(p=>xy(p).join(',')).join(' ')}" fill="none" stroke="${side==='inbound'?'#167365':'#b17a3d'}" stroke-width="3" stroke-linejoin="round" ${connectors.has(JSON.stringify(line))?'stroke-dasharray="5 4"':''}/>`).join('')).join('');
-    const ends = [plan.path_coordinates.inbound?.[0]?.[0],plan.path_coordinates.inbound?.at(-1)?.at(-1),plan.path_coordinates.outbound?.at(-1)?.at(-1)];
-    return `<svg class="route-svg" viewBox="0 0 520 190" role="img" aria-label="앞 수업에서 추천 건물을 거쳐 다음 수업까지의 추정 동선">${polylines}${ends.filter(Boolean).map((p,i)=>{const [x,y]=xy(p);return `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#167365" stroke-width="2"/><text x="${x>450?x-8:x+8}" y="${y-8}" text-anchor="${x>450?'end':'start'}" font-size="11" fill="#223b36">${['앞 수업','추천 장소','다음 수업'][i]}</text>`;}).join('')}</svg><p class="small">초록: 가는 길 · 갈색: 돌아오는 길 · 점선: 건물 접근 추정</p>`;
+    if(!mapData)return '<p>캠퍼스 지도 자료를 불러오지 못했어요.</p>';
+    const W=760,H=390,aspect=Math.cos(37.46*Math.PI/180),geo=new Map(mapData.places.map(p=>[p.id,p]));
+    const markerIds=[mapResolution?.start?.place_id,plan.anchor_place_id||plan.place_id,mapResolution?.end?.place_id];
+    const markers=markerIds.map((id,i)=>{const p=geo.get(id);return p?{point:[p.lat,p.lng],label:['출발','추천: '+plan.place,'도착'][i]}:null;}).filter(Boolean);
+    let points=Object.values(plan.path_coordinates||{}).flat().flat().concat(markers.map(m=>m.point));
+    if(mapExtent==='campus')points=mapData.places.map(p=>[p.lat,p.lng]);
+    if(!points.length)return '<p>이 경로의 지도 좌표가 없어요.</p>';
+    const xs=points.map(p=>p[1]*aspect),ys=points.map(p=>p[0]),padding=mapExtent==='campus'?.0003:.00065;
+    const x0=Math.min(...xs)-padding,x1=Math.max(...xs)+padding,y0=Math.min(...ys)-padding,y1=Math.max(...ys)+padding;
+    const scale=Math.min((W-35)/(x1-x0),(H-35)/(y1-y0));
+    const xy=p=>[W/2+(p[1]*aspect-(x0+x1)/2)*scale,H/2-(p[0]-(y0+y1)/2)*scale];
+    const visible=ps=>ps.length&&Math.max(...ps.map(p=>p[1]*aspect))>=x0&&Math.min(...ps.map(p=>p[1]*aspect))<=x1&&Math.max(...ps.map(p=>p[0]))>=y0&&Math.min(...ps.map(p=>p[0]))<=y1;
+    const coords=ps=>ps.map(p=>xy(p).join(',')).join(' ');
+    const terrain=(mapData.paths||[]).filter(p=>p.kind==='green'&&visible(p.geometry)).map(p=>`<polygon points="${coords(p.geometry)}" fill="#e7eedc"/>`).join('');
+    const roads=(mapData.paths||[]).filter(p=>p.kind!=='green'&&visible(p.geometry)).map(p=>`<polyline class="route-map-road" points="${coords(p.geometry)}" fill="none" stroke="${p.kind==='road'?'#d0d9d5':'#d6c19d'}" stroke-width="${p.kind==='road'?2.3:1.1}"/>`).join('');
+    const buildings=(mapData.buildings||[]).map(p=>{
+      const geometry=p.geometry,rings=geometry.type==='Polygon'?geometry.coordinates:geometry.type==='MultiPolygon'?geometry.coordinates.flat():[];
+      const converted=rings.map(r=>r.map(([lng,lat])=>[lat,lng]));if(!visible(converted.flat()))return '';
+      const d=converted.map(r=>'M'+r.map(point=>xy(point).join(',')).join(' L')+'Z').join(' ');
+      return `<path class="route-map-building" d="${d}" fill="#c5d5cd" stroke="#96afa2" stroke-width=".7" fill-rule="evenodd"><title>${esc(p.name)}</title></path>`;
+    }).join('');
+    const connectors=new Set((plan.route_sources||[]).filter(e=>e.kind==='estimated_access_connector').map(e=>JSON.stringify(e.geometry)));
+    const routes=Object.entries(plan.path_coordinates||{}).map(([side,parts])=>parts.map(line=>`<polyline class="route-direction" points="${coords(line)}" fill="none" stroke="${side==='inbound'?'#087969':'#b8792d'}" stroke-width="3.5" stroke-linejoin="round" ${connectors.has(JSON.stringify(line))?'stroke-dasharray="6 4"':''}/>`).join('')).join('');
+    const labels=mapExtent==='route'?mapData.places.filter(p=>p.building_number&&visible([[p.lat,p.lng]])&&!markerIds.includes(p.id)).map(p=>{const [x,y]=xy([p.lat,p.lng]);return `<text x="${x}" y="${y}" text-anchor="middle" font-size="8" fill="#687e72">${esc(p.building_number)}</text>`;}).join(''):'';
+    return `<svg class="route-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="실제 캠퍼스 건물 윤곽·도로·녹지 위의 추천 이동 경로"><defs><clipPath id="campusMapClip"><rect width="${W}" height="${H}" rx="10"/></clipPath></defs><g clip-path="url(#campusMapClip)">${terrain}${roads}${buildings}${labels}${routes}${markers.map(({point,label})=>{const [x,y]=xy(point);return `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#087969" stroke-width="2"/><text x="${x>W-150?x-9:x+9}" y="${y-8}" text-anchor="${x>W-150?'end':'start'}" font-size="11" font-weight="600" fill="#234c40" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(label)}</text>`;}).join('')}</g><text x="12" y="20" fill="#597265" font-size="11">N ↑</text></svg><p class="small">초록: 가는 길 · 갈색: 돌아오는 길 · 점선: 건물 접근 추정<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL 1.0</a> · 실제 건물·도로 형상, 이동시간은 추정</p>`;
   }
   function renderResult(g,data) {
     const plans = data.ranked_plans || [], best = plans[0];
+    mapPlan=best;mapResolution=data.resolution;mapExtent='route';
     const title = `<div class="section-title"><div><h2>${DAYS[g.weekday]} ${esc(g.start_time)} 공강 추천</h2><p>${esc(TASKS[data.request.task])} · 직접 고른 ${state.selected.length}곳 비교</p></div><button type="button" id="adjustSelection" class="text-button">장소·기준 바꾸기 →</button></div>`;
     if (!best) {
       $('recommendations').innerHTML = title + `<div class="panel empty">${data.missing_bindings?.length?'앞뒤 강의실의 건물 위치를 확인해주세요.':'선택한 건물 중 시간 안에 이용할 수 있는 곳이 없어요.'}<p class="small">다른 건물을 고르거나 최소 활동시간을 줄여보세요.</p>${(data.rejected || []).map(r=>`<p class="small">${esc(r.place)} · ${esc(r.reason)}</p>`).join('')}</div>`;
     } else {
-      $('recommendations').innerHTML = title + `<article class="best-result"><div><p class="eyebrow">가장 잘 맞는 곳</p><h3>${esc(best.place)}</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>머무를 시간</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><p class="result-context">${esc(g.previous.room)} → ${esc(best.place)} → ${esc(g.next.room)} · 다음 수업 ${esc(g.end_time)}, 준비 여유 ${data.request.buffer}분 확보</p>${plans.length>1?`<div class="alternatives"><table><thead><tr><th>다른 선택지</th><th>총 이동</th><th>활동</th><th>내 기준 점수</th></tr></thead><tbody>${plans.slice(1).map(p=>`<tr><td>${esc(p.place)}</td><td>${num(p.travel_minutes)}분</td><td>${num(p.activity_minutes)}분</td><td>${num(p.score)}</td></tr>`).join('')}</tbody></table></div>`:''}<details class="result-details"><summary>추천 근거·동선 보기</summary><p>각 기준 점수 × 내가 정한 중요도를 합산했습니다. 이동 점수는 이동에 쓰지 않는 공강의 비율이에요.</p><div class="score-breakdown">${Object.entries(CRITERIA).map(([k,label])=>`<span>${label} ${num((best.ranking_components?.[k]||0)*100)} × ${Math.round((data.ranking_weights?.[k]||0)*100)}%</span>`).join('')}</div><p>내가 입력한 평가 ${best.user_rated_fields?.length || 0}개 적용 · 빈 평가는 시설 종류 기본값 · 실시간 좌석·소음 정보는 아닙니다.</p>${routeSvg(best)}${best.location_status?'<p>문서에 기재된 장소로 현재 위치·배정 여부는 미검증입니다.</p>':''}</details>`;
+      $('recommendations').innerHTML = title + `<article class="best-result"><div><p class="eyebrow">가장 잘 맞는 곳</p><h3>${esc(best.place)}</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>머무를 시간</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><p class="result-context">${esc(g.previous.room)} → ${esc(best.place)} → ${esc(g.next.room)} · 다음 수업 ${esc(g.end_time)}, 준비 여유 ${data.request.buffer}분 확보</p>${plans.length>1?`<div class="alternatives"><table><thead><tr><th>다른 선택지</th><th>총 이동</th><th>활동</th><th>내 기준 점수</th></tr></thead><tbody>${plans.slice(1).map(p=>`<tr><td>${esc(p.place)}</td><td>${num(p.travel_minutes)}분</td><td>${num(p.activity_minutes)}분</td><td>${num(p.score)}</td></tr>`).join('')}</tbody></table></div>`:''}<details class="result-details"><summary>추천 근거·동선 보기</summary><p>각 기준 점수 × 내가 정한 중요도를 합산했습니다. 이동 점수는 이동에 쓰지 않는 공강의 비율이에요.</p><div class="score-breakdown">${Object.entries(CRITERIA).map(([k,label])=>`<span>${label} ${num((best.ranking_components?.[k]||0)*100)} × ${Math.round((data.ranking_weights?.[k]||0)*100)}%</span>`).join('')}</div><p>내가 입력한 평가 ${best.user_rated_fields?.length || 0}개 적용 · 빈 평가는 시설 종류 기본값 · 실시간 좌석·소음 정보는 아닙니다.</p><div class="map-controls"><button type="button" class="secondary" data-map-extent="route" aria-pressed="true">동선 크게 보기</button><button type="button" class="text-button" data-map-extent="campus" aria-pressed="false">캠퍼스 전체</button></div><div id="routeMap">${routeSvg(best)}</div>${best.location_status?'<p>문서에 기재된 장소로 현재 위치·배정 여부는 미검증입니다.</p>':''}</details>`;
     }
     $('recommendations').hidden = false;$('adjustSelection').addEventListener('click',()=>tab('places'));
   }
+  $('recommendations').addEventListener('click',e=>{
+    const button=e.target.closest('[data-map-extent]');if(!button||!mapPlan)return;mapExtent=button.dataset.mapExtent;
+    $('routeMap').innerHTML=routeSvg(mapPlan);document.querySelectorAll('[data-map-extent]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapExtent===mapExtent)));
+  });
   $('scheduleTab').addEventListener('click',()=>tab('schedule'));
   $('placesTab').addEventListener('click',()=>tab('places'));
   $('editPlaces').addEventListener('click',()=>{tab('places');$('buildingQuery').focus();});
   $('weekSchedule').addEventListener('click',e=>{
+    const event=e.target.closest('[data-week-event]');if(event){editEvent(state.timetable.personal_events.find(e=>e.id===event.dataset.weekEvent));return;}
     const course=e.target.closest('[data-week-course]');
     if(course){const editor=[...$('myCourses').querySelectorAll('[data-course-editor]')].find(el=>el.dataset.courseEditor===course.dataset.weekCourse);if(editor){editor.open=true;editor.scrollIntoView({behavior:'smooth',block:'center'});editor.querySelector('summary').focus();}return;}
     const button=e.target.closest('[data-week-gap]');if(!button)return;
@@ -308,11 +374,12 @@
   });
   $('clearSettings').addEventListener('click',()=>{if(!confirm('시간표와 장소·평가 설정을 모두 초기화할까요?'))return;state=defaults();activeGapId=null;notice();$('courseQuery').value='';$('courseSearchArea').hidden=true;searchGeneration++;renderBuildings();renderRatings();renderWeights();rebuild();});
   async function init() {
-    renderCourses();renderWeek();renderGaps();renderRatings();renderWeights();
+    renderCourses();renderPersonalEvents();renderWeek();renderGaps();renderRatings();renderWeights();
     const loadingMessage='웹 실행 자료를 불러오는 중이에요. 처음 접속할 때는 잠시 걸릴 수 있어요.';
     if(window.GapPagesClient)notice(loadingMessage);
     try {
-      const data=await api('/api/campus/candidates');
+      const [data,geo]=await Promise.all([api('/api/campus/candidates'),api('/api/campus/map')]);
+      mapData=geo;renderEventPlaces();
       buildings=data.records.filter(p=>p.scope!=='named_space' && p.location_known!==false && Number.isFinite(p.lat) && Number.isFinite(p.lng));
       buildings.sort((a,b)=>(a.category==='library'?0:1)-(b.category==='library'?0:1)||a.name.localeCompare(b.name,'ko'));
       const oldCount=state.selected.length;state.selected=state.selected.filter(id=>buildings.some(p=>p.id===id));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#167365"><title>공강을 잡아라 · 내 시간표, 내 장소</title>
-<link rel="stylesheet" href="/simple.css"><script defer src="/simple.js"></script>
+<link rel="stylesheet" href="/simple.css"><script src="/purposes.js"></script><script defer src="/simple.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -18,6 +18,7 @@
         <label class="sr-only" for="courseQuery">강의 검색</label><input type="search" id="courseQuery" placeholder="강의명 · 교수 · 과목번호 검색" autocomplete="off" maxlength="120">
         <div id="courseSearchArea" hidden><p id="searchCount" class="small muted" role="status"></p><div id="courseResults" class="search-results"></div><div class="pager"><button type="button" id="prevPage" class="text-button">이전</button><span id="searchPage" class="small"></span><button type="button" id="nextPage" class="text-button">다음</button></div></div>
         <div id="myCourses" class="my-courses"></div><div id="scheduleWarnings" role="status"></div>
+        <section class="personal-section" aria-label="개인 일정"><div class="section-title"><h2>개인 일정</h2><span id="personalCount" class="small muted">0개</span></div><div class="event-presets"><button type="button" class="secondary" data-event-preset="lunch">+ 점심</button><button type="button" class="secondary" data-event-preset="dinner">+ 저녁</button><button type="button" class="text-button" data-event-preset="personal">+ 직접 추가</button></div><div id="personalEvents"></div><details id="eventEditor"><summary>일정 입력·수정</summary><form id="eventForm"><input id="eventId" type="hidden"><input id="eventKind" type="hidden" value="personal"><label>일정 이름<input id="eventTitle" required maxlength="80" placeholder="점심, 운동, 약속 등"></label><fieldset id="eventDays"><legend>반복 요일</legend></fieldset><div class="field-pair"><label>시작<input id="eventStart" type="time" value="12:00" required></label><label>종료<input id="eventEnd" type="time" value="13:00" required></label></div><label>장소<select id="eventPlace"><option value="">아직 정하지 않음</option></select></label><p class="small muted">장소가 미정이어도 이 시간은 비워두지 않아요. 장소를 고르면 전후 이동도 계산해요.</p><button type="submit" class="primary">일정 저장</button><button type="button" id="cancelEvent" class="text-button">취소</button></form></details></section>
       </section>
       <div class="schedule-board">
         <section class="panel timetable-panel" aria-label="주간 시간표"><div class="section-title"><h2>나의 시간표</h2><span id="scheduleCredits" class="small muted">2026 · 2학기</span></div><div id="weekSchedule" class="week-viewport"></div><p class="grid-caption">수업을 누르면 수정 · 공강을 누르면 목적 선택 · 20분 초과 공강만 표시</p></section>
