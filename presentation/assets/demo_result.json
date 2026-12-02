@@ -1,0 +1,108 @@
+{
+  "source_commit": "c2c5160",
+  "input": {
+    "mode": "automatic",
+    "start": "25동 101호",
+    "end": "24동 207호",
+    "start_meeting": {
+      "weekday": 0,
+      "start": "10:00",
+      "end": "10:50",
+      "room": "25-101",
+      "node_label": "25동 101호",
+      "raw_room": "25-101(무선랜제공)",
+      "campus": "기본 표기",
+      "location_known": true,
+      "format": "이론",
+      "slot_index": 0,
+      "choice_group": null,
+      "choice_option": null,
+      "course_id": "2026-2-F31.105-001",
+      "meeting_index": 0,
+      "title": "수학 2",
+      "subtitle": "",
+      "section": "001",
+      "code": "F31.105",
+      "source_url": "https://sugang.snu.ac.kr/"
+    },
+    "end_meeting": {
+      "weekday": 0,
+      "start": "12:30",
+      "end": "13:45",
+      "room": "24-207",
+      "node_label": "24동 207호",
+      "raw_room": "24-207(무선랜제공)",
+      "campus": "기본 표기",
+      "location_known": true,
+      "format": "이론",
+      "slot_index": 0,
+      "choice_group": null,
+      "choice_option": null,
+      "course_id": "2026-2-F31.110-002",
+      "meeting_index": 0,
+      "title": "미적분학 2",
+      "subtitle": "",
+      "section": "002",
+      "code": "F31.110",
+      "source_url": "https://sugang.snu.ac.kr/"
+    },
+    "weekday": 0,
+    "start_time": "10:50",
+    "end_time": "12:30",
+    "task": "study",
+    "buffer": 5,
+    "min_activity": 10,
+    "place_ids": [
+      "snapshot:osm-way-148286730",
+      "snapshot:osm-way-167665986",
+      "snapshot:osm-way-329398175"
+    ],
+    "ranking_weights": {
+      "quiet": 1,
+      "uncrowded": 0,
+      "facility": 5,
+      "preference": 0,
+      "travel": 2
+    },
+    "segments": [
+      {
+        "minutes": 40,
+        "task": "meal"
+      },
+      {
+        "minutes": 60,
+        "task": "study"
+      }
+    ]
+  },
+  "result": {
+    "place": "자하연식당 → 중앙도서관",
+    "score": 90.2227210974813,
+    "travel_minutes": 19.403659829571048,
+    "activity_minutes": 75.59634017042895,
+    "arrival_next": 745
+  },
+  "segments": [
+    {
+      "task": "meal",
+      "place": "자하연식당",
+      "minutes": 40,
+      "activity_start": 658.3513498470381,
+      "activity_end": 690,
+      "activity_minutes": 31.648650152961896,
+      "inbound_minutes": 8.351349847038104,
+      "outbound_minutes": 0
+    },
+    {
+      "task": "study",
+      "place": "중앙도서관",
+      "minutes": 60,
+      "activity_start": 695.1018673355243,
+      "activity_end": 739.0495573529913,
+      "activity_minutes": 43.94769001746705,
+      "inbound_minutes": 5.101867335524249,
+      "outbound_minutes": 5.950442647008694
+    }
+  ],
+  "note": "실제 강좌·저장 지도에 시연용 선호도/시간 배분을 적용한 모델 추정 결과. 사용자 실측 기록이 아님."
+}

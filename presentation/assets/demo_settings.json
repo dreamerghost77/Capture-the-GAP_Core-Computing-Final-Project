@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "timetable": {
+    "course_ids": [
+      "2026-2-F31.105-001",
+      "2026-2-F31.110-002",
+      "2026-2-M1419.001800-001"
+    ],
+    "session_choices": {},
+    "overrides": {},
+    "personal_events": []
+  },
+  "selected": [
+    "snapshot:osm-way-148286730",
+    "snapshot:osm-way-167665986",
+    "snapshot:osm-way-329398175"
+  ],
+  "ratings": {},
+  "weights": {
+    "quiet": 1,
+    "uncrowded": 0,
+    "facility": 5,
+    "preference": 0,
+    "travel": 2
+  },
+  "gaps": {
+    "0:2026-2-F31.105-001:0:2026-2-F31.110-002:0": {
+      "task": "study",
+      "buffer": 5,
+      "min_activity": 10,
+      "segments": [
+        {
+          "minutes": 40,
+          "task": "meal"
+        },
+        {
+          "minutes": 60,
+          "task": "study"
+        }
+      ]
+    }
+  }
+}

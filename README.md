@@ -2,6 +2,10 @@
 
 시간표의 공강마다 **직접 고른 건물**을 내 평가와 중요도로 비교합니다. 기본 메뉴는 **내 시간표 / 건물 설정** 두 개입니다.
 
+## 프로젝트 발표
+
+약 6분 분량의 [PowerPoint·PDF·발표 대본](presentation/README.md)을 제공합니다. 문제 정의, 자료구조·알고리즘 선택, 실제 실행 결과와 한계를 다룹니다.
+
 ## 설치 없이 웹에서 실행
 
 [GitHub Pages 웹 실행](https://dreamerghost77.github.io/Capture-the-GAP_Core-Computing-Final-Project/)
