@@ -59,6 +59,21 @@ class SegmentTests(unittest.TestCase):
         self.assertFalse(r['ranked_plans']);self.assertEqual(r['failed_segment'],0)
         self.assertIn('최소',r['segment_issue'])
 
+    def test_duration_inputs_match_legacy_boundaries(self):
+        old=self.recommend()['ranked_plans'][0]
+        q=dict(self.q,segments=[{'minutes':10,'task':'study'},{'minutes':20,'task':'rest'}])
+        new=self.recommend(q)['ranked_plans'][0]
+        self.assertEqual(old,new)
+        self.assertEqual([s['minutes'] for s in new['segments']],[10,20])
+
+    def test_invalid_duration_totals_and_values_are_rejected(self):
+        for minutes in ([0,30],[-1,31],[True,29],[1.5,28.5],[10,19],[10,21],[10,'20'],[10,None]):
+            with self.subTest(minutes=minutes),self.assertRaises(ValueError):
+                self.recommend(dict(self.q,segments=[{'minutes':m,'task':'study'} for m in minutes]))
+        for segments in ([{'minutes':10,'task':'study'},{'end_time':'12:30','task':'rest'}],
+                         [{'minutes':10,'end_time':'12:10','task':'study'},{'minutes':20,'task':'rest'}]):
+            with self.assertRaises(ValueError):self.recommend(dict(self.q,segments=segments))
+
     def test_invalid_boundaries_purposes_and_counts_are_rejected(self):
         for raw in ([],None,[{'end_time':'12:30','task':'study'}],
                     [{'end_time':'12:00','task':'study'},{'end_time':'12:30','task':'rest'}],

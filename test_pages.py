@@ -139,7 +139,7 @@ class PagesTests(unittest.TestCase):
            'start_time':'10:50','end_time':'12:30','task':'study','min_activity':5,'buffer':5,
            'place_ids':ids,'ranking_weights':{'quiet':3,'uncrowded':2,'facility':3,'preference':2,'travel':2},
            'segments':[{'end_time':'11:10','task':'meal'},{'end_time':'11:40','task':'reading'},{'end_time':'12:30','task':'group'}]}
-        payloads=[q,dict(q,ranking_weights=dict.fromkeys(q['ranking_weights'],1)),
+        payloads=[q,dict(q,segments=[{'minutes':20,'task':'meal'},{'minutes':30,'task':'reading'},{'minutes':50,'task':'group'}]),dict(q,ranking_weights=dict.fromkeys(q['ranking_weights'],1)),
                   dict(q,segments=[{'end_time':'10:51','task':'meal'},{'end_time':'12:30','task':'study'}])]
         results=self.run_requests([{'url':'/api/campus/recommend','data':p} for p in payloads])
         for payload,result in zip(payloads,results):
@@ -158,7 +158,7 @@ class PagesTests(unittest.TestCase):
                     self.assertAlmostEqual(a[key],b[key],places=7)
             self.assertTrue(actual['path_coordinates']['inbound'])
             self.assertTrue(actual['path_coordinates']['outbound'])
-        for segments in ([],None,[{'end_time':'11:40','task':'study'},{'end_time':'12:30','task':'unknown'}],
+        for segments in ([],None,[{'minutes':20,'task':'study'},{'minutes':79,'task':'rest'}],[{'minutes':True,'task':'study'},{'minutes':99,'task':'rest'}],[{'minutes':0,'task':'study'},{'minutes':100,'task':'rest'}],[{'end_time':'11:40','task':'study'},{'end_time':'12:30','task':'unknown'}],
                          [{'end_time':'10:50','task':'study'},{'end_time':'12:30','task':'rest'}]):
             self.assertIn('error',self.run_requests([{'url':'/api/campus/recommend','data':dict(q,segments=segments)}])[0])
 

@@ -56,8 +56,8 @@
       if (id.length <= 500 && Object.hasOwn(TASKS,g?.task) && finite(g.min_activity,1,480) && finite(g.buffer,0,120)) {
         out.gaps[id] = {task:g.task,min_activity:g.min_activity,buffer:g.buffer};
         if(g.segments!==undefined){
-          if(!Array.isArray(g.segments)||g.segments.length<2||g.segments.length>8||g.segments.some(s=>!s||!Object.hasOwn(TASKS,s.task)||!validClock(s.end_time)))throw Error('공강 분할 설정을 확인하세요.');
-          out.gaps[id].segments=g.segments.map(s=>({end_time:s.end_time,task:s.task}));
+          if(!Array.isArray(g.segments)||g.segments.length<2||g.segments.length>8||g.segments.some(s=>!s||!Object.hasOwn(TASKS,s.task)||(Object.hasOwn(s,'minutes')?(!Number.isInteger(s.minutes)||!finite(s.minutes,1,1440)):!validClock(s.end_time))))throw Error('공강 분할 설정을 확인하세요.');
+          out.gaps[id].segments=g.segments.map(s=>Object.hasOwn(s,'minutes')?{minutes:s.minutes,task:s.task}:{end_time:s.end_time,task:s.task});
         }
       }
     }
@@ -94,7 +94,14 @@
   window.addEventListener('popstate',()=>tab(isSettingsPage()?'places':'schedule',false));
   tab(isSettingsPage()?'places':'schedule',false);
   function invalidate() {generation++;$('recommendations').hidden = true;$('recommendations').replaceChildren();}
-  const goal = g => state.gaps[g.id] || {task:'study',min_activity:20,buffer:5};
+  const goal = g => {
+    const v=state.gaps[g.id] || {task:'study',min_activity:20,buffer:5};
+    if(v.segments?.some(s=>!Object.hasOwn(s,'minutes'))){
+      let previous=minuteOf(g.start_time);
+      v.segments=v.segments.map(s=>{const end=minuteOf(s.end_time),duration=end-previous;previous=end;return {minutes:duration,task:s.task};});
+    }
+    return v;
+  };
   const display = p => p.building_number ? `${p.building_number}동 · ${p.name}` : p.name;
   const meetingText = m => `${DAYS[m.weekday]} ${m.start}–${m.end} ${m.room || m.node_label || '강의실 미정'}`;
   function renderCourses() {
@@ -180,17 +187,16 @@
     }
     $('weekSchedule').innerHTML=html+'</div>';
   }
-  const clockText = value => `${String(Math.floor(value/60)).padStart(2,'0')}:${String(value%60).padStart(2,'0')}`;
   function segmentIssue(g,v) {
     if(!v.segments)return '';
-    let previous=minuteOf(g.start_time);
-    for(const s of v.segments){const end=minuteOf(s.end_time);if(!Object.hasOwn(TASKS,s.task)||!Number.isFinite(end)||end<=previous||end>minuteOf(g.end_time))return '분할 시각을 공강 안에서 앞 구간보다 늦게 설정하세요.';previous=end;}
-    return previous===minuteOf(g.end_time)?'':'마지막 구간은 공강 종료 시각에 맞추세요. 공강 시간이 바뀌었다면 분할을 다시 설정하세요.';
+    if(v.segments.some(s=>!Object.hasOwn(TASKS,s.task)||!Number.isInteger(s.minutes)||s.minutes<1||s.minutes>1440))return '각 목적의 시간은 1~1440분 정수로 입력하세요.';
+    const sum=v.segments.reduce((a,s)=>a+s.minutes,0),difference=g.minutes-sum;
+    return difference>0?`${difference}분 남았습니다. 각 목적에 사용할 시간을 더 배분하세요.`:difference<0?`${-difference}분 초과했습니다. 시간을 줄여주세요.`:'';
   }
   function segmentEditor(g,v) {
     if(!v.segments)return '<button type="button" class="text-button split-toggle" data-split-gap>+ 여러 목적으로 나누기</button>';
-    const issue=segmentIssue(g,v);
-    return `<div class="segment-editor"><div class="section-title"><strong>시간별 목적</strong><button type="button" class="text-button" data-unsplit-gap>분할 해제</button></div>${v.segments.map((s,index)=>`<div class="segment-row" data-segment="${index}"><span>${esc(index?v.segments[index-1].end_time:g.start_time)} →</span><label><span class="sr-only">${index+1}구간 종료</span><input type="${index===v.segments.length-1?'text':'time'}" data-segment-end value="${esc(s.end_time)}" required ${index===v.segments.length-1?'readonly':''}></label><select data-segment-task aria-label="${index+1}구간 목적">${Object.entries(TASKS).map(([key,label])=>`<option value="${key}" ${s.task===key?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="remove" data-remove-segment="${index}" aria-label="${index+1}구간 삭제">×</button></div>`).join('')}<button type="button" class="text-button" data-add-segment ${v.segments.length>=8?'disabled':''}>+ 구간 추가</button><p class="small muted">종료 시각을 직접 정하세요. 각 구간 안에 다음 장소로의 이동과 최소 활동시간을 포함하고, 마지막 구간은 수업 전 여유도 확보합니다.</p>${issue?`<p class="segment-error" role="status">${esc(issue)}</p>`:''}</div>`;
+    const issue=segmentIssue(g,v),sum=v.segments.reduce((a,s)=>a+s.minutes,0);
+    return `<div class="segment-editor"><div class="section-title"><strong>목적별 사용 시간</strong><button type="button" class="text-button" data-unsplit-gap>분할 해제</button></div>${v.segments.map((s,index)=>`<div class="segment-row" data-segment="${index}"><span>${index+1}</span><label class="segment-duration"><span class="sr-only">${index+1}목적 사용 시간</span><input type="number" min="1" max="1440" step="1" data-segment-minutes value="${esc(s.minutes)}" required><span>분</span></label><select data-segment-task aria-label="${index+1}구간 목적">${Object.entries(TASKS).map(([key,label])=>`<option value="${key}" ${s.task===key?'selected':''}>${label}</option>`).join('')}</select><button type="button" class="remove" data-remove-segment="${index}" aria-label="${index+1}구간 삭제">×</button></div>`).join('')}<p class="segment-total small" role="status">총 ${sum}분 / 공강 ${g.minutes}분${sum===g.minutes?' · 배분 완료':''}</p><button type="button" class="text-button" data-add-segment ${v.segments.length>=8?'disabled':''}>+ 구간 추가</button>${sum<g.minutes?'<button type="button" class="text-button" data-fill-segment>남은 시간 마지막 목적에 넣기</button>':''}<p class="small muted">각 목적에 몇 분을 쓸지 입력하세요. 이 시간에 장소 간 이동을 포함하고, 마지막 목적은 강의실 복귀와 수업 전 여유도 확보합니다.</p>${issue?`<p class="segment-error" role="status">${esc(issue)}</p>`:''}</div>`;
   }
   function renderGaps() {
     const gaps = schedule?.gaps || [];
@@ -206,7 +212,7 @@
       const data = await api('/api/timetable',state.timetable);
       if (token !== scheduleGeneration) return;
       schedule = data;for (const c of data.selected_courses) courses.set(c.id,c);
-      renderSchedule();
+      renderSchedule();persist();
     } catch (e) {if (token === scheduleGeneration) notice(e.message,true);}
   }
   async function search(page=1) {
@@ -307,7 +313,7 @@
     if (!best) {
       $('recommendations').innerHTML = title + `<div class="panel empty">${esc(data.segment_issue||(data.missing_bindings?.length?'앞뒤 강의실의 건물 위치를 확인해주세요.':'선택한 건물 중 시간 안에 이용할 수 있는 곳이 없어요.'))}<p class="small">다른 건물을 고르거나 최소 활동시간을 줄여보세요.</p>${(data.rejected || []).map(r=>`<p class="small">${esc(r.place)} · ${esc(r.reason)}</p>`).join('')}</div>`;
     } else if(best.segments) {
-      $('recommendations').innerHTML=title+`<article class="best-result"><div><p class="eyebrow">전체 구간을 함께 비교한 동선</p><h3>${best.segments.length}가지 목적의 공강</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>총 활동</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><ol class="segment-results">${best.segments.map((s,i)=>`<li><div><strong>${i+1}. ${esc(TASKS[s.task])}</strong><span>${esc(s.start_time)}–${esc(s.end_time)}</span></div><h3>${esc(s.place)}</h3><p>활동 ${time(s.activity_start)}–${time(s.activity_end)} · ${num(s.activity_minutes)}분<br>이 구간으로 이동 ${num(s.inbound_minutes)}분${s.outbound_minutes?` · 다음 강의실로 ${num(s.outbound_minutes)}분`:''}</p></li>`).join('')}</ol><details class="result-details"><summary>추천 근거·동선 보기</summary><p>사용자가 정한 시간 경계마다 이동 후 최소 활동시간을 확보하는 전체 경로 중, 구간별 점수의 시간 가중평균이 가장 높은 조합입니다. 같은 장소에 머무르면 구간 간 이동은 0분입니다. 마지막 구간에만 강의실 복귀와 수업 전 여유 ${data.request.buffer}분을 적용합니다.</p><p>평가·중요도는 공통 건물 설정을 사용합니다. 빈 평가는 목적별 시설 기본값이며 이동시간은 추정입니다.</p><div class="map-controls"><button type="button" class="secondary" data-map-extent="route" aria-pressed="true">동선 크게 보기</button><button type="button" class="text-button" data-map-extent="campus" aria-pressed="false">캠퍼스 전체</button></div><div id="routeMap">${routeSvg(best)}</div></details>`;
+      $('recommendations').innerHTML=title+`<article class="best-result"><div><p class="eyebrow">전체 구간을 함께 비교한 동선</p><h3>${best.segments.length}가지 목적의 공강</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>총 활동</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><ol class="segment-results">${best.segments.map((s,i)=>`<li><div><strong>${i+1}. ${esc(TASKS[s.task])}</strong><span>${esc(s.start_time)}–${esc(s.end_time)}</span></div><h3>${esc(s.place)}</h3><p>활동 ${time(s.activity_start)}–${time(s.activity_end)} · ${num(s.activity_minutes)}분<br>이 구간으로 이동 ${num(s.inbound_minutes)}분${s.outbound_minutes?` · 다음 강의실로 ${num(s.outbound_minutes)}분`:''}</p></li>`).join('')}</ol><details class="result-details"><summary>추천 근거·동선 보기</summary><p>사용자가 배분한 목적별 시간 안에 이동 후 최소 활동시간을 확보하는 전체 경로 중, 구간별 점수의 시간 가중평균이 가장 높은 조합입니다. 같은 장소에 머무르면 구간 간 이동은 0분입니다. 마지막 구간에만 강의실 복귀와 수업 전 여유 ${data.request.buffer}분을 적용합니다.</p><p>평가·중요도는 공통 건물 설정을 사용합니다. 빈 평가는 목적별 시설 기본값이며 이동시간은 추정입니다.</p><div class="map-controls"><button type="button" class="secondary" data-map-extent="route" aria-pressed="true">동선 크게 보기</button><button type="button" class="text-button" data-map-extent="campus" aria-pressed="false">캠퍼스 전체</button></div><div id="routeMap">${routeSvg(best)}</div></details>`;
     } else {
       $('recommendations').innerHTML = title + `<article class="best-result"><div><p class="eyebrow">가장 잘 맞는 곳</p><h3>${esc(best.place)}</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>머무를 시간</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><p class="result-context">${esc(g.previous.room)} → ${esc(best.place)} → ${esc(g.next.room)} · 다음 수업 ${esc(g.end_time)}, 준비 여유 ${data.request.buffer}분 확보</p>${plans.length>1?`<div class="alternatives"><table><thead><tr><th>다른 선택지</th><th>총 이동</th><th>활동</th><th>내 기준 점수</th></tr></thead><tbody>${plans.slice(1).map(p=>`<tr><td>${esc(p.place)}</td><td>${num(p.travel_minutes)}분</td><td>${num(p.activity_minutes)}분</td><td>${num(p.score)}</td></tr>`).join('')}</tbody></table></div>`:''}<details class="result-details"><summary>추천 근거·동선 보기</summary><p>각 기준 점수 × 내가 정한 중요도를 합산했습니다. 이동 점수는 이동에 쓰지 않는 공강의 비율이에요.</p><div class="score-breakdown">${Object.entries(CRITERIA).map(([k,label])=>`<span>${label} ${num((best.ranking_components?.[k]||0)*100)} × ${Math.round((data.ranking_weights?.[k]||0)*100)}%</span>`).join('')}</div><p>내가 입력한 평가 ${best.user_rated_fields?.length || 0}개 적용 · 빈 평가는 시설 종류 기본값 · 실시간 좌석·소음 정보는 아닙니다.</p><div class="map-controls"><button type="button" class="secondary" data-map-extent="route" aria-pressed="true">동선 크게 보기</button><button type="button" class="text-button" data-map-extent="campus" aria-pressed="false">캠퍼스 전체</button></div><div id="routeMap">${routeSvg(best)}</div>${best.location_status?'<p>문서에 기재된 장소로 현재 위치·배정 여부는 미검증입니다.</p>':''}</details>`;
     }
@@ -357,29 +363,30 @@
   $('myCourses').addEventListener('change',e=>{if(e.target.dataset.session){state.timetable.session_choices[e.target.dataset.session]=e.target.value;rebuild();}});
   $('gaps').addEventListener('click',e=>{
     const b=e.target.closest('[data-recommend]');if(b){recommend(schedule?.gaps[Number(b.dataset.recommend)]);return;}
-    const button=e.target.closest('[data-split-gap],[data-unsplit-gap],[data-add-segment],[data-remove-segment]');if(!button)return;
+    const button=e.target.closest('[data-split-gap],[data-unsplit-gap],[data-add-segment],[data-remove-segment],[data-fill-segment]');if(!button)return;
     const g=schedule?.gaps.find(g=>g.id===button.closest('[data-gap-id]').dataset.gapId);if(!g)return;
     const v=structuredClone(goal(g));
     if(button.hasAttribute('data-unsplit-gap'))delete v.segments;
+    else if(button.hasAttribute('data-fill-segment'))v.segments.at(-1).minutes+=g.minutes-v.segments.reduce((a,s)=>a+s.minutes,0);
     else if(button.hasAttribute('data-remove-segment')){
       if(v.segments.length===2)delete v.segments;
-      else {v.segments.splice(Number(button.dataset.removeSegment),1);v.segments.at(-1).end_time=g.end_time;}
+      else {const index=Number(button.dataset.removeSegment),removed=v.segments.splice(index,1)[0];v.segments[Math.min(index,v.segments.length-1)].minutes+=removed.minutes;}
     }else{
-      if(!v.segments)v.segments=[{end_time:g.end_time,task:v.task}];
-      const last=v.segments.at(-1),start=v.segments.length>1?v.segments.at(-2).end_time:g.start_time;
-      const midpoint=Math.floor((minuteOf(start)+minuteOf(last.end_time))/2);
-      if(v.segments.length>=8||midpoint<=minuteOf(start)||midpoint>=minuteOf(last.end_time))return notice('마지막 구간을 더 나눌 시간이 없습니다.',true);
-      v.segments.splice(v.segments.length-1,0,{end_time:clockText(midpoint),task:last.task});
+      if(!v.segments)v.segments=[{minutes:g.minutes,task:v.task}];
+      const last=v.segments.at(-1),half=Math.floor(last.minutes/2);
+      if(v.segments.length>=8||half<1)return notice('마지막 목적의 시간을 더 나눌 수 없습니다.',true);
+      last.minutes-=half;v.segments.splice(v.segments.length-1,0,{minutes:half,task:last.task});
     }
     state.gaps[g.id]=v;invalidate();persist();renderGaps();renderWeek();
   });
+  $('gaps').addEventListener('input',e=>{if(e.target.hasAttribute('data-segment-minutes'))invalidate();});
   $('gaps').addEventListener('change',e=>{
     const segment=e.target.closest('[data-segment]');
     if(segment){
       if(!e.target.reportValidity())return;
       const g=schedule?.gaps.find(g=>g.id===segment.closest('[data-gap-id]').dataset.gapId);if(!g)return;
       const v=structuredClone(goal(g)),s=v.segments[Number(segment.dataset.segment)];
-      if(e.target.hasAttribute('data-segment-end'))s.end_time=e.target.value;else if(e.target.hasAttribute('data-segment-task'))s.task=e.target.value;else return;
+      if(e.target.hasAttribute('data-segment-minutes'))s.minutes=Number(e.target.value);else if(e.target.hasAttribute('data-segment-task'))s.task=e.target.value;else return;
       state.gaps[g.id]=v;invalidate();persist();renderGaps();renderWeek();return;
     }
     const field=e.target.dataset.gapSetting;if(!field || !e.target.reportValidity())return;

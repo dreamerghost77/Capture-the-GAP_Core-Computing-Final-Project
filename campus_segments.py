@@ -1,4 +1,4 @@
-"""Fixed user time boundaries, Dijkstra distances and an exact layered DP.
+"""User duration allocations, Dijkstra distances and an exact layered DP.
 
 Movement into an activity consumes its interval; only the final interval pays
 for the return to class and the class buffer. There is no return to class
@@ -15,16 +15,24 @@ def normalize_segments(raw, start, end):
     if not isinstance(raw,list) or not 2<=len(raw)<=8:
         raise ValueError('공강은 2~8개 구간으로 나누세요.')
     result=[];previous=clock(start)
+    duration_mode=any(isinstance(item,dict) and 'minutes' in item for item in raw)
     for item in raw:
         if not isinstance(item,dict) or not isinstance(item.get('task'),str) or item['task'] not in PURPOSES:
             raise ValueError('각 구간의 목적을 선택하세요.')
-        finish=clock(item.get('end_time'))
+        if duration_mode:
+            duration=item.get('minutes')
+            if type(duration) is not int or not 1<=duration<=1440:
+                raise ValueError('각 목적의 시간은 1~1440분 정수로 입력하세요.')
+            if 'end_time' in item:raise ValueError('소요시간과 종료 시각을 함께 입력하지 마세요.')
+            finish=previous+duration
+        else:
+            finish=clock(item.get('end_time'))
         if not previous<finish<=clock(end):
-            raise ValueError('구간 종료 시각은 이전 시각보다 늦고 공강 안에 있어야 합니다.')
+            raise ValueError('목적별 시간의 합계가 공강시간을 초과하거나 올바르지 않습니다.')
         result.append({'start_time':f'{previous//60:02d}:{previous%60:02d}',
-                       'end_time':item['end_time'],'task':item['task']})
+                       'end_time':f'{finish//60:02d}:{finish%60:02d}','minutes':finish-previous,'task':item['task']})
         previous=finish
-    if previous!=clock(end):raise ValueError('마지막 구간은 공강 종료 시각에 맞추세요.')
+    if previous!=clock(end):raise ValueError('목적별 시간의 합계를 전체 공강시간에 맞추세요.')
     return result
 
 
@@ -95,7 +103,7 @@ def recommend_segments(payload, base, state, nodes, edges):
             if best:next_layer.append(best)
         active=next_layer
         if not active:
-            base.update(segment_issue=f"{index+1}번째 구간에서 이동 후 최소 {minimum:g}분 활동할 수 있는 전체 동선이 없습니다. 분할 시각이나 최소 활동시간을 조절하세요.",failed_segment=index)
+            base.update(segment_issue=f"{index+1}번째 구간에서 이동 후 최소 {minimum:g}분 활동할 수 있는 전체 동선이 없습니다. 목적별 시간이나 최소 활동시간을 조절하세요.",failed_segment=index)
             return base
     winner=min(active,key=lambda p:(-p['value'],p['travel'],p['key']))
     steps=winner['steps'];all_sources=[];coordinates={'inbound':[],'outbound':[]}

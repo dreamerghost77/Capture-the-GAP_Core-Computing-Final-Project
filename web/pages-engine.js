@@ -30,13 +30,14 @@
   }
   function normalizeSegments(raw,start,end,purposes){
     if(!Array.isArray(raw)||raw.length<2||raw.length>8)throw Error('공강은 2~8개 구간으로 나누세요.');
-    let previous=clock(start);const finish=clock(end),out=[];
+    let previous=clock(start);const finish=clock(end),out=[],durationMode=raw.some(item=>object(item)&&own(item,'minutes'));
     for(const item of raw){
       if(!object(item)||!own(purposes,item.task))throw Error('각 구간의 목적을 선택하세요.');
-      const next=clock(item.end_time);if(!(previous<next&&next<=finish))throw Error('구간 종료 시각은 이전 시각보다 늦고 공강 안에 있어야 합니다.');
-      out.push({start_time:`${String(Math.floor(previous/60)).padStart(2,'0')}:${String(previous%60).padStart(2,'0')}`,end_time:normalized(item.end_time),task:item.task});previous=next;
+      if(durationMode&&(!Number.isInteger(item.minutes)||item.minutes<1||item.minutes>1440||own(item,'end_time')))throw Error('각 목적의 시간은 1~1440분 정수로 입력하세요.');
+      const next=durationMode?previous+item.minutes:clock(item.end_time);if(!(previous<next&&next<=finish))throw Error('목적별 시간의 합계가 공강시간을 초과하거나 올바르지 않습니다.');
+      out.push({start_time:`${String(Math.floor(previous/60)).padStart(2,'0')}:${String(previous%60).padStart(2,'0')}`,end_time:`${String(Math.floor(next/60)).padStart(2,'0')}:${String(next%60).padStart(2,'0')}`,minutes:next-previous,task:item.task});previous=next;
     }
-    if(previous!==finish)throw Error('마지막 구간은 공강 종료 시각에 맞추세요.');return out;
+    if(previous!==finish)throw Error('목적별 시간의 합계를 전체 공강시간에 맞추세요.');return out;
   }
   function normalizeEvents(raw){
     if(raw==null)return [];if(!Array.isArray(raw)||raw.length>100)throw Error('개인 일정은 최대 100개입니다.');
@@ -181,7 +182,7 @@
           if(best)next.push(best);
         }
         active=next;
-        if(!active.length)return {...result,failed_segment:index,segment_issue:`${index+1}번째 구간에서 이동 후 최소 ${minimum}분 활동할 수 있는 전체 동선이 없습니다. 분할 시각이나 최소 활동시간을 조절하세요.`};
+        if(!active.length)return {...result,failed_segment:index,segment_issue:`${index+1}번째 구간에서 이동 후 최소 ${minimum}분 활동할 수 있는 전체 동선이 없습니다. 목적별 시간이나 최소 활동시간을 조절하세요.`};
       }
       let winner=null;for(const proposal of active)if(better(proposal,winner))winner=proposal;
       const steps=winner.steps,allSources=[],coordinates={inbound:[],outbound:[]};
