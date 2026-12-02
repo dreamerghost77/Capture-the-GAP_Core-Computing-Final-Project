@@ -190,6 +190,9 @@ def recommend_automatic(store, payload):
             'ranking_weights': ranking_weights,
             'model_defaults': {'speed_m_per_min': speed, 'classroom_indoor_minutes': classroom_indoor,
                                'named_space_indoor_minutes': room_indoor, 'suitability_measured': False}}
+    if 'segments' in payload:
+        from campus_segments import normalize_segments
+        normalize_segments(payload['segments'], q['start_time'], q['end_time'])
     if finish - begin <= MIN_GAP_MINUTES:
         base.update(gap_not_eligible=True, gap_issue='20분 이하의 빈 시간은 공강 추천에서 제외합니다.')
         return base
@@ -212,6 +215,9 @@ def recommend_automatic(store, payload):
         {'from':'__auto_start', 'to':resolution['start']['place_id'], 'minutes':resolution['start']['indoor_minutes'], 'bidirectional':False, 'kind':'indoor_model'},
         {'from':resolution['end']['place_id'], 'to':'__auto_end', 'minutes':resolution['end']['indoor_minutes'], 'bidirectional':False, 'kind':'indoor_model'},
     ])
+    if 'segments' in payload:
+        from campus_segments import recommend_segments
+        return recommend_segments(payload, base, state, nodes, edges)
     planner_places, details, rejected = [], {}, []
     for cid, record in candidates.items():
         if selected is not None and cid not in selected:

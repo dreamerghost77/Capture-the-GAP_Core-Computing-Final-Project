@@ -47,3 +47,55 @@ def check_personal_events(page):
     page.locator('[data-delete-event]').click()
     expect(page.locator('.personal-block')).to_have_count(0)
     expect(page.locator('#gaps article')).to_have_count(4)
+
+
+def check_split_gap(page):
+    import json
+    import os
+    from pathlib import Path
+    row=page.locator('#gaps article').first
+    original=row.locator('[data-gap-setting="task"]').input_value()
+    row.locator('[data-split-gap]').click()
+    expect(row.locator('[data-segment]')).to_have_count(2)
+    expect(row.locator('[data-segment-end]').last).to_have_attribute('readonly','')
+    row.locator('[data-segment-end]').first.fill('11:25')
+    row.locator('[data-segment-end]').first.dispatch_event('change')
+    row.locator('[data-segment-task]').first.select_option('meal')
+    row.locator('[data-segment-task]').last.select_option('study')
+    row.locator('[data-add-segment]').click()
+    expect(row.locator('[data-segment]')).to_have_count(3)
+    row.locator('[data-segment-end]').nth(1).fill('11:55')
+    row.locator('[data-segment-end]').nth(1).dispatch_event('change')
+    row.locator('[data-segment-task]').last.select_option('group')
+    page.reload()
+    expect(row.locator('[data-segment]')).to_have_count(3)
+    expect(row.locator('[data-segment-end]').first).to_have_value('11:25')
+    expect(row.locator('[data-segment-task]').first).to_have_value('meal')
+    # The browser backup contains all user time boundaries and purposes.
+    stored=page.evaluate('JSON.parse(localStorage.getItem("gap-simple-v1"))')
+    saved=next(v for v in stored['gaps'].values() if 'segments' in v)
+    assert [s['end_time'] for s in saved['segments']]==['11:25','11:55','12:30']
+    row.locator('[data-recommend]').click()
+    expect(page.locator('.segment-results li')).to_have_count(3,timeout=30000)
+    expect(page.locator('.segment-results li').first).to_contain_text('식사')
+    expect(page.locator('.segment-results li').nth(1)).to_contain_text('집중 공부')
+    expect(page.locator('.segment-results li').last).to_contain_text('팀플')
+    page.locator('.result-details summary').click();check_map(page)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    if os.environ.get('GAP_SCREENSHOT_DIR'):
+        page.screenshot(path=str(Path(os.environ['GAP_SCREENSHOT_DIR'])/'split-result.png'),full_page=True)
+    # Impossible intervals return a useful explanation and never partial results.
+    row.locator('[data-segment-end]').first.fill('10:51')
+    row.locator('[data-segment-end]').first.dispatch_event('change')
+    expect(page.locator('#recommendations')).to_be_hidden()
+    row.locator('[data-recommend]').click()
+    expect(page.locator('#recommendations')).to_contain_text('1번째 구간',timeout=30000)
+    expect(page.locator('.segment-results li')).to_have_count(0)
+    row.locator('[data-segment-end]').first.fill('12:00')
+    row.locator('[data-segment-end]').first.dispatch_event('change')
+    expect(row.locator('.segment-error')).to_be_visible()
+    row.locator('[data-remove-segment]').first.click()
+    expect(row.locator('[data-segment]')).to_have_count(2)
+    row.locator('[data-unsplit-gap]').click()
+    expect(row.locator('[data-segment]')).to_have_count(0)
+    expect(row.locator('[data-gap-setting="task"]')).to_have_value(original)

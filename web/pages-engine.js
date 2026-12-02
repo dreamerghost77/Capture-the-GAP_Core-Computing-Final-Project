@@ -28,6 +28,16 @@
       if(rooms.length!==1||rooms.includes(''))Object.assign(last,{room:'',node_label:'강의실 확인 필요',location_known:false});
     }else out.push(m);}return out;
   }
+  function normalizeSegments(raw,start,end,purposes){
+    if(!Array.isArray(raw)||raw.length<2||raw.length>8)throw Error('공강은 2~8개 구간으로 나누세요.');
+    let previous=clock(start);const finish=clock(end),out=[];
+    for(const item of raw){
+      if(!object(item)||!own(purposes,item.task))throw Error('각 구간의 목적을 선택하세요.');
+      const next=clock(item.end_time);if(!(previous<next&&next<=finish))throw Error('구간 종료 시각은 이전 시각보다 늦고 공강 안에 있어야 합니다.');
+      out.push({start_time:`${String(Math.floor(previous/60)).padStart(2,'0')}:${String(previous%60).padStart(2,'0')}`,end_time:normalized(item.end_time),task:item.task});previous=next;
+    }
+    if(previous!==finish)throw Error('마지막 구간은 공강 종료 시각에 맞추세요.');return out;
+  }
   function normalizeEvents(raw){
     if(raw==null)return [];if(!Array.isArray(raw)||raw.length>100)throw Error('개인 일정은 최대 100개입니다.');
     const seen=new Set();return raw.map(e=>{
@@ -119,8 +129,10 @@
       if(!object(weights)||Object.keys(weights).sort().join()!==[...FEATURES].sort().join())throw Error('중요도를 확인하세요.');for(const v of Object.values(weights))number(v,'중요도',0,100);const scale=Object.values(weights).reduce((a,b)=>a+b,0);if(!scale)throw Error('중요도 중 하나 이상을 높여주세요.');
       const request={...q,buffer,min_activity:minimum},resolution={start:resolve(q.start,q.start_meeting,classroom),end:resolve(q.end,q.end_meeting,classroom)};
       const result={mode:'automatic',request,ranked_plans:[],rejected:[],missing_bindings:['start','end'].filter(s=>!resolution[s].resolved).map(s=>q[s]),resolution,direct_trip:null,weights,ranking_weights:ranking,candidate_count:candidates.size,assumptions:routing.metadata.assumptions,model_defaults:{speed_m_per_min:70,classroom_indoor_minutes:classroom,named_space_indoor_minutes:room,suitability_measured:false}};
+      if(own(q,'segments'))normalizeSegments(q.segments,q.start_time,q.end_time,policy.purposes);
       if(finish-begin<=policy.gap_threshold_minutes)return {...result,gap_not_eligible:true,gap_issue:'20분 이하의 빈 시간은 공강 추천에서 제외합니다.'};
       if(result.missing_bindings.length)return result;
+      if(own(q,'segments'))return segmented(q,result);
       const start=resolution.start.place_id,end=resolution.end.place_id,ds=dijkstra(graph,start),de=dijkstra(reversed,end),indoor=resolution.start.indoor_minutes+resolution.end.indoor_minutes;
       const direct=ds.distances.get(end);if(Number.isFinite(direct))result.direct_trip={minutes:direct+indoor,arrival:begin+direct+indoor,feasible:direct+indoor<=finish-begin-buffer,estimated:true};
       for(const p of candidates.values()){
@@ -137,6 +149,49 @@
         result.ranked_plans.push({place_id:p.id,place:p.name,category:p.category,quality,components,ranking_components:rankingComponents,score,activity_minutes:activity,activity_start:begin+inbound,activity_end:finish-buffer-outbound,walk_minutes:travel,inbound_minutes:inbound,outbound_minutes:outbound,travel_minutes:travel,wait_minutes:0,arrival_next:finish-buffer,indoor_minutes:indoor+inside*2,outdoor_walk_minutes:travel-indoor-inside*2,estimated:true,suitability_estimated:!!modeled.length,modeled_score_fields:modeled,user_rated_fields:Object.keys(ratings[p.id]||{}),anchor_place_id:anchor,source_date:p.source_date,location_status:p.location_status,inbound_path:[q.start,p.name],outbound_path:[p.name,q.end],path_coordinates:{inbound:incoming.filter(e=>e.geometry).map(e=>e.geometry),outbound:outgoing.filter(e=>e.geometry).map(e=>e.geometry)},route_sources:[...incoming,...outgoing],source_note:p.source_note||'시설 종류 기본평가 (미실측)'});
       }
       result.ranked_plans.sort((a,b)=>b.score-a.score||a.travel_minutes-b.travel_minutes||compare(a.place_id,b.place_id));result.ranked_plan_count=result.ranked_plans.length;result.evaluated_candidates=result.ranked_plans.length+result.rejected.length;result.ranked_plans=result.ranked_plans.slice(0,limit);return result;
+    }
+    function segmented(q,result){
+      const segments=normalizeSegments(q.segments,q.start_time,q.end_time,policy.purposes);
+      result.request.segments=segments;
+      const ranking=result.ranking_weights,ratings=q.place_ratings||{},room=result.model_defaults.named_space_indoor_minutes;
+      const options=[...candidates.values()].filter(p=>q.place_ids===undefined||q.place_ids.includes(p.id)).map(p=>({record:p,anchor:places.has(p.id)?p.id:p.parent_place_id,inside:p.scope==='named_space'?room:0})).filter(o=>places.has(o.anchor)).sort((a,b)=>compare(a.record.id,b.record.id));
+      const cache=new Map(),route=(a,b)=>{if(!cache.has(a))cache.set(a,dijkstra(graph,a));const data=cache.get(a);return {minutes:data.distances.get(b)??Infinity,edges:()=>path(data,b)};};
+      const better=(a,b)=>!b||a.value>b.value||a.value===b.value&&(a.travel<b.travel||a.travel===b.travel&&compare(a.key,b.key)<0);
+      const resolution=result.resolution,minimum=result.request.min_activity,buffer=result.request.buffer;
+      let active=[{option:null,value:0,travel:0,key:'',steps:[]}];
+      for(let index=0;index<segments.length;index++){
+        const segment=segments[index],last=index===segments.length-1,available=clock(segment.end_time)-clock(segment.start_time)-(last?buffer:0),purpose=policy.purposes[segment.task],baseTask=purpose.base;
+        const weights=q.weights||policy.weights[baseTask],scale=Object.values(weights).reduce((a,b)=>a+b,0),next=[];
+        for(const option of options){
+          const p=option.record;
+          if(p.purposes?.length&&!p.purposes.includes(baseTask)&&!(ranking!==null&&q.place_ids!==undefined))continue;
+          const profile=policy.profiles[p.category]||policy.profiles.other,defaults={quiet:profile[0],uncrowded:profile[1],preference:profile[2],facility:purpose.facility?.[p.category]??profile[3][TASKS.indexOf(baseTask)]},scores={},modeled=[];
+          for(const k of FEATURES){const value=ratings[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);scores[k]=value??defaults[k];}
+          const quality=FEATURES.reduce((a,k)=>a+weights[k]*scores[k],0)/scale;
+          let best=null;
+          for(const previous of active){
+            const prev=previous.option,origin=prev?prev.anchor:resolution.start.place_id,walk=route(origin,option.anchor).minutes;
+            const inbound=prev&&prev.record.id===p.id?0:walk+(prev?prev.inside:resolution.start.indoor_minutes)+option.inside;
+            const outbound=last?route(option.anchor,resolution.end.place_id).minutes+option.inside+resolution.end.indoor_minutes:0,travel=inbound+outbound,activity=available-travel;
+            if(!Number.isFinite(travel)||activity+1e-9<minimum)continue;
+            const components={...scores,travel:Math.max(0,Math.min(1,1-travel/available))},score=ranking?100*Object.keys(ranking).reduce((a,k)=>a+ranking[k]*components[k],0):activity*quality;
+            const step={...segment,place_id:p.id,place:p.name,anchor_place_id:option.anchor,activity_start:clock(segment.start_time)+inbound,activity_end:clock(segment.end_time)-(last?buffer:0)-outbound,activity_minutes:activity,inbound_minutes:inbound,outbound_minutes:outbound,travel_minutes:travel,score,quality,ranking_components:components,origin,modeled_score_fields:modeled};
+            const proposal={option,value:previous.value+(ranking?score*available:score),travel:previous.travel+travel,key:previous.key+'\u0000'+p.id,steps:[...previous.steps,step]};if(better(proposal,best))best=proposal;
+          }
+          if(best)next.push(best);
+        }
+        active=next;
+        if(!active.length)return {...result,failed_segment:index,segment_issue:`${index+1}번째 구간에서 이동 후 최소 ${minimum}분 활동할 수 있는 전체 동선이 없습니다. 분할 시각이나 최소 활동시간을 조절하세요.`};
+      }
+      let winner=null;for(const proposal of active)if(better(proposal,winner))winner=proposal;
+      const steps=winner.steps,allSources=[],coordinates={inbound:[],outbound:[]};
+      steps.forEach((step,index)=>{
+        const sources=route(step.origin,step.anchor_place_id).edges(),back=index===steps.length-1?route(step.anchor_place_id,resolution.end.place_id).edges():[];delete step.origin;
+        step.path_coordinates={inbound:sources.filter(e=>e.geometry?.length).map(e=>e.geometry),outbound:back.filter(e=>e.geometry?.length).map(e=>e.geometry)};
+        allSources.push(...sources,...back);for(const side of ['inbound','outbound'])coordinates[side].push(...step.path_coordinates[side]);
+      });
+      const budget=clock(q.end_time)-clock(q.start_time)-buffer;
+      return {...result,ranked_plan_count:1,segment_optimization:'exact_layered_dynamic_programming',ranked_plans:[{segments:steps,place:steps.map(s=>s.place).join(' → '),score:ranking?winner.value/budget:winner.value,travel_minutes:winner.travel,activity_minutes:steps.reduce((a,s)=>a+s.activity_minutes,0),arrival_next:clock(q.end_time)-buffer,path_coordinates:coordinates,route_sources:allSources}]};
     }
     function request(url,data){const parsed=new URL(url,'https://example.invalid'),path=parsed.pathname;
       if(path==='/api/catalog')return search(parsed.searchParams);

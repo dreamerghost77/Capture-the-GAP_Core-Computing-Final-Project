@@ -132,6 +132,36 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(len(result['paths']),997)
         self.assertEqual(len(result['places']),284)
 
+    def test_user_split_times_and_complete_itinerary_match_python(self):
+        candidates=self.store.overview()['candidates']
+        ids=[p['id'] for p in candidates if p['name'] in ('중앙도서관','관정도서관')]
+        q={'mode':'automatic','start':'25동 101호','end':'24동 207호','weekday':0,
+           'start_time':'10:50','end_time':'12:30','task':'study','min_activity':5,'buffer':5,
+           'place_ids':ids,'ranking_weights':{'quiet':3,'uncrowded':2,'facility':3,'preference':2,'travel':2},
+           'segments':[{'end_time':'11:10','task':'meal'},{'end_time':'11:40','task':'reading'},{'end_time':'12:30','task':'group'}]}
+        payloads=[q,dict(q,ranking_weights=dict.fromkeys(q['ranking_weights'],1)),
+                  dict(q,segments=[{'end_time':'10:51','task':'meal'},{'end_time':'12:30','task':'study'}])]
+        results=self.run_requests([{'url':'/api/campus/recommend','data':p} for p in payloads])
+        for payload,result in zip(payloads,results):
+            expected=self.store.recommend_gap(payload)
+            self.assertNotIn('error',result)
+            self.assertEqual(len(result['ranked_plans']),len(expected['ranked_plans']))
+            self.assertEqual(result.get('failed_segment'),expected.get('failed_segment'))
+            if not result['ranked_plans']:continue
+            actual,reference=result['ranked_plans'][0],expected['ranked_plans'][0]
+            for key in ('score','travel_minutes','activity_minutes','arrival_next'):
+                self.assertAlmostEqual(actual[key],reference[key],places=7)
+            self.assertEqual([s['place_id'] for s in actual['segments']],[s['place_id'] for s in reference['segments']])
+            for a,b in zip(actual['segments'],reference['segments']):
+                for key in ('start_time','end_time','task'):self.assertEqual(a[key],b[key])
+                for key in ('activity_start','activity_end','inbound_minutes','outbound_minutes'):
+                    self.assertAlmostEqual(a[key],b[key],places=7)
+            self.assertTrue(actual['path_coordinates']['inbound'])
+            self.assertTrue(actual['path_coordinates']['outbound'])
+        for segments in ([],None,[{'end_time':'11:40','task':'study'},{'end_time':'12:30','task':'unknown'}],
+                         [{'end_time':'10:50','task':'study'},{'end_time':'12:30','task':'rest'}]):
+            self.assertIn('error',self.run_requests([{'url':'/api/campus/recommend','data':dict(q,segments=segments)}])[0])
+
     def test_invalid_settings_and_other_campuses_do_not_produce_plans(self):
         base={'mode':'automatic','start':'26동 102호','end':'28동 101호','weekday':0,'start_time':'12:00','end_time':'13:00','task':'study'}
         changes=[{'start':'연건 26동 102호'},
