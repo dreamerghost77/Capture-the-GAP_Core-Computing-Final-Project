@@ -125,6 +125,12 @@
       const selected=q.place_ids;if(selected!==undefined&&(!Array.isArray(selected)||selected.some(id=>!candidates.has(id))))throw Error('등록된 건물을 선택하세요.');
       const ratings=q.place_ratings??{};if(!object(ratings)||Object.keys(ratings).some(id=>!candidates.has(id)))throw Error('건물 평가를 확인하세요.');
       for(const scores of Object.values(ratings)){if(!object(scores)||Object.keys(scores).some(k=>!FEATURES.includes(k)))throw Error('건물 평가 항목을 확인하세요.');for(const value of Object.values(scores))number(value,'건물 평가',0,1);}
+      const taskRatings=q.task_place_ratings??{};
+      if(!object(taskRatings)||Object.keys(taskRatings).some(t=>!Object.hasOwn(policy.purposes,t)))throw Error('목적별 평가를 확인하세요.');
+      for(const entries of Object.values(taskRatings)){
+        if(!object(entries)||Object.keys(entries).some(id=>!candidates.has(id)))throw Error('목적별 평가의 후보를 확인하세요.');
+        for(const values of Object.values(entries)){if(!object(values)||Object.keys(values).some(k=>k!=='preference'))throw Error('이용 선호도를 확인하세요.');for(const v of Object.values(values))number(v,'이용 선호도',0,1);}
+      }
       let ranking=q.ranking_weights??null,weights=q.weights??policy.weights[baseTask];
       if(ranking!==null){if(!object(ranking)||Object.keys(ranking).sort().join()!==[...FEATURES,'travel'].sort().join())throw Error('중요도 항목을 확인하세요.');for(const v of Object.values(ranking))number(v,'중요도',0,100);const sum=Object.values(ranking).reduce((a,b)=>a+b,0);if(!sum)throw Error('하나 이상의 중요도를 높여주세요.');ranking=Object.fromEntries(Object.entries(ranking).map(([k,v])=>[k,v/sum]));weights=Object.fromEntries(FEATURES.map(k=>[k,ranking[k]]));if(!FEATURES.some(k=>weights[k]))weights=policy.weights[baseTask];}
       if(!object(weights)||Object.keys(weights).sort().join()!==[...FEATURES].sort().join())throw Error('중요도를 확인하세요.');for(const v of Object.values(weights))number(v,'중요도',0,100);const scale=Object.values(weights).reduce((a,b)=>a+b,0);if(!scale)throw Error('중요도 중 하나 이상을 높여주세요.');
@@ -143,7 +149,7 @@
         const inbound=(into??Infinity)+resolution.start.indoor_minutes+inside,outbound=(out??Infinity)+resolution.end.indoor_minutes+inside,travel=inbound+outbound,activity=finish-begin-buffer-travel;
         if(!Number.isFinite(travel)||activity<minimum){result.rejected.push({place_id:p.id,place:p.name,reason:'경로가 없거나 최소 활동시간을 충족하지 못함'});continue;}
         const profile=policy.profiles[p.category]||policy.profiles.other,defaults={quiet:profile[0],uncrowded:profile[1],preference:profile[2],facility:purpose.facility?.[p.category]??profile[3][TASKS.indexOf(baseTask)]},components={},modeled=[];
-        for(const k of FEATURES){const value=ratings[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);components[k]=value??defaults[k];}
+        for(const k of FEATURES){const value=ratings[p.id]?.[k]??q.task_place_ratings?.[q.task]?.[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);components[k]=value??defaults[k];}
         const quality=FEATURES.reduce((sum,k)=>sum+weights[k]*components[k],0)/scale,rankingComponents={...components,travel:Math.max(0,Math.min(1,1-travel/(finish-begin-buffer)))};
         const score=ranking?100*Object.keys(ranking).reduce((sum,k)=>sum+ranking[k]*rankingComponents[k],0):activity*quality;
         const incoming=path(ds,anchor),outgoing=path(de,anchor,true);
@@ -167,7 +173,7 @@
           const p=option.record;
           if(p.purposes?.length&&!p.purposes.includes(baseTask)&&!(ranking!==null&&q.place_ids!==undefined))continue;
           const profile=policy.profiles[p.category]||policy.profiles.other,defaults={quiet:profile[0],uncrowded:profile[1],preference:profile[2],facility:purpose.facility?.[p.category]??profile[3][TASKS.indexOf(baseTask)]},scores={},modeled=[];
-          for(const k of FEATURES){const value=ratings[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);scores[k]=value??defaults[k];}
+          for(const k of FEATURES){const value=ratings[p.id]?.[k]??q.task_place_ratings?.[segment.task]?.[p.id]?.[k]??(k==='facility'?p.facility?.[baseTask]:p[k]);if(value==null)modeled.push(k);scores[k]=value??defaults[k];}
           const quality=FEATURES.reduce((a,k)=>a+weights[k]*scores[k],0)/scale;
           let best=null;
           for(const previous of active){

@@ -7,7 +7,7 @@
   const CRITERIA = {quiet:'집중도',uncrowded:'쾌적함',facility:'시설',preference:'선호도',travel:'이동시간'};
   const DAYS = ['월','화','수','목','금','토','일'];
   const KEY = 'gap-simple-v1';
-  const defaults = () => ({timetable:{course_ids:[],session_choices:{},overrides:{},personal_events:[]},selected:[],ratings:{},weights:{quiet:3,uncrowded:2,facility:3,preference:2,travel:2},gaps:{}});
+  const defaults = () => ({timetable:{course_ids:[],session_choices:{},overrides:{},personal_events:[]},selected:[],ratings:{},weights:{quiet:3,uncrowded:2,facility:3,preference:2,travel:2},gaps:{},visits:[],useHistory:true});
   const finite = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
   const num = value => Number(value).toFixed(1).replace(/\.0$/, '');
   const time = minutes => {const n = Math.round(minutes);return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
@@ -60,6 +60,15 @@
           out.gaps[id].segments=g.segments.map(s=>Object.hasOwn(s,'minutes')?{minutes:s.minutes,task:s.task}:{end_time:s.end_time,task:s.task});
         }
       }
+    }
+    if(raw.useHistory!==undefined && typeof raw.useHistory!=='boolean')throw Error('기록 반영 설정을 확인하세요.');
+    out.useHistory=raw.useHistory??true;
+    if(raw.visits!==undefined){
+      if(!Array.isArray(raw.visits)||raw.visits.length>200)throw Error('이용 기록은 최대 200개입니다.');
+      out.visits=raw.visits.map(v=>{
+        if(!v||typeof v.place_id!=='string'||v.place_id.length>160||!Object.hasOwn(TASKS,v.task)||!finite(v.rating,0,5)||typeof v.date!=='string'||!Number.isFinite(Date.parse(v.date)))throw Error('이용 기록을 확인하세요.');
+        return {place_id:v.place_id,task:v.task,rating:v.rating,date:v.date};
+      });
     }
     return out;
   }
@@ -240,7 +249,33 @@
     $('buildingList').innerHTML = found.length ? found.map(p=>`<label class="building-option ${state.selected.includes(p.id)?'chosen':''}"><input type="checkbox" data-building="${esc(p.id)}" ${state.selected.includes(p.id)?'checked':''}><span>${esc(p.name)}</span>${p.building_number?`<small>${esc(p.building_number)}동</small>`:''}</label>`).join('') : '<p class="empty">일치하는 건물이 없어요.</p>';
     selectionCounts();
   }
+  function historyRatings(){
+    const grouped={};
+    if(!state.useHistory)return grouped;
+    for(const v of state.visits){
+      if(!state.selected.includes(v.place_id))continue;
+      const entries=grouped[v.task]??={};
+      const a=entries[v.place_id]??={sum:0,count:0};a.sum+=v.rating/5;a.count++;
+    }
+    // Two neutral prior visits keep one observation from dominating the preference.
+    return Object.fromEntries(Object.entries(grouped).map(([task,entries])=>[task,Object.fromEntries(Object.entries(entries).map(([id,a])=>[id,{preference:(1+a.sum)/(2+a.count)}]))]));
+  }
+  function renderHistory(){
+    $('useHistory').checked=state.useHistory;
+    $('visitPlace').innerHTML=state.selected.map(id=>`<option value="${esc(id)}">${esc(display(buildings.find(p=>p.id===id)||{name:id}))}</option>`).join('');
+    $('visitTask').innerHTML=Object.entries(TASKS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+    $('visitList').innerHTML=state.visits.length?state.visits.map((v,i)=>`<p>${esc(display(buildings.find(p=>p.id===v.place_id)||{name:v.place_id}))} · ${esc(TASKS[v.task])} · 만족도 ${v.rating}/5 · ${esc(new Date(v.date).toLocaleDateString('ko-KR'))} <button type="button" data-delete-visit="${i}" aria-label="이용 기록 삭제">삭제</button></p>`).reverse().join(''):'<p class="muted">아직 기록이 없어요. 이용한 뒤 만족도를 남겨보세요.</p>';
+  }
+  $('visitForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!$('visitPlace').value)return notice('먼저 비교할 건물을 선택하세요.',true);
+    state.visits.push({place_id:$('visitPlace').value,task:$('visitTask').value,rating:Number($('visitRating').value),date:new Date().toISOString()});
+    state.visits=state.visits.slice(-200);persist();invalidate();renderHistory();notice('이용 기록을 저장했어요. 다음 추천부터 반영됩니다.');
+  });
+  $('useHistory').addEventListener('change',e=>{state.useHistory=e.target.checked;persist();invalidate();});
+  $('visitList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-visit]');if(!b)return;state.visits.splice(Number(b.dataset.deleteVisit),1);persist();invalidate();renderHistory();});
+  $('clearVisits').addEventListener('click',()=>{if(!confirm('이용 기록을 모두 삭제할까요?'))return;state.visits=[];persist();invalidate();renderHistory();});
   function renderRatings() {
+    renderHistory();
     $('placeRatings').innerHTML = state.selected.length ? state.selected.map(id => {
       const p = buildings.find(p=>p.id===id);if (!p) return '';
       const scores = state.ratings[id] || {};
@@ -272,7 +307,7 @@
     const buttons = [...document.querySelectorAll('[data-recommend]')];buttons.forEach(b=>b.disabled = true);
     const ratings = Object.fromEntries(state.selected.map(id=>[id,Object.fromEntries(Object.entries(state.ratings[id] || {}).map(([key,value])=>[key,value/5]))]));
     try {
-      const data = await api('/api/campus/recommend',{mode:'automatic',start:g.previous.node_label,end:g.next.node_label,start_meeting:g.previous,end_meeting:g.next,weekday:g.weekday,start_time:g.start_time,end_time:g.end_time,...v,place_ids:state.selected,place_ratings:ratings,ranking_weights:state.weights,limit:3});
+      const data = await api('/api/campus/recommend',{mode:'automatic',start:g.previous.node_label,end:g.next.node_label,start_meeting:g.previous,end_meeting:g.next,weekday:g.weekday,start_time:g.start_time,end_time:g.end_time,...v,place_ids:state.selected,place_ratings:ratings,task_place_ratings:historyRatings(),ranking_weights:state.weights,limit:3});
       if (token !== generation) return;
       renderResult(g,data);notice();$('recommendations').scrollIntoView({behavior:'smooth',block:'nearest'});
     } catch (e) {if (token === generation) notice(e.message,true);}
@@ -317,6 +352,7 @@
     } else {
       $('recommendations').innerHTML = title + `<article class="best-result"><div><p class="eyebrow">가장 잘 맞는 곳</p><h3>${esc(best.place)}</h3><div class="metrics"><div><strong>${num(best.travel_minutes)}분</strong><small>총 이동</small></div><div><strong>${num(best.activity_minutes)}분</strong><small>머무를 시간</small></div><div><strong>${time(best.arrival_next)}</strong><small>다음 강의실 도착</small></div></div></div><div class="score"><strong>${num(best.score)}</strong><small>내 기준 점수 / 100</small></div></article><p class="result-context">${esc(g.previous.room)} → ${esc(best.place)} → ${esc(g.next.room)} · 다음 수업 ${esc(g.end_time)}, 준비 여유 ${data.request.buffer}분 확보</p>${plans.length>1?`<div class="alternatives"><table><thead><tr><th>다른 선택지</th><th>총 이동</th><th>활동</th><th>내 기준 점수</th></tr></thead><tbody>${plans.slice(1).map(p=>`<tr><td>${esc(p.place)}</td><td>${num(p.travel_minutes)}분</td><td>${num(p.activity_minutes)}분</td><td>${num(p.score)}</td></tr>`).join('')}</tbody></table></div>`:''}<details class="result-details"><summary>추천 근거·동선 보기</summary><p>각 기준 점수 × 내가 정한 중요도를 합산했습니다. 이동 점수는 이동에 쓰지 않는 공강의 비율이에요.</p><div class="score-breakdown">${Object.entries(CRITERIA).map(([k,label])=>`<span>${label} ${num((best.ranking_components?.[k]||0)*100)} × ${Math.round((data.ranking_weights?.[k]||0)*100)}%</span>`).join('')}</div><p>내가 입력한 평가 ${best.user_rated_fields?.length || 0}개 적용 · 빈 평가는 시설 종류 기본값 · 실시간 좌석·소음 정보는 아닙니다.</p><div class="map-controls"><button type="button" class="secondary" data-map-extent="route" aria-pressed="true">동선 크게 보기</button><button type="button" class="text-button" data-map-extent="campus" aria-pressed="false">캠퍼스 전체</button></div><div id="routeMap">${routeSvg(best)}</div>${best.location_status?'<p>문서에 기재된 장소로 현재 위치·배정 여부는 미검증입니다.</p>':''}</details>`;
     }
+    $('recommendations').insertAdjacentHTML('beforeend',`<p class="small">${state.useHistory?'같은 목적의 이용 만족도를 선호도에 반영합니다. 직접 입력한 선호도가 우선하며 선호도 중요도가 0이면 점수에 영향을 주지 않습니다.':'이용 기록 반영이 꺼져 있습니다.'} 이용 후 건물 설정에서 만족도를 남겨주세요.</p>`);
     $('recommendations').hidden = false;$('adjustSelection').addEventListener('click',()=>tab('places'));
   }
   $('recommendations').addEventListener('click',e=>{

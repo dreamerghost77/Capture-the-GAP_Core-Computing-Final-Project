@@ -117,3 +117,42 @@ def check_split_gap(page):
     row.locator('[data-unsplit-gap]').click()
     expect(row.locator('[data-segment]')).to_have_count(0)
     expect(row.locator('[data-gap-setting="task"]')).to_have_value(original)
+
+
+def check_visit_history(page):
+    """Real UI history persistence, purpose isolation, toggle and deletion."""
+    original = page.evaluate('localStorage.getItem("gap-simple-v1")')
+    page.locator('#placesTab').click()
+    page.locator('#visitPlace').select_option(index=0)
+    ident = page.locator('#visitPlace').input_value()
+    page.locator('#visitTask').select_option('study')
+    page.locator('#visitRating').fill('5')
+    page.locator('#visitForm button').click()
+    saved = page.evaluate('JSON.parse(localStorage.getItem("gap-simple-v1"))')
+    assert saved['visits'][-1]['place_id'] == ident
+    assert saved['visits'][-1]['rating'] == 5
+    # A second building gets a low observation; preference-only ranking must favor the first.
+    page.locator('#visitPlace').select_option(index=1)
+    page.locator('#visitRating').fill('0')
+    page.locator('#visitForm button').click()
+    for key in ['quiet','uncrowded','facility','preference','travel']:
+        page.locator(f'[data-weight="{key}"]').evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));}', '5' if key=='preference' else '0')
+    page.locator('#scheduleTab').click()
+    page.locator('[data-gap-setting="task"]').first.select_option('study')
+    page.locator('[data-recommend="0"]').click()
+    expect(page.locator('.best-result')).to_be_visible()
+    name = page.evaluate('(id)=>document.querySelector(`#visitPlace option[value="${id}"]`).textContent', ident)
+    # The result uses a plain building name, whereas the selector also contains its number.
+    expect(page.locator('.best-result h3')).to_contain_text(name.split(' · ')[-1])
+    page.reload()
+    page.locator('#placesTab').click()
+    expect(page.locator('#visitList')).to_contain_text('만족도 5/5')
+    page.locator('#useHistory').uncheck()
+    assert page.evaluate('JSON.parse(localStorage.getItem("gap-simple-v1")).useHistory') is False
+    page.locator('details').filter(has=page.locator('#visitList')).locator('summary').click()
+    page.locator('#visitList [data-delete-visit]').first.click()
+    page.locator('#visitList [data-delete-visit]').first.click()
+    expect(page.locator('#visitList')).to_contain_text('아직 기록이 없어요')
+    page.evaluate('(value)=>localStorage.setItem("gap-simple-v1",value)', original)
+    page.reload()
+    page.locator('#scheduleTab').click()

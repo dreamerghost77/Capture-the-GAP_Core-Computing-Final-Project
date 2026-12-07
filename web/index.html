@@ -33,6 +33,11 @@
       <section class="panel"><div class="section-title"><h2>1. 비교할 건물 선택</h2><span id="buildingCount" class="small muted"></span></div><label class="sr-only" for="buildingQuery">건물 검색</label><input type="search" id="buildingQuery" placeholder="건물 이름이나 동 번호" maxlength="100"><p class="small muted">가고 싶은 건물만 체크하세요.</p><div id="buildingList" class="building-list"></div></section>
       <section class="panel ratings-panel"><div class="section-title"><h2>2. 내 건물 평가</h2><span class="small muted">0점 낮음 · 5점 높음</span></div><p class="small muted">건물 이름을 눌러 평가하세요. 빈 항목은 시설 종류의 기본값을 씁니다.</p><div id="placeRatings"></div></section>
     </div>
+    <section class="panel"><h2>이용 기록으로 추천 맞추기</h2><p class="small muted">같은 건물·같은 목적의 만족도를 선호도에 반영합니다. 직접 입력한 선호도가 우선합니다. 최근 200개 기록은 이 브라우저에 저장되며 JSON 백업에 포함됩니다.</p>
+      <label><input id="useHistory" type="checkbox" checked> 이용 기록을 추천에 반영</label>
+      <form id="visitForm"><label>이용한 건물 <select id="visitPlace" required></select></label> <label>이용 목적 <select id="visitTask"></select></label> <label>만족도 <input id="visitRating" type="number" min="0" max="5" step="0.5" value="3" required></label> <button type="submit">이용 기록 저장</button></form>
+      <details><summary>내 이용 기록</summary><div id="visitList"></div><button id="clearVisits" type="button">기록 전체 삭제</button></details>
+    </section>
     <section class="panel priorities"><div class="section-title"><div><h2>3. 어떤 기준이 중요한가요?</h2><p class="small muted">높일수록 순위에 더 크게 반영됩니다.</p></div><button type="button" id="resetWeights" class="text-button">균등하게</button></div><div id="weights" class="weight-grid"></div><p id="weightHint" class="small muted"></p></section>
     <div class="place-actions"><span class="small muted" id="chosenSummary">선택한 장소가 없습니다.</span><button type="button" class="primary" id="usePlaces">설정 저장하고 시간표로 →</button></div>
   </section>

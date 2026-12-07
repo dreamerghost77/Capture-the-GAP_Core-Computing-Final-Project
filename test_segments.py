@@ -27,6 +27,16 @@ class SegmentTests(unittest.TestCase):
     def recommend(self,q=None):
         with patch('campus_routing.build_graph',return_value=self.graph):return self.store.recommend_gap(q or self.q)
 
+    def test_history_is_applied_per_segment_purpose(self):
+        q = dict(self.q, ranking_weights=dict(quiet=0,uncrowded=0,facility=0,preference=1,travel=0),
+                 task_place_ratings={'study': {'x': {'preference': .9}, 'y': {'preference': .8}},
+                                     'rest': {'x': {'preference': .1}, 'y': {'preference': .2}}})
+        result = self.recommend(q)
+        steps = result['ranked_plans'][0]['segments']
+        for step in steps:
+            self.assertEqual(step['ranking_components']['preference'],
+                             q['task_place_ratings'][step['task']][step['place_id']]['preference'])
+
     def test_global_choice_avoids_a_greedy_dead_end_and_stays_in_one_place(self):
         before=self.store.export_snapshot();result=self.recommend();p=result['ranked_plans'][0]
         self.assertEqual([s['place_id'] for s in p['segments']],['y','y'])

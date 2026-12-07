@@ -159,6 +159,17 @@ def recommend_automatic(store, payload):
             raise ValueError('건물 평가는 집중도·쾌적함·시설·선호도 항목입니다.')
         for key, value in scores.items():
             number(value, key, 0, 1)
+    task_ratings = payload.get('task_place_ratings', {})
+    if not isinstance(task_ratings, dict) or set(task_ratings) - set(PURPOSES):
+        raise ValueError('목적별 평가를 확인하세요.')
+    for entries in task_ratings.values():
+        if not isinstance(entries, dict) or any(pid not in candidates for pid in entries):
+            raise ValueError('목적별 평가의 후보를 확인하세요.')
+        for values in entries.values():
+            if not isinstance(values, dict) or set(values) - {'preference'}:
+                raise ValueError('이용 기록은 선호도에만 반영합니다.')
+            for value in values.values():
+                number(value, '이용 선호도', 0, 1)
     ranking_weights = payload.get('ranking_weights')
     if ranking_weights is not None:
         if not isinstance(ranking_weights, dict) or set(ranking_weights) != set(FEATURES) | {'travel'}:
@@ -232,7 +243,7 @@ def recommend_automatic(store, payload):
         if respect and (record.get('accessible') is not True or not isinstance(record.get('hours'), dict) or str(q['weekday']) not in record['hours']):
             rejected.append({'place_id':cid,'place':record['name'],'reason':'운영시간·이용권한 미확인'})
             continue
-        scores, modeled = _profile(record, q['task'], ratings.get(cid))
+        scores, modeled = _profile(record, q['task'], dict(task_ratings.get(q['task'], {}).get(cid, {}), **ratings.get(cid, {})))
         virtual = '__auto_candidate:' + cid
         nodes[virtual] = {'id':virtual, 'name':record['name']}
         indoors = room_indoor if record.get('scope') == 'named_space' else 0

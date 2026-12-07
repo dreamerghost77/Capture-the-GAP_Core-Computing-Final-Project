@@ -75,7 +75,7 @@ def recommend_segments(payload, base, state, nodes, edges):
         for option in options:
             p=option['record'];task=PURPOSES[segment['task']]['base']
             if p.get('purposes') and task not in p['purposes'] and not (ranking is not None and selected is not None):continue
-            scores,modeled=_profile(p,segment['task'],ratings.get(p['id']))
+            scores,modeled=_profile(p,segment['task'],dict(payload.get('task_place_ratings', {}).get(segment['task'], {}).get(p['id'], {}), **ratings.get(p['id'], {})))
             quality=sum(weights[k]*scores[k] for k in FEATURES)/sum(weights.values())
             best=None
             for previous in active:

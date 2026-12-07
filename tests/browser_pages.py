@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from build_pages import build
 from playwright.sync_api import sync_playwright, expect
-from personal_flow import check_map, check_personal_events, check_split_gap
+from personal_flow import check_map, check_personal_events, check_split_gap, check_visit_history
 
 
 def main():
@@ -77,6 +77,7 @@ def main():
                 check_map(page)
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                check_visit_history(page)
                 check_split_gap(page)
                 check_personal_events(page)
                 # Settings URLs are query-based so refreshes never require rewrites.

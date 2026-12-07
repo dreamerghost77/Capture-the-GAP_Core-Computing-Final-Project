@@ -33,6 +33,23 @@ class AutomaticCampusTests(unittest.TestCase):
         self.query={'mode':'automatic','start':'26동 102호','end':'28동 101호','weekday':0,
                     'start_time':'12:00','end_time':'13:00','task':'study','buffer':5,'min_activity':20}
 
+    def test_purpose_history_and_explicit_preference_priority(self):
+        query = dict(self.query, place_ids=['library', 'fallback'],
+                     ranking_weights=dict(quiet=0, uncrowded=0, facility=0, preference=1, travel=0),
+                     task_place_ratings={'study': {'library': {'preference': 0}, 'fallback': {'preference': 1}}})
+        before = self.store.export_snapshot()
+        self.assertEqual(self.store.recommend_gap(query)['ranked_plans'][0]['place_id'], 'fallback')
+        query['place_ratings'] = {'library': {'preference': 1}, 'fallback': {'preference': 0}}
+        self.assertEqual(self.store.recommend_gap(query)['ranked_plans'][0]['place_id'], 'library')
+        self.assertEqual(before, self.store.export_snapshot())
+        del query['place_ratings']
+        query['task'] = 'laptop'
+        result = self.store.recommend_gap(query)
+        self.assertNotEqual(result['ranked_plans'][0]['components']['preference'], 0)
+        query['task_place_ratings']['study']['library']['preference'] = 2
+        with self.assertRaises(ValueError):
+            self.store.recommend_gap(query)
+
     def tearDown(self):self.tmp.cleanup()
 
     def test_empty_observations_auto_ranks_and_does_not_persist_model(self):

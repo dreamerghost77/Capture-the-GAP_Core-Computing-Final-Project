@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import Handler, open_campus_store
 from playwright.sync_api import sync_playwright, expect
-from personal_flow import check_map, check_personal_events, check_split_gap
+from personal_flow import check_map, check_personal_events, check_split_gap, check_visit_history
 
 
 def main():
@@ -128,7 +128,7 @@ def main():
                 file=Path(directory)/'settings.json';download.value.save_as(file)
                 saved=json.loads(file.read_text())
                 assert saved['selected']==[central,gwanjeong]
-                assert set(saved)=={'version','timetable','selected','ratings','weights','gaps'}
+                assert set(saved)=={'version','timetable','selected','ratings','weights','gaps','visits','useHistory'}
                 page.locator('#buildingQuery').fill('관정도서관');page.locator(f'[data-building="{gwanjeong}"]').uncheck()
                 weight('facility',1)
                 page.locator('#settingsFile').set_input_files(file)
@@ -151,6 +151,7 @@ def main():
                     page.set_viewport_size({'width':1280,'height':900})
                     page.evaluate('window.scrollTo(0,0)')
                     page.screenshot(path=str(folder/'simple-desktop.png'),full_page=True)
+                check_visit_history(page)
                 check_split_gap(page)
                 check_personal_events(page)
                 # A currently invalid rating must not silently use a previous score.
